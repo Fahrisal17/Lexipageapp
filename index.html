@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v3.88</title>
+  <title>LexiPage — Interactive English Reader v4.02</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -8963,11 +8963,11 @@
     }
 
     /* ============================================================
-       Tahap 3: Netlify Badge Clearance, Grammar Studio Phone UI,
+       Tahap 3: Bottom Bar Safe-Area Clearance, Grammar Studio Phone UI,
        Known Words Growth Readable Text & Full-Height Meaning Box
        ============================================================ */
 
-    /* Lift bottom bar slightly so "Powered by Netlify" badge never covers Tools / Vocab */
+    /* Lift bottom bar slightly for safe-area clearance above browser chrome / host badges */
     body.is-phone-mode .mobile-bottom-bar {
       padding: 6px 4px max(42px, calc(env(safe-area-inset-bottom) + 34px)) 4px;
     }
@@ -16205,6 +16205,7 @@
           <button class="tab-btn active" data-stab="reading" type="button">Reading & Page Mode</button>
           <button class="tab-btn" data-stab="sfx" type="button">Sound Effects (SFX)</button>
           <button class="tab-btn" data-stab="keys" type="button">Keyboard Shortcuts</button>
+          <button class="tab-btn" data-stab="ai" type="button">AI Endpoint</button>
           <button class="tab-btn" data-stab="data" type="button">Backup & Data</button>
         </div>
 
@@ -16497,7 +16498,61 @@
           </div>
         </div>
 
+        <div id="stabAi" style="display:none;flex-direction:column;gap:14px;">
+          <div id="lpAiSettingsMount"></div>
+
+          <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg-subtle);display:flex;flex-direction:column;gap:10px;font-size:0.82rem;line-height:1.55;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.95rem;color:var(--accent);">📘 Panduan Khusus AI Endpoint (Offline &amp; Online)</strong>
+              <span style="font-size:0.74rem;color:var(--text-muted);">OpenAI-compatible · Auto-Fallback · Lokal &amp; Privat</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;">
+              <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
+                <strong style="color:#059669;">📴 Mode Offline (Lokal — Unlimited &amp; Privat)</strong>
+                <ul style="margin:6px 0 0 16px;padding:0;">
+                  <li><strong>Termux (HP/Tablet Android):</strong> jalankan <code>llama-server</code> pada port <code>8080</code> → URL <code>http://localhost:8080/v1/chat/completions</code>. Kosongkan API Key.</li>
+                  <li><strong>Ollama (Laptop):</strong> jalankan <code>ollama run qwen3.5:4b</code> → URL <code>http://localhost:11434/v1/chat/completions</code>. Kosongkan API Key.</li>
+                  <li><strong>LM Studio (Laptop):</strong> aktifkan <em>Local Server</em> + centang <em>CORS</em> → URL <code>http://localhost:1234/v1/chat/completions</code>.</li>
+                </ul>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
+                <strong style="color:#2563eb;">🌐 Mode Online (Cloud — API Key Gratis)</strong>
+                <ul style="margin:6px 0 0 16px;padding:0;">
+                  <li><strong>Gemini API:</strong> buat key gratis di <em>Google AI Studio</em> (kuota terpisah dari langganan chat biasa).</li>
+                  <li><strong>Groq:</strong> buat key gratis di <em>console.groq.com</em> — sangat cepat untuk penjelasan &amp; kuis instan.</li>
+                  <li><strong>OpenRouter (<code>:free</code>):</strong> key gratis di <em>openrouter.ai</em> (estimasi ±50 req/hari untuk model <code>:free</code>).</li>
+                  <li><strong>Mistral:</strong> key gratis mode free di <em>console.mistral.ai</em>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
+              <strong>⚡ Cara Kerja Prioritas (<code>↑</code> / <code>↓</code>) &amp; Auto-Fallback</strong>
+              <ol style="margin:6px 0 0 18px;padding:0;">
+                <li>Centang <strong>2 atau lebih</strong> provider yang sudah dikonfigurasi.</li>
+                <li>Atur urutan dengan tombol <strong>↑</strong> (naik) dan <strong>↓</strong> (turun). Provider <strong>#1</strong> selalu dicoba paling dulu.</li>
+                <li>Klik <strong>Atur → Test Koneksi</strong> untuk memastikan URL, model, dan API Key aktif.</li>
+                <li>Jika provider #1 sedang <strong>offline</strong>, <strong>timeout</strong>, atau kena limit (<strong>HTTP 429</strong>), LexiPage otomatis berpindah ke provider aktif berikutnya.</li>
+              </ol>
+            </div>
+
+            <div style="font-size:0.78rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
+              <span>🔒 <strong>Privasi &amp; Penyimpanan:</strong> Daftar prioritas, konfigurasi model, dan API Key disimpan secara lokal di perangkat ini (<strong>IndexedDB</strong> + cermin <code>localStorage</code>, sehingga tetap tersimpan meski <code>localStorage</code> penuh) dan <strong>tidak ikut masuk</strong> ke file backup.</span>
+              <span>⚠️ <strong>Catatan Mixed Content (HTTPS → HTTP):</strong> Saat dibuka via Cloudflare Pages / GitHub Pages (HTTPS), <code>http://localhost</code> tetap diizinkan browser, tetapi IP LAN seperti <code>http://192.168.x.x</code> dapat diblokir oleh kebijakan keamanan browser.</span>
+            </div>
+          </div>
+        </div>
+
         <div id="stabData" style="display:none;flex-direction:column;gap:14px;">
+          <div class="storage-info-card" style="flex-direction:column;align-items:flex-start;gap:8px;border:1px solid var(--accent);background:var(--bg-subtle);">
+            <div>
+              <h4 style="margin:0 0 4px 0;font-size:0.92rem;color:var(--accent);">🔄 PWA &amp; Cache UI (Refresh Versi Terbaru)</h4>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin:0;">Kalau tampilan belum berubah setelah update deploy di Cloudflare Pages / GitHub Pages, gunakan tombol ini untuk menghapus cache UI saja. Data bacaan, vocab, audio, dan kamus di IndexedDB / localStorage <strong>tidak akan terhapus</strong>.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnPwaClearUiCache" type="button">🔄 Muat Ulang Versi Terbaru — Hapus Cache UI Saja</button>
+            <div id="pwaStatusText" style="font-size:0.74rem;color:var(--text-muted);"></div>
+          </div>
           <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;">
             Mulai <strong>v3.7</strong>, seluruh data utama (teks, kosakata, highlight, catatan, bookmark, setting, XP &amp; streak) otomatis disimpan ke <strong>IndexedDB (<code>StateDB</code>)</strong> dengan kapasitas jauh lebih besar (ratusan MB). <code>localStorage</code> (~5 MB) tetap dipakai hanya sebagai cermin/backup cepat saat memuat halaman.
           </p>
@@ -16708,13 +16763,6 @@
             </div>
           </div>
 
-          <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px;">
-            <h4 style="margin:0 0 6px 0;font-size:0.9rem;">PWA &amp; Cache UI</h4>
-            <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px 0;">Kalau tampilan belum berubah setelah update deploy, gunakan tombol ini untuk menghapus cache UI saja. Data bacaan, vocab, audio, dan kamus di IndexedDB / localStorage <strong>tidak akan terhapus</strong>.</p>
-            <button class="btn" id="btnPwaClearUiCache" type="button">🔄 Muat Ulang Versi Terbaru — Hapus Cache UI Saja</button>
-            <div id="pwaStatusText" style="font-size:0.74rem;color:var(--text-muted);margin-top:6px;"></div>
-          </div>
-
           <div style="border-top:1px solid var(--border);padding-top:14px;">
             <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:8px;">Want to start fresh with the sample English passages?</p>
             <button class="btn btn-danger" id="btnResetAll" type="button">Reset All Data</button>
@@ -16886,6 +16934,75 @@
         </div>
 
         <div id="htabChangelog" class="prose" style="display:none;">
+          <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.02 — Tab AI Endpoint Khusus, Fix Tombol ↑/↓ (IndexedDB), Refresh PWA di Atas, Migrasi Cloudflare/GitHub &amp; Dokumentasi Lengkap (2027-01-01)</summary>
+            <ul>
+              <li><strong>Tab Baru Khusus <em>AI Endpoint</em> di Settings:</strong> memindahkan panel konfigurasi multi-provider AI ke tab terdedikasi di samping <em>Keyboard Shortcuts</em> dan <em>Backup &amp; Data</em>, lengkap dengan <strong>Panduan Khusus AI Endpoint</strong> (Offline: Termux/Ollama/LM Studio &amp; Online: Gemini/Groq/OpenRouter/Mistral).</li>
+              <li><strong>Fix Tombol Prioritas Naik/Turun (<code>↑</code>/<code>↓</code>) &amp; Persistence IndexedDB:</strong> memperbaiki bug tombol <code>↑</code>/<code>↓</code> yang tidak berfungsi saat <code>localStorage</code> penuh dengan menambahkan state in-memory + penyimpanan <strong>IndexedDB</strong> khusus (<code>LexiPageAiDB</code>) sehingga urutan prioritas, toggle aktif, API key, dan hitungan kuota selalu tersimpan aman.</li>
+              <li><strong>Refresh PWA Dipindah ke Paling Atas:</strong> kartu <em>PWA &amp; Cache UI</em> (tombol hapus cache UI saja tanpa menghapus data) kini berada tepat di posisi paling atas tab <em>Backup &amp; Data</em> agar mudah diakses setelah update.</li>
+              <li><strong>Migrasi Panduan Hosting ke Cloudflare Pages &amp; GitHub Pages:</strong> seluruh panduan deploy &amp; update PWA diperbarui dari Netlify ke <strong>Cloudflare Pages</strong> dan <strong>GitHub Pages</strong>.</li>
+              <li><strong>Changelog, Tutorial, Guide &amp; About Lengkap (Offline &amp; Online):</strong> menambahkan seluruh riwayat versi yang sempat terlewat (<code>v3.89</code>–<code>v4.02</code>, termasuk <em>Bookmark History</em>, <em>Reading Sessions Heatmap</em>, proxy gambar <em>wsrv.nl</em>, dll.) serta memperbarui Tutorial Lengkap, Guide, dan About.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v4.01 — Multi-Provider AI Endpoint, Auto-Fallback, Source Badge &amp; Quota Tracker (2026-12-31)</summary>
+            <ul>
+              <li><strong>Multi-Provider AI &amp; Auto-Fallback:</strong> mendukung 7 preset sekaligus — <em>Termux</em>, <em>Ollama</em>, <em>LM Studio</em> (Offline Lokal) serta <em>Gemini API</em>, <em>Groq</em>, <em>OpenRouter (:free)</em>, dan <em>Mistral</em> (Online Cloud). Bila provider #1 limit (<code>HTTP 429</code>) atau offline, otomatis pindah ke provider aktif berikutnya.</li>
+              <li><strong>Modal <em>✨ AI Tutor</em> 5 Mode:</strong> terintegrasi langsung untuk menjelaskan konteks kata/frasa, bedah grammar, buat kartu flashcard, sederhanakan paragraf (B1/B2), dan buat kuis pemahaman bacaan.</li>
+              <li><strong>Source Badge &amp; Estimasi Kuota Harian:</strong> menampilkan provider, model, waktu respon (ms), catatan fallback, serta bilah estimasi sisa kuota harian lokal per provider.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v4.00 — Integrasi Single AI Endpoint Lokal/Cloud &amp; Auto-Migrasi (2026-12-31)</summary>
+            <ul>
+              <li><strong>Koneksi Endpoint OpenAI-Compatible:</strong> menambahkan pondasi konfigurasi endpoint AI tunggal (<code>lexipage_ai_endpoint_v1</code>) yang otomatis dimigrasikan ke sistem multi-provider <code>v4.01</code>.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v3.97 — Reading Sessions Heatmap Tahunan &amp; Proxy Gambar Remote wsrv.nl (2026-12-31)</summary>
+            <ul>
+              <li><strong>Full SRS-Style Reading Sessions Heatmap:</strong> menampilkan heatmap sesi membaca tahunan (baris Senin–Minggu, kolom Jan–Des, navigasi <code>← Year →</code>) khusus dari data <code>readingSessions</code>.</li>
+              <li><strong>Auto-Retry Gambar Artikel via <code>wsrv.nl</code>:</strong> gambar artikel web yang gagal dimuat karena blokir hotlink/CORS otomatis dicoba ulang melalui proxy gambar <code>wsrv.nl</code>.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v3.95 — Pencarian Lintas Subtab, Strict SRS Due Today &amp; Compact Cards List (2026-12-31)</summary>
+            <ul>
+              <li><strong>Scan Lintas Semua Subtab:</strong> pencarian passage kini memindai seluruh subtab dalam buku multi-bab sehingga tidak ada hasil yang terlewat.</li>
+              <li><strong>Strict SRS Due Today:</strong> filter antrean review menjaga kartu yang baru dinilai (1d/4d) tetap tersembunyi sampai jatuh tempo.</li>
+              <li><strong>Live Card Count Badge &amp; Compact View:</strong> tombol tampilan ringkas dan badge jumlah kartu aktif langsung di toolbar <em>Cards List</em>.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v3.94 — Bookmark History Lintas Subtab, Fisher-Yates Shuffle &amp; Anti-Clustering Flashcard (2026-12-31)</summary>
+            <ul>
+              <li><strong>Riwayat Bookmark (<code>bookmarkHistory</code>):</strong> tombol <em>🕓 Riwayat Bookmark</em> (<code>btnBookmarkHistory</code>) menampilkan daftar posisi baca lengkap dengan nama subtab, nomor paragraf, persentase scroll, dan tanggal/jam — klik untuk langsung berpindah subtab otomatis dan melompat ke paragraf terkait.</li>
+              <li><strong>Fisher-Yates Shuffle + Anti-Clustering:</strong> pengacakan flashcard lebih merata sehingga kartu dari kalimat atau level yang sama tidak muncul berturut-turut.</li>
+              <li><strong>Konteks Passage #1 Saat Review:</strong> saat mereview passage tertentu, kalimat dari passage tersebut diprioritaskan tampil sebagai konteks pertama (konteks lain tetap bisa diganti).</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v3.92 — Fix Resolusi Subtab Aktif &amp; Sinkronisasi Badge Folder (2026-12-31)</summary>
+            <ul>
+              <li><strong>Fix <code>activeSubtabId</code>:</strong> memperbaiki resolusi subtab aktif yang sebelumnya kadang kembali ke tab pertama (Cover).</li>
+              <li><strong>Folder Badge Click-to-Filter:</strong> badge jumlah kartu Level 1–4 pada folder disinkronkan per passage dan dapat diklik untuk langsung memfilter passage tersebut.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v3.90 — PDF PUA ASCII Decoder &amp; Pembersih Printer Marks (2026-12-31)</summary>
+            <ul>
+              <li><strong>Decoder Private Use Area PDF:</strong> memperbaiki teks yang bergeser akibat encoding font PUA (mis. <code>\uf041</code> → <em>ADVERTISEMENT</em>).</li>
+              <li><strong>Pembersih Slug &amp; Prepress Marks:</strong> menghapus tanda cetak majalah, stamp halaman, dan panah kosong otomatis saat impor PDF.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v3.89 — EPUB #fragment Slicer, Fallback Chapter Splitter &amp; PDF Running-Header Cleaner (2026-12-31)</summary>
+            <ul>
+              <li><strong>Shared EPUB <code>#fragment</code> Slicer:</strong> memotong bab EPUB yang berbagi 1 file HTML besar secara presisi berdasarkan anchor fragment.</li>
+              <li><strong>Auto-Split CHAPTER Fallback:</strong> jika buku besar hanya punya sedikit file spine / 1 titik NCX, otomatis dipecah berdasarkan heading <code>CHAPTER</code>.</li>
+              <li><strong>Pembersih Small-Caps &amp; Running Header PDF:</strong> merapikan header/footer berulang halaman agar teks bacaan lebih bersih.</li>
+            </ul>
+          </details>
           <div class="changelog-ver" style="border-left:4px solid var(--accent);">
               <div class="ver-item"><div class="ver-head">v3.88 — EPUB 2/Calibre &lt;div&gt; Paragraphs &amp; Cover Fix</div><ul><li><strong>Fix Teks EPUB Hilang (Single &amp; Multiple Import):</strong> Menambahkan dukungan ekstraksi teks dari elemen <code>&lt;div&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, dan <code>&lt;td&gt;</code> yang tidak memiliki sub-blok (umum di EPUB 2 / hasil konversi Calibre seperti <em>A Year in Provence</em> yang memakai <code>&lt;div class="paragraph"&gt;</code>) tanpa menduplikasi blok bersarang.</li><li><strong>Fix Cover EPUB 2:</strong> Kedua mode import kini ikut membaca <code>&lt;meta name="cover"&gt;</code> dan <code>&lt;guide&gt;&lt;reference type="cover" href="titlepage.xhtml"&gt;</code> untuk menemukan gambar sampul (mis. <code>pic_1.jpg.jpeg</code>) meski tidak bernama <code>cover.jpg</code>.</li></ul></div><div class="cl-entry"><div class="cl-ver">v3.87 — Fix Runaway PDF Quotes &amp; Multi-Style Font Sampling</div><ul><li><strong>Fix Paragraf Jadi Quote:</strong> Memperketat deteksi kutipan/epigraph di <code>convertPdfFile()</code> (dipakai bersama oleh <strong>Single Import</strong> maupun <strong>Multiple Import</strong>) sehingga paragraf isi maupun tanda pisah <em>em-dash</em> di tengah kalimat (<code>dacha—from...</code>) tidak lagi berubah menjadi blok quote atau terpotong.</li><li><strong>Batas Ketat Blok Quote:</strong> Blok <code>&gt; ...</code> hanya dibuat untuk epigraph yang benar-benar memiliki baris atribusi (<code>—ARISTOTLE ...</code>) dan dibatasi maksimal 4 baris pendek.</li><li><strong>Sampling Ukuran Font 16 Halaman Merata:</strong> Mengambil sampel ukuran font isi dari hingga 16 halaman merata di seluruh PDF (bukan hanya 8 halaman awal berisi cover/daftar isi) agar akurat untuk berbagai gaya buku, majalah, maupun jurnal.</li></ul></div><div class="cl-entry"><div class="cl-ver">v3.86 — PDF Drop Cap, Epigraph Quote &amp; ALL-CAPS Deck Auto-Fix</div><ul><li><strong>Drop Cap Otomatis Gabung:</strong> Mendeteksi huruf besar pembuka bab (<em>drop cap</em> seperti <code>W</code>, <code>T</code>, <code>A</code>) berdasarkan ukuran font &amp; posisi koordinat PDF, lalu otomatis menggabungkannya kembali ke kata pertama paragraf (<code>We tend to...</code>, <code>There is a common...</code>) sehingga tidak lagi terpisah di atas judul/quote.</li><li><strong>Epigraph / Quote Utuh:</strong> Baris kutipan pembuka bab yang terpecah (mis. kutipan Aristotle) otomatis digabung menjadi 1 blok kutipan (<code>&gt; ...</code>) utuh lengkap dengan atribusinya, bukan berubah jadi heading.</li><li><strong>Pemisah Subjudul ALL-CAPS &amp; Jarak Paragraf:</strong> Baris subjudul/deck huruf kapital penuh (seperti di bawah <em>Loofah</em>) otomatis dipisahkan dari paragraf isi, ditambah deteksi jarak vertikal antar baris (<code>yGap</code>) agar paragraf tidak menempel.</li></ul></div><div class="cl-entry"><div class="cl-ver">v3.85 — Fix Single Import PDF ReferenceError &amp; Memory Cleanup</div><ul><li><strong>Fix Single Import PDF:</strong> Memperbaiki error <code>ReferenceError: escapeHtml is not defined</code> di <code>window.lpSingleImportPdf</code> (ditemukan via pengujian headless Chrome) yang membuat modal pemilih bab PDF gagal terbuka saat file PDF memiliki Bookmarks/Outline.</li><li><strong>Hemat Memori PDF Besar:</strong> Menambahkan <code>pdf.destroy()</code> setelah analisa outline di Single Import maupun Multiple Import agar dokumen PDF besar (80 MB+) tidak tertahan ganda di RAM Android Chrome.</li></ul></div><div class="cl-entry"><div class="cl-ver">v3.84 — Smart PDF Bookmarks/Outline (Level 1/2) &amp; Heading Explosion Fix</div><ul><li><strong>PDF Outline Seperti EPUB:</strong> Single Import &amp; Multiple Import kini membaca daftar isi asli PDF (<code>pdf.getOutline()</code>) dan menampilkan opsi <strong>Bab Utama (Level 1)</strong> &amp; <strong>Bab + Sub-bagian (Level 2)</strong> lengkap dengan contoh judul bab persis seperti EPUB <code>toc.ncx</code>.</li><li><strong>Fix Bug 1.646 Subtab PDF:</strong> Memperketat deteksi heading PDF agar menolak <em>drop-cap</em> 1 huruf (<code># T</code>, <code># W</code>), potongan kalimat huruf kecil di tengah baris, dan menambahkan batas aman otomatis (<code>&le; 80</code> subtab) di <code>_v381SmartSplitText</code>.</li></ul></div>
           <div class="ver-item"><div class="ver-head">v3.83 — PDF Anti-Stuck Fix &amp; Offline PDF.js Cache</div><ul><li><strong>Fix PDF Stuck di 61%:</strong> Menambahkan <em>timeout guard</em> 6 detik pada <code>getOperatorList()</code>, <code>try/catch</code> + <code>page.cleanup()</code> per halaman, serta <em>UI yield</em> tiap halaman agar browser Android tidak membeku saat membaca PDF besar/kompleks.</li><li><strong>Cache Offline PDF.js:</strong> Menyimpan <code>pdf.min.js</code> dan <code>pdf.worker.min.js</code> otomatis ke IndexedDB (<code>LexiPageLibsDB</code>) setelah 1× muat online sehingga impor PDF bisa berjalan <strong>100% offline</strong>.</li><li><strong>Error Guard Progress Bar:</strong> Penanganan error lengkap di <code>lpSingleImportPdf</code> agar kartu progres menampilkan pesan error jelas jika terjadi masalah.</li></ul></div>
@@ -17375,7 +17492,7 @@
             </div>
           </details>
 <div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (16 Panduan Pemula–Mahir)</strong>
+  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (23 Panduan Pemula–Mahir — Offline &amp; Online)</strong>
   <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">Klik tiap bagian di bawah untuk mempelajari <strong>apa fungsinya</strong>, <strong>cara pakai</strong>, dan <strong>kenapa penting untuk belajar Bahasa Inggris</strong>.</div>
 </div>
 <details class="tut-acc" open><summary>1. Mulai &amp; Import Teks Bahasa Inggris</summary><div class="tut-acc-body"><div class="tut-meta-grid"><span class="tut-what-badge"><strong>Apa itu:</strong> Tempat memasukkan artikel, buku, transkrip podcast, atau catatan ke ruang baca interaktif.</span></div><ol><li>Klik <strong>+ Import</strong> di bar atas.</li><li>Tempel teks biasa / <strong>Markdown</strong> (<code>#</code>, <code>##</code>) atau unggah file <code>.txt</code>, <code>.md</code>, <code>.html</code>.</li><li>Beri judul, pilih <strong>Folder</strong>, dan pecah bacaan panjang ke beberapa <strong>Subtabs / Bab</strong>.</li></ol><span class="tut-why-badge">🎯 Kenapa penting: Membaca materi yang kamu suka (<em>Comprehensible Input</em>) membangun kosakata jauh lebih cepat daripada menghafal daftar kata kering.</span><span class="tut-tip-badge">💡 Tip: Gunakan <code>#</code>/<code>##</code> agar tab <strong>📑 Navigasi</strong> otomatis jadi Daftar Isi interaktif.</span></div></details>
@@ -17467,15 +17584,15 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v3.88</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.02</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
               <strong style="color:var(--accent);">📖 Reading &amp; Library</strong>
               <ul style="margin:5px 0 0 16px;padding:0;">
                 <li>14 tema WCAG AA+ (Light, Sepia, Midnight, OLED, Nord, dll.) + popover font/spasi (<kbd>Alt+A</kbd>).</li>
-                <li>Folder/subfolder drag-and-drop, multi-select, Subtabs bab buku, dan bookmark.</li>
-                <li>Reading Session Tracker dengan penanda sesi sebelumnya &amp; filter non-prose otomatis.</li>
+                <li>Folder/subfolder drag-and-drop, Subtabs bab buku, <strong>Riwayat Bookmark</strong> lintas subtab &amp; pencarian seluruh bab.</li>
+                <li>Reading Session Tracker dengan <strong>Heatmap Tahunan</strong>, penanda sesi sebelumnya &amp; proxy gambar <code>wsrv.nl</code>.</li>
                 <li><strong>Travel Pack</strong> (<code>.lexipack.json</code>) + Batch Download Translate &amp; Audio offline.</li>
               </ul>
             </div>
@@ -25855,11 +25972,11 @@
             </ul>
           </details>
           <details class="changelog-ver">
-            <summary class="ver-head">v3.25 — Grafik Known Words Growth + Pop-Up Batch Fill Settings + Tutorial #20 &amp; Audit Netlify (2026-12-27)</summary>
+            <summary class="ver-head">v3.25 — Grafik Known Words Growth + Pop-Up Batch Fill Settings + Tutorial #20 &amp; Audit Deploy (kini Cloudflare Pages &amp; GitHub Pages) (2026-12-27)</summary>
             <ul>
               <li><strong>Grafik Known Words Growth (Line / Area Chart)</strong>: ditambahkan di <strong>Dashboard → Overview</strong> tepat di atas <em>7-Day Review &amp; Learning Activity</em> (menggeser grafik aktivitas &amp; SRS Future ke bawah). Dilengkapi filter <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, <code>All</code>, tombol <code>⤢ Expand</code>, dan sumbu Y yang otomatis menyesuaikan baseline.</li>
               <li><strong>Pop-Up Batch Fill Settings</strong>: menekan <strong>Batch Fill (0)</strong> di toolbar maupun tab Tools kini membuka modal pengaturan dulu (scope, filter status, batas maksimum kata, prioritas kamus offline IndexedDB, dan fallback online) beserta pratinjau jumlah kata.</li>
-              <li><strong>Tutorial #20 &amp; Audit Deploy Netlify Drop</strong>: dokumentasi lengkap fitur-fitur terbaru (ID &amp; EN), verifikasi 1 file HTML mandiri siap di-deploy ke Netlify Drop (tinggal rename ke <code>index.html</code>), serta responsif di laptop, tablet, dan HP.</li>
+              <li><strong>Tutorial #20 &amp; Audit Deploy Cloudflare Pages / GitHub Pages</strong>: dokumentasi lengkap fitur-fitur terbaru (ID &amp; EN), verifikasi 1 file HTML mandiri siap di-deploy ke <strong>Cloudflare Pages</strong> atau <strong>GitHub Pages</strong> (tinggal rename ke <code>index.html</code>), serta responsif di laptop, tablet, dan HP.</li>
             </ul>
           </details>
           <details class="changelog-ver">
@@ -26414,11 +26531,11 @@
             </ul>
           </details>
           <details class="changelog-ver">
-            <summary class="ver-head">v3.25 — Known Words Growth Chart + Batch Fill Settings Modal + Tutorial #20 &amp; Netlify Audit (2026-12-27)</summary>
+            <summary class="ver-head">v3.25 — Known Words Growth Chart + Batch Fill Settings Modal + Tutorial #20 &amp; Deploy Audit (now Cloudflare Pages &amp; GitHub Pages) (2026-12-27)</summary>
             <ul>
               <li><strong>Known Words Growth Line / Area Chart</strong>: added to <strong>Dashboard → Overview</strong> directly above <em>7-Day Review &amp; Learning Activity</em> (shifting Activity &amp; SRS Future below it). Includes <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, <code>All</code> filters, <code>⤢ Expand</code> toggle, and auto-adjusting Y-axis baseline.</li>
               <li><strong>Batch Fill Settings Modal</strong>: clicking <strong>Batch Fill (0)</strong> now opens a configuration modal first (scope, status filter, max words, Offline IndexedDB priority, online fallback) with live matching word count preview.</li>
-              <li><strong>Tutorial #20 &amp; Netlify Drop Audit</strong>: updated bilingual guide covering all new features and verified clean single-file deployment readiness across desktop, tablet, and mobile.</li>
+              <li><strong>Tutorial #20 &amp; Cloudflare Pages / GitHub Pages Audit</strong>: updated bilingual guide covering all new features and verified clean single-file deployment readiness for <strong>Cloudflare Pages</strong> and <strong>GitHub Pages</strong> across desktop, tablet, and mobile.</li>
             </ul>
           </details>
           <details class="changelog-ver">
@@ -26718,7 +26835,7 @@
               <ul>
                 <li><strong>Status 0–5 &amp; Linked Cards</strong>: pantau kata New, Learning, hingga Known beserta sinonim dan keluarga kata.</li>
                 <li><strong>Known Words Growth Jelas di HP</strong>: grafik pertumbuhan kosakata bisa digeser horizontal dengan ukuran label besar &amp; tajam.</li>
-                <li><strong>Akses Cepat Ganda</strong>: tombol <em>Tools</em>, <em>Navigasi</em>, dan <em>Vocab</em> ada di bar bawah (sudah dinaikkan agar aman dari badge Netlify) dan di menu <strong>☰</strong>.</li>
+                <li><strong>Akses Cepat Ganda</strong>: tombol <em>Tools</em>, <em>Navigasi</em>, dan <em>Vocab</em> ada di bar bawah (sudah dinaikkan agar aman dari area bawah layar / gesture bar) dan di menu <strong>☰</strong>.</li>
               </ul>
             </div>
             <div class="lp-pwa-card c-pc">
@@ -26775,7 +26892,7 @@
               <ul>
                 <li><strong>SRS Levels 0–5 &amp; Linked Cards</strong>: track New → Learning → Known words with synonyms and word families.</li>
                 <li><strong>Readable Known Words Growth Chart</strong>: crisp horizontal-scroll SVG labels on narrow phones.</li>
-                <li><strong>Dual Navigation Access</strong>: bottom bar stays clear above the Netlify badge, plus <em>Tools</em>, <em>Navigation</em>, and <em>Vocab</em> are duplicated in the <strong>☰</strong> side menu.</li>
+                <li><strong>Dual Navigation Access</strong>: bottom bar stays clear above gesture bars and bottom browser chrome, plus <em>Tools</em>, <em>Navigation</em>, and <em>Vocab</em> are duplicated in the <strong>☰</strong> side menu.</li>
               </ul>
             </div>
             <div class="lp-pwa-card c-ipad">
@@ -26852,19 +26969,19 @@
               <h4>❌ DON'T (Yang Harus Dihindari)</h4>
               <ul>
                 <li><strong>JANGAN hapus ikon PWA</strong> dari Home Screen hanya untuk update — di iOS hal ini bisa ikut menghapus data lokal.</li>
-                <li><strong>JANGAN klik "Add new site"</strong> di Netlify saat update (bikin URL baru &amp; data terpisah).</li>
+                <li><strong>JANGAN buat project / repo baru</strong> di Cloudflare Pages atau GitHub Pages saat update (URL baru = penyimpanan data terpisah).</li>
                 <li><strong>JANGAN pakai Incognito / Private Mode</strong> untuk baca harian karena penyimpanan bisa terhapus otomatis.</li>
               </ul>
             </div>
           </div>
 
           <div class="lp-pwa-card c-netlify">
-            <h4>🚀 Cara Update Versi Baru di Netlify</h4>
+            <h4>🚀 Cara Update Versi Baru di Cloudflare Pages &amp; GitHub Pages</h4>
             <ol>
-              <li>Ganti file <code>index.html</code> lama di folder deploy dengan versi terbaru (biarkan <code>manifest.json</code>, <code>sw.js</code>, dan 3 ikon PNG tetap satu folder).</li>
-              <li>Buka situs LexiPage yang <strong>sudah ada</strong> di dashboard Netlify → tab <strong>Deploys</strong>.</li>
-              <li>Drag &amp; drop <strong>seluruh folder</strong> ke kotak <em>"Need to update your site? Drag and drop your site output folder here"</em>.</li>
-              <li>Tunggu <strong>Published</strong>, lalu buka aplikasi &amp; tekan <strong>☰ → Refresh Cache UI</strong> bila masih menampilkan versi lama.</li>
+              <li>Ganti file <code>index.html</code> lama dengan versi terbaru (biarkan <code>manifest.json</code>, <code>sw.js</code>, dan 3 ikon PNG tetap berada di satu folder / root repository).</li>
+              <li><strong>Cloudflare Pages:</strong> buka project LexiPage yang <strong>sudah ada</strong> → <em>Create deployment</em> (upload folder) atau cukup <code>git push</code> jika terhubung ke GitHub.</li>
+              <li><strong>GitHub Pages:</strong> upload/timpa <code>index.html</code> di branch utama repo yang sudah ada (atau <code>git push</code>), lalu tunggu workflow build/deploy selesai (±1 menit).</li>
+              <li>Buka aplikasi → <strong>Settings → Backup &amp; Data</strong> → klik tombol paling atas <strong>🔄 Muat Ulang Versi Terbaru — Hapus Cache UI Saja</strong> agar tampilan langsung terbarui tanpa menghapus data lokal.</li>
             </ol>
           </div>`;
 
@@ -26925,19 +27042,19 @@
               <h4>❌ DON'T</h4>
               <ul>
                 <li><strong>DO NOT delete the Home Screen icon</strong> just to update — on iOS this can erase local app data.</li>
-                <li><strong>DO NOT use "Add new site"</strong> on Netlify when updating (creates a new URL with separate storage).</li>
+                <li><strong>DO NOT create a new project/repository</strong> on Cloudflare Pages or GitHub Pages when updating (a new URL creates separate storage).</li>
                 <li><strong>DO NOT use Incognito / Private Mode</strong> for daily reading, since storage may be cleared on close.</li>
               </ul>
             </div>
           </div>
 
           <div class="lp-pwa-card c-netlify">
-            <h4>🚀 How to Update on Netlify</h4>
+            <h4>🚀 How to Update on Cloudflare Pages &amp; GitHub Pages</h4>
             <ol>
-              <li>Replace the old <code>index.html</code> inside your deploy folder (keep <code>manifest.json</code>, <code>sw.js</code>, and all 3 PNG icons in the same folder).</li>
-              <li>Open your <strong>existing</strong> LexiPage site in Netlify → <strong>Deploys</strong> tab.</li>
-              <li>Drag &amp; drop the <strong>entire folder</strong> into <em>"Need to update your site? Drag and drop your site output folder here"</em>.</li>
-              <li>Wait until <strong>Published</strong>, then tap <strong>☰ → Refresh Cache UI</strong> on your phone if needed.</li>
+              <li>Replace the old <code>index.html</code> with the new version (keep <code>manifest.json</code>, <code>sw.js</code>, and all 3 PNG icons in the same folder / repo root).</li>
+              <li><strong>Cloudflare Pages:</strong> open your <strong>existing</strong> LexiPage project → <em>Create deployment</em> (upload folder), or simply <code>git push</code> if connected to GitHub.</li>
+              <li><strong>GitHub Pages:</strong> overwrite <code>index.html</code> in your existing repository branch (or <code>git push</code>) and wait ~1 minute for Pages deployment to finish.</li>
+              <li>Open the app → <strong>Settings → Backup &amp; Data</strong> → click the top button <strong>🔄 Reload Latest Version — Clear UI Cache Only</strong> so the UI refreshes immediately without touching your data.</li>
             </ol>
           </div>`;
 
@@ -27147,6 +27264,14 @@
                 <li><strong>Sebelum berangkat:</strong> Gunakan tombol <strong>Travel Pack</strong> di bar atas untuk memilih bacaan pilihan, centang <em>Gambar Offline</em> &amp; <em>Audio</em>, lalu simpan ke HP.</li>
                 <li><strong>Alternatif langsung dari HP:</strong> Ubah artikel favorit lewat <a href="https://markitdown.tech/url-to-markdown#converter" target="_blank" rel="noopener"><strong>markitdown.tech</strong></a> menjadi file <code>.md</code>, lalu import langsung ke LexiPage.</li>
                 <li><strong>Saat pulang:</strong> Export dari HP lalu <em>Import &amp; Sync Balik</em> ke perangkat utama. Semua progres baca, catatan, bookmark, highlight, dan kegiatan flashcard otomatis tergabung tanpa duplikat.</li>
+              </ul>
+            </div>
+            <div class="guide-callout-v346" style="margin-top:12px;">
+              <h4>⚡ Fitur Terbaru v3.89–v4.02 (Ringkasan Offline vs. Online)</h4>
+              <ul style="margin:0 0 0 18px;padding:0;line-height:1.6;">
+                <li><strong>📴 Fitur Offline (Tanpa Internet):</strong> <em>Riwayat Bookmark</em> lintas subtab (<code>🕓</code>), <em>Reading Sessions Heatmap</em> tahunan di Dashboard, pencarian teks lintas semua subtab, pengacakan Flashcard <em>Fisher-Yates</em> anti-clustering, pembersih PDF/EPUB pintar (<code>v3.89</code>–<code>v3.90</code>), serta <strong>AI Endpoint Lokal</strong> via <em>Termux</em>, <em>Ollama</em>, atau <em>LM Studio</em> (unlimited &amp; privat).</li>
+                <li><strong>🌐 Fitur Online (Butuh Koneksi):</strong> <strong>Multi-Provider AI Endpoint</strong> (<em>Gemini API</em>, <em>Groq</em>, <em>OpenRouter :free</em>, <em>Mistral</em>) dengan <strong>Auto-Fallback</strong> otomatis saat limit <code>HTTP 429</code>, estimasi kuota harian, dan retry otomatis gambar artikel via proxy <code>wsrv.nl</code>.</li>
+                <li><strong>🛠 Pengaturan &amp; Update PWA:</strong> Kelola urutan prioritas AI (<code>↑</code>/<code>↓</code>) langsung di tab baru <strong>Settings → AI Endpoint</strong> (tersimpan aman di IndexedDB). Untuk update deploy di <strong>Cloudflare Pages / GitHub Pages</strong>, gunakan tombol <strong>🔄 Muat Ulang Versi Terbaru</strong> di posisi paling atas tab <strong>Settings → Backup &amp; Data</strong>.</li>
               </ul>
             </div>
           </div>
@@ -27360,6 +27485,14 @@
                 <li><strong>When back home:</strong> Export from your phone and run <em>Import &amp; Sync Back</em> on your main device. All reading progress, notes, bookmarks, highlights, and flashcard activity merge cleanly without duplicates.</li>
               </ul>
             </div>
+            <div class="guide-callout-v346" style="margin-top:12px;">
+              <h4>⚡ Latest Features v3.89–v4.02 (Offline vs. Online Overview)</h4>
+              <ul style="margin:0 0 0 18px;padding:0;line-height:1.6;">
+                <li><strong>📴 Offline Features (No Internet Needed):</strong> cross-subtab <em>Bookmark History</em> (<code>🕓</code>), full-year <em>Reading Sessions Heatmap</em> in Dashboard, cross-subtab passage search, anti-clustering <em>Fisher-Yates</em> flashcard shuffling, smart PDF/EPUB cleaners (<code>v3.89</code>–<code>v3.90</code>), plus <strong>Local AI Endpoints</strong> via <em>Termux</em>, <em>Ollama</em>, or <em>LM Studio</em> (unlimited &amp; private).</li>
+                <li><strong>🌐 Online Features (Internet Needed):</strong> <strong>Multi-Provider AI Endpoint</strong> (<em>Gemini API</em>, <em>Groq</em>, <em>OpenRouter :free</em>, <em>Mistral</em>) with automatic <strong>Auto-Fallback</strong> on <code>HTTP 429</code> limits, daily quota estimates, and automatic article image retry via <code>wsrv.nl</code> proxy.</li>
+                <li><strong>🛠 Settings &amp; PWA Updates:</strong> Reorder AI providers (<code>↑</code>/<code>↓</code>) inside the dedicated <strong>Settings → AI Endpoint</strong> tab (persisted safely in IndexedDB). After updating on <strong>Cloudflare Pages / GitHub Pages</strong>, click the top <strong>🔄 Reload Latest Version</strong> button in <strong>Settings → Backup &amp; Data</strong>.</li>
+              </ul>
+            </div>
           </div>
         `;
 
@@ -27480,6 +27613,12 @@
                       : "Pakai <strong>Travel Pack</strong> (<code>.lexipack.json</code>) atau <strong>Export Single Passage</strong> (<code>.lexipassage.json</code>) untuk memindahkan bacaan, catatan, gambar HD, &amp; audio antara laptop dan HP tanpa duplikat."}
                   </div>
                   <div class="lp-about-feat">
+                    <strong>${isEn ? "🤖 AI Endpoint (Offline &amp; Online) &amp; Latest Tools" : "🤖 AI Endpoint (Offline &amp; Online) &amp; Fitur Terbaru"}</strong>
+                    ${isEn
+                      ? "Dedicated <strong>Settings → AI Endpoint</strong> tab with priority reordering (<code>↑</code>/<code>↓</code>) and <strong>Auto-Fallback</strong> across <strong>Offline</strong> local models (<em>Termux</em>, <em>Ollama</em>, <em>LM Studio</em>) and <strong>Online</strong> APIs (<em>Gemini</em>, <em>Groq</em>, <em>OpenRouter</em>, <em>Mistral</em>). Also includes cross-subtab <em>Bookmark History</em>, full-year <em>Reading Sessions Heatmap</em>, anti-clustering flashcards, <code>wsrv.nl</code> image fallback, and PWA hosting guides for <strong>Cloudflare Pages &amp; GitHub Pages</strong>."
+                      : "Tab khusus <strong>Settings → AI Endpoint</strong> dengan urutan prioritas (<code>↑</code>/<code>↓</code>) &amp; <strong>Auto-Fallback</strong> lintas AI <strong>Offline</strong> lokal (<em>Termux</em>, <em>Ollama</em>, <em>LM Studio</em>) dan <strong>Online</strong> cloud (<em>Gemini</em>, <em>Groq</em>, <em>OpenRouter</em>, <em>Mistral</em>). Lengkap dengan <em>Riwayat Bookmark</em> lintas subtab, <em>Heatmap</em> sesi baca tahunan, flashcard anti-clustering, fallback gambar <code>wsrv.nl</code>, serta panduan PWA <strong>Cloudflare Pages &amp; GitHub Pages</strong>."}
+                  </div>
+                  <div class="lp-about-feat">
                     <strong>${isEn ? "🎓 Active English Learning Tools" : "🎓 Fitur Belajar Bahasa Inggris Aktif"}</strong>
                     ${isEn
                       ? "Color-coding for every word &amp; phrase by mastery level (Levels 0–5), an offline EN→ID dictionary (57,500+ words, smart-mergeable with 50k–120k EN→EN packs like CloudBytes without overwriting) with colorful POS pills, synonyms, and automatic root words (e.g. <em>embodied</em> automatically shows <em>embody</em> too), per-paragraph translation &amp; natural online TTS reading per paragraph, Anki-style <em>SRS flashcards</em>, <em>Grammar Studio</em> for lesson notes, &amp; <em>Words Graph</em> to explore word/phrase connections like Obsidian."
@@ -27493,6 +27632,8 @@
                   <span class="lp-ab-pill lp-ab-purple">Anki-style SRS</span>
                   <span class="lp-ab-pill lp-ab-blue">Grammar Studio</span>
                   <span class="lp-ab-pill lp-ab-purple">Words Graph</span>
+                  <span class="lp-ab-pill lp-ab-green">AI Offline &amp; Online</span>
+                  <span class="lp-ab-pill lp-ab-amber">Cloudflare &amp; GitHub Pages</span>
                 </div>
                 <div style="margin-top:12px;">
                   <button type="button" class="btn btn-sm btn-primary" id="btnAboutOpenGuide">${isEn
@@ -29539,11 +29680,13 @@
           $("stabReading").style.display = tab === "reading" ? "grid" : "none";
           if ($("stabSfx")) $("stabSfx").style.display = tab === "sfx" ? "flex" : "none";
           $("stabKeys").style.display = tab === "keys" ? "block" : "none";
+          if ($("stabAi")) $("stabAi").style.display = tab === "ai" ? "flex" : "none";
           $("stabData").style.display = tab === "data" ? "flex" : "none";
           listeningAction = null;
           if (tab === "keys") renderKeybinds();
           if (tab === "reading") syncTypographyUI();
           if (tab === "sfx") renderSfxSettings();
+          if (tab === "ai" && typeof window.lpAiRefreshPanel === "function") window.lpAiRefreshPanel();
           if (tab === "data") refreshIdbStorageStats();
         });
       });
@@ -39065,8 +39208,11 @@
 <details class="tut-acc"><summary>13. Dashboard, Global Unique Words &amp; Gamification</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Analytics view tracking unique known words, XP, daily streak, and passage mastery.</span><p><strong>Known Words</strong> deduplicates across all passages and your vocab bank. In <strong>Passages</strong>, filter by Folder and Sort to spot which texts need another read.</p><span class="tut-why-badge">🎯 Why it helps: Visible streaks and mastery percentages keep daily study habits rewarding.</span></div></details>
 <details class="tut-acc"><summary>14. Quick Search Ctrl + O (Word / Passage)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Instant command palette accessible from anywhere using your keyboard.</span><p>Press <strong>Ctrl + O</strong> to search words, meanings, titles, or folders. Use <strong>↑ / ↓</strong> arrow keys and <strong>Enter</strong> to open immediately.</p><span class="tut-why-badge">🎯 Why it helps: Saves time once your library grows to hundreds or thousands of cards and passages.</span></div></details>
 <details class="tut-acc"><summary>15. IndexedDB Storage (StateDB &amp; AudioDB) &amp; Backups</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Large-capacity browser storage (hundreds of MB) keeping your texts, cards, notes, and offline audio safe locally.</span><p>Audio cached via <strong>Batch Audio Studio</strong> is saved automatically in <code>AudioDB</code> and included inside <strong>Settings → Backup Lengkap (.zip)</strong>. Use <strong>Backup Ringan (.json)</strong> for fast text-only backups.</p><span class="tut-why-badge">🎯 Why it helps: Prevents browser storage overflow and keeps your full progress safe when switching devices or clearing cache.</span></div></details>
-<details class="tut-acc"><summary>16. Tablet Display Settings &amp; Instant Presets</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Controls for reading font size, UI scale (80%–130%), density, and Inspector width.</span><p>Tune the layout in <strong>Settings</strong> for desktop or tablet, then save reusable <strong>Presets</strong> for one-click switching.</p><span class="tut-why-badge">🎯 Why it helps: Comfortable typography lets you read longer sessions with far less eye strain.</span></div></details><details class="tut-acc"><summary>17. Import .EPUB Books Automatically into Subtabs</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Upload <code>.epub</code> e-books directly in <strong>+ Import</strong>. LexiPage automatically splits chapters into <strong>Markdown Subtabs</strong> inside the <strong>Books</strong> folder.</span><span class="tut-why-badge">🎯 Why it helps: Reading full English books chapter by chapter with word &amp; WPM tracking accelerates real fluency.</span></div></details><details class="tut-acc"><summary>18. Reading Session Tracker (Strava of Reading) &amp; Quick Shortcuts</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Track reading time, start/end words via the full-essay visual picker, WPM, 30-day heatmap, and peak reading hours in <strong>Dashboard → ⏱ Reading Stats</strong> (with folder filter).</span><span class="tut-tip-badge">⌨ Shortcuts: <code>Alt+1</code> Overview · <code>Alt+R</code> Ranks · <code>Alt+T</code> Reading Stats · <code>Alt+A</code> Activity &amp; SRS · <code>Alt+B</code> Badges · <code>Alt+D</code> Backup &amp; Data.</span></div></details><details class="tut-acc"><summary>19. Offline Dictionary Packs (IndexedDB) &amp; C1–C2 Words (amalgamation, abate)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is &amp; What IndexedDB is:</strong> <strong>IndexedDB</strong> is a permanent "filing cabinet" built into your browser storage—unlike temporary RAM. Because LexiPage stores dictionary packs inside IndexedDB instead of inside the HTML file, you only <strong>import 1 time per device</strong>, the HTML stays light (~1.3 MB) on tablets, and word lookups take &lt;5 ms offline.</span><span class="tut-how-badge"><strong>Pack Sizes &amp; How to Use:</strong> Compact packs (5k–10k words, ~1–3 MB) cover A1–B2. <strong>Full packs (50,000–120,000 words, ~15–40 MB)</strong> cover most <strong>C1–C2</strong> words like <em>amalgamation</em> and <em>to abate</em>. Open <strong>Settings → Backup &amp; Data → Offline Dictionary Packs</strong>, click <strong>Import Dictionary Pack (.json / .jsonl / .zip)</strong>, or test with <strong>Sample C2 Pack (.json)</strong>. Then just click any word in the Reader (or use <strong>Word/Passage</strong>)—offline definitions appear automatically in <strong>Word &amp; Notes</strong> with an <strong>Offline · IndexedDB</strong> badge. Every online <strong>Auto-Fill / Translate</strong> also auto-caches to IndexedDB forever!</span><span class="tut-why-badge">🎯 Why it matters: You can read heavy C1–C2 books on flights or offline without waiting for internet, and your personal vocabulary cards are never overwritten—offline dictionaries complement your cards and online APIs.</span><span class="tut-tip-badge"><strong>✅ Do's:</strong> Keep LexiPage in the same folder/URL · Import 1× per browser/device · Use Full Backup (<code>.zip</code>) before clearing browser data · Use the chunked importer patiently on large 50k–120k packs.<br/><strong>⛔ Don'ts:</strong> Do not use Incognito/Private mode (IndexedDB wipes when closed) · Do not embed 30–80 MB dictionaries directly inside the HTML · Do not clear Site Data/Cookies unless backed up.</span></div></details><details class="tut-acc"><summary>20. Known Words Growth Chart, Batch Fill Settings, Custom UI Colors &amp; Netlify Drop</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Known Words Growth Chart:</strong> Located at the top of <strong>Dashboard → Overview</strong> right above <em>7-Day Review &amp; Learning Activity</em>. Switch between <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, and <code>All</code>, click <strong>⤢ Expand</strong> for a taller view, and watch the Y-axis baseline auto-adjust as your vocabulary grows.</span><span class="tut-how-badge"><strong>Batch Fill Settings &amp; Custom Colors:</strong> Clicking <strong>Batch Fill (0)</strong> now opens a settings modal first (choose scope, status 0/1–4, max words, Offline IndexedDB priority, and Online fallback). Customize reader colors for <em>Headline</em>, <em>Subheadline</em>, <em>Blockquote</em>, <em>Bold</em>, <em>Code</em>, and <em>Italic</em> with live preview &amp; savable presets in <strong>Settings → Reading</strong>.</span><span class="tut-tip-badge">🚀 <strong>Deploy Anywhere (Netlify Drop):</strong> Rename this single HTML file to <code>index.html</code> inside an empty folder, then drag &amp; drop that folder onto Netlify Drop. Served over <code>https://</code>, IndexedDB, AudioDB, DecompressionStream (<code>.jsonl.gz</code>), and all presets work reliably across desktop, tablet, and phone.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s</strong><ul><li>Read material you enjoy (<em>i+1</em>) consistently, even 10 minutes a day.</li><li>Put <strong>.epub</strong> books in a <strong>Books</strong> folder to filter them cleanly in <em>Reading Stats</em>.</li><li>Download a <strong>Full Backup (.zip)</strong> monthly to safeguard both data and cached audio.</li><li>Use <strong>⏱ Track Reading</strong> to build momentum and track your real WPM.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts</strong><ul><li>Don’t import DRM-protected EPUBs (locked store files cannot be parsed in browser).</li><li>Don’t press <strong>Reset All Data</strong> without downloading a fresh backup first.</li><li>Don’t memorize isolated words—always review real <strong>Context Sentences</strong>.</li><li>Don’t leave the session timer running overnight or your WPM average will skew.</li></ul></div></div>` : `<div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (16 Panduan Pemula–Mahir)</strong>
+<details class="tut-acc"><summary>16. Tablet Display Settings &amp; Instant Presets</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Controls for reading font size, UI scale (80%–130%), density, and Inspector width.</span><p>Tune the layout in <strong>Settings</strong> for desktop or tablet, then save reusable <strong>Presets</strong> for one-click switching.</p><span class="tut-why-badge">🎯 Why it helps: Comfortable typography lets you read longer sessions with far less eye strain.</span></div></details><details class="tut-acc"><summary>17. Import .EPUB Books Automatically into Subtabs</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Upload <code>.epub</code> e-books directly in <strong>+ Import</strong>. LexiPage automatically splits chapters into <strong>Markdown Subtabs</strong> inside the <strong>Books</strong> folder.</span><span class="tut-why-badge">🎯 Why it helps: Reading full English books chapter by chapter with word &amp; WPM tracking accelerates real fluency.</span></div></details><details class="tut-acc"><summary>18. Reading Session Tracker (Strava of Reading) &amp; Quick Shortcuts</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Track reading time, start/end words via the full-essay visual picker, WPM, 30-day heatmap, and peak reading hours in <strong>Dashboard → ⏱ Reading Stats</strong> (with folder filter).</span><span class="tut-tip-badge">⌨ Shortcuts: <code>Alt+1</code> Overview · <code>Alt+R</code> Ranks · <code>Alt+T</code> Reading Stats · <code>Alt+A</code> Activity &amp; SRS · <code>Alt+B</code> Badges · <code>Alt+D</code> Backup &amp; Data.</span></div></details><details class="tut-acc"><summary>19. Offline Dictionary Packs (IndexedDB) &amp; C1–C2 Words (amalgamation, abate)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is &amp; What IndexedDB is:</strong> <strong>IndexedDB</strong> is a permanent "filing cabinet" built into your browser storage—unlike temporary RAM. Because LexiPage stores dictionary packs inside IndexedDB instead of inside the HTML file, you only <strong>import 1 time per device</strong>, the HTML stays light (~1.3 MB) on tablets, and word lookups take &lt;5 ms offline.</span><span class="tut-how-badge"><strong>Pack Sizes &amp; How to Use:</strong> Compact packs (5k–10k words, ~1–3 MB) cover A1–B2. <strong>Full packs (50,000–120,000 words, ~15–40 MB)</strong> cover most <strong>C1–C2</strong> words like <em>amalgamation</em> and <em>to abate</em>. Open <strong>Settings → Backup &amp; Data → Offline Dictionary Packs</strong>, click <strong>Import Dictionary Pack (.json / .jsonl / .zip)</strong>, or test with <strong>Sample C2 Pack (.json)</strong>. Then just click any word in the Reader (or use <strong>Word/Passage</strong>)—offline definitions appear automatically in <strong>Word &amp; Notes</strong> with an <strong>Offline · IndexedDB</strong> badge. Every online <strong>Auto-Fill / Translate</strong> also auto-caches to IndexedDB forever!</span><span class="tut-why-badge">🎯 Why it matters: You can read heavy C1–C2 books on flights or offline without waiting for internet, and your personal vocabulary cards are never overwritten—offline dictionaries complement your cards and online APIs.</span><span class="tut-tip-badge"><strong>✅ Do's:</strong> Keep LexiPage in the same folder/URL · Import 1× per browser/device · Use Full Backup (<code>.zip</code>) before clearing browser data · Use the chunked importer patiently on large 50k–120k packs.<br/><strong>⛔ Don'ts:</strong> Do not use Incognito/Private mode (IndexedDB wipes when closed) · Do not embed 30–80 MB dictionaries directly inside the HTML · Do not clear Site Data/Cookies unless backed up.</span></div></details><details class="tut-acc"><summary>20. Known Words Growth Chart, Batch Fill Settings, Custom UI Colors &amp; Cloud Hosting</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Known Words Growth Chart:</strong> Located at the top of <strong>Dashboard → Overview</strong> right above <em>7-Day Review &amp; Learning Activity</em>. Switch between <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, and <code>All</code>, click <strong>⤢ Expand</strong> for a taller view, and watch the Y-axis baseline auto-adjust as your vocabulary grows.</span><span class="tut-how-badge"><strong>Batch Fill Settings &amp; Custom Colors:</strong> Clicking <strong>Batch Fill (0)</strong> now opens a settings modal first (choose scope, status 0/1–4, max words, Offline IndexedDB priority, and Online fallback). Customize reader colors for <em>Headline</em>, <em>Subheadline</em>, <em>Blockquote</em>, <em>Bold</em>, <em>Code</em>, and <em>Italic</em> with live preview &amp; savable presets in <strong>Settings → Reading</strong>.</span><span class="tut-tip-badge">🚀 <strong>Deploy on Cloudflare Pages / GitHub Pages:</strong> Name this file <code>index.html</code> inside your deploy folder/repo alongside <code>manifest.json</code>, <code>sw.js</code>, and the 3 PNG icons. Served over <code>https://</code>, IndexedDB, AudioDB, DecompressionStream (<code>.jsonl.gz</code>), and all presets work reliably across desktop, tablet, and phone.</span></div></details>
+<details class="tut-acc"><summary>21. Bookmark History, Cross-Subtab Search, Smart Flashcards &amp; Reading Heatmap (Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Bookmark History:</strong> Click the <strong>🕓</strong> history button next to the Bookmark button to revisit previous reading spots with exact subtab name, paragraph number, scroll %, and timestamp — jumping switches subtabs automatically.</span><span class="tut-how-badge"><strong>Cross-Subtab &amp; Smart Review:</strong> Passage search now scans every subtab in multi-chapter books. Flashcard Studio uses Fisher-Yates shuffling with anti-clustering so cards from the same sentence/level don't pile up, and prioritizes sentences from the active passage.</span><span class="tut-why-badge">📊 <strong>Reading Sessions Heatmap:</strong> Open <strong>Dashboard → Reading Stats</strong> for a full-year M–S / Jan–Dec heatmap counting strictly saved reading sessions. All of these work 100% <strong>offline</strong>.</span></div></details>
+<details class="tut-acc"><summary>22. Multi-Provider AI Endpoint, Auto-Fallback &amp; AI Tutor (Offline &amp; Online)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Where to Configure:</strong> Open <strong>Settings → AI Endpoint</strong> to check and rank multiple OpenAI-compatible providers using the <strong>↑ / ↓</strong> priority buttons (saved reliably in <strong>IndexedDB</strong> even when <code>localStorage</code> is full).</span><span class="tut-how-badge"><strong>Offline vs. Online Providers:</strong><br/>• <strong>Offline (Local, Unlimited):</strong> <em>Termux</em> (<code>localhost:8080</code>), <em>Ollama</em> (<code>localhost:11434</code>), <em>LM Studio</em> (<code>localhost:1234</code> + CORS). No API Key needed.<br/>• <strong>Online (Cloud API):</strong> <em>Gemini API</em> (Google AI Studio), <em>Groq</em>, <em>OpenRouter (:free)</em>, <em>Mistral</em>. If provider #1 hits <code>HTTP 429</code> or is offline, LexiPage automatically falls back to the next enabled provider.</span><span class="tut-tip-badge">✨ <strong>AI Tutor Modal:</strong> Supports 5 modes — Context Explanation, Grammar Breakdown, Flashcard Draft, Simplify (B1/B2), and Comprehension Quiz — complete with a live source badge and daily quota estimate.</span></div></details>
+<details class="tut-acc"><summary>23. Cloudflare Pages &amp; GitHub Pages Updates + Top PWA Refresh (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Safe Updating:</strong> Replace <code>index.html</code> inside your <strong>existing</strong> Cloudflare Pages project or GitHub Pages repository (do not create a new URL, or browser storage will separate).</span><span class="tut-how-badge"><strong>Refresh UI Cache Only:</strong> After deploying, open <strong>Settings → Backup &amp; Data</strong> and click the <strong>topmost button</strong> (<em>🔄 Reload Latest Version — Clear UI Cache Only</em>). Your passages, vocab, audio, bookmarks, and AI settings in IndexedDB stay untouched.</span><span class="tut-tip-badge">🌐 <strong>Online Image Fallback:</strong> Remote article images blocked by hotlink/CORS automatically retry via the <code>wsrv.nl</code> proxy while connected online.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s</strong><ul><li>Read material you enjoy (<em>i+1</em>) consistently, even 10 minutes a day.</li><li>Put <strong>.epub</strong> books in a <strong>Books</strong> folder to filter them cleanly in <em>Reading Stats</em>.</li><li>Download a <strong>Full Backup (.zip)</strong> monthly to safeguard both data and cached audio.</li><li>Use <strong>⏱ Track Reading</strong> to build momentum and track your real WPM.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts</strong><ul><li>Don’t import DRM-protected EPUBs (locked store files cannot be parsed in browser).</li><li>Don’t press <strong>Reset All Data</strong> without downloading a fresh backup first.</li><li>Don’t memorize isolated words—always review real <strong>Context Sentences</strong>.</li><li>Don’t leave the session timer running overnight or your WPM average will skew.</li></ul></div></div>` : `<div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (23 Panduan Pemula–Mahir — Offline &amp; Online)</strong>
   <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">Klik tiap bagian di bawah untuk mempelajari <strong>apa fungsinya</strong>, <strong>cara pakai</strong>, dan <strong>kenapa penting untuk belajar Bahasa Inggris</strong>.</div>
 </div>
 <details class="tut-acc" open><summary>1. Mulai &amp; Import Teks Bahasa Inggris</summary><div class="tut-acc-body"><div class="tut-meta-grid"><span class="tut-what-badge"><strong>Apa itu:</strong> Tempat memasukkan artikel, buku, transkrip podcast, atau catatan ke ruang baca interaktif.</span></div><ol><li>Klik <strong>+ Import</strong> di bar atas.</li><li>Tempel teks biasa / <strong>Markdown</strong> (<code>#</code>, <code>##</code>) atau unggah file <code>.txt</code>, <code>.md</code>, <code>.html</code>.</li><li>Beri judul, pilih <strong>Folder</strong>, dan pecah bacaan panjang ke beberapa <strong>Subtabs / Bab</strong>.</li></ol><span class="tut-why-badge">🎯 Kenapa penting: Membaca materi yang kamu suka (<em>Comprehensible Input</em>) membangun kosakata jauh lebih cepat daripada menghafal daftar kata kering.</span><span class="tut-tip-badge">💡 Tip: Gunakan <code>#</code>/<code>##</code> agar tab <strong>📑 Navigasi</strong> otomatis jadi Daftar Isi interaktif.</span></div></details>
@@ -39084,7 +39230,10 @@
 <details class="tut-acc"><summary>13. Dashboard, Global Unique Words &amp; Gamifikasi</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Halaman statistik progres belajar, XP, streak harian, dan tingkat penguasaan setiap bacaan.</span><p>KPI <strong>Known Words</strong> menghitung kata unik lintas seluruh passage + vocab bank tanpa duplikasi. Di tab <strong>Passages</strong>, gunakan filter Folder &amp; Sort untuk melihat bacaan yang paling perlu diulang.</p><span class="tut-why-badge">🎯 Kenapa penting: Melihat angka progres nyata &amp; streak harian menjaga motivasi belajar tetap konsisten.</span></div></details>
 <details class="tut-acc"><summary>14. Pencarian Cepat Ctrl + O (Word / Passage)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Kotak pencarian kilat yang bisa dipanggil dari mana saja lewat keyboard.</span><p>Tekan <strong>Ctrl + O</strong> untuk mencari kata, arti, maupun judul/folder passage. Gunakan tombol panah <strong>↑ / ↓</strong> lalu <strong>Enter</strong> untuk langsung melompat ke hasil.</p><span class="tut-why-badge">🎯 Kenapa penting: Menghemat waktu saat koleksi bacaan dan kosakatamu sudah mencapai ratusan hingga ribuan item.</span></div></details>
 <details class="tut-acc"><summary>15. Penyimpanan IndexedDB (StateDB &amp; AudioDB) &amp; Backup</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Sistem penyimpanan lokal browser berkapasitas besar (ratusan MB) untuk teks, kosakata, catatan, dan file audio offline.</span><p>Gunakan <strong>Batch Audio Studio</strong> untuk menyimpan audio ke <code>AudioDB</code>. Untuk mencadangkan semuanya (teks + audio), gunakan <strong>Settings → Backup Lengkap (.zip)</strong>. Untuk teks saja, gunakan <strong>Backup Ringan (.json)</strong>.</p><span class="tut-why-badge">🎯 Kenapa penting: Data aman saat browser penuh, dan backup rutin melindungi progresmu jika ganti perangkat atau hapus cache.</span></div></details>
-<details class="tut-acc"><summary>16. Pengaturan Tampilan Tablet &amp; Preset Instan</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Kontrol ukuran font bacaan, skala antarmuka (80%–130%), kepadatan layout, dan lebar panel kanan.</span><p>Di <strong>Settings</strong>, atur tampilan paling nyaman untuk laptop maupun tablet, lalu simpan sebagai <strong>Preset</strong> agar bisa berganti tampilan dalam satu klik.</p><span class="tut-why-badge">🎯 Kenapa penting: Kenyamanan mata saat membaca panjang membuat sesi belajar lebih lama dan tidak cepat lelah.</span></div></details><details class="tut-acc"><summary>17. Import File Buku .EPUB Otomatis jadi Subtab</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Unggah e-book <code>.epub</code> langsung dari menu <strong>+ Import</strong>. LexiPage otomatis memecah tiap bab menjadi <strong>Subtab Markdown</strong> di folder <strong>Books</strong>.</span><span class="tut-why-badge">🎯 Kenapa penting: Membaca buku Inggris asli bab demi bab dengan tracking kata &amp; WPM adalah jalur tercepat menuju kefasihan.</span></div></details><details class="tut-acc"><summary>18. Reading Session Tracker (Strava of Reading) &amp; Shortcut Cepat</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Lacak waktu membaca, kata awal–akhir (via tampilan full passage interaktif), WPM, serta lihat heatmap 30 hari &amp; jam baca puncak di <strong>Dashboard → ⏱ Reading Stats</strong> (bisa difilter per folder).</span><span class="tut-tip-badge">⌨ Shortcut Cepat: <code>Alt+1</code> Overview · <code>Alt+R</code> Ranks · <code>Alt+T</code> Reading Stats · <code>Alt+A</code> Activity &amp; SRS · <code>Alt+B</code> Badges · <code>Alt+D</code> Backup &amp; Data.</span></div></details><details class="tut-acc"><summary>19. Kamus &amp; Sinonim Offline (IndexedDB) — Termasuk Kata C1–C2 (amalgamation, abate)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu &amp; Apa itu IndexedDB:</strong> <strong>IndexedDB</strong> adalah "lemari arsip permanen" bawaan browser di penyimpanan perangkatmu (bukan memori sementara/RAM). Karena kamus disimpan di IndexedDB—bukan ditanam di dalam file HTML—kamu cukup <strong>import 1 kali saja per perangkat</strong> (tidak perlu import ulang tiap sesi). File HTML tetap ringan (~1,3 MB) di tablet dan pencarian 1 kata cuma butuh &lt;5 ms.</span><span class="tut-how-badge"><strong>Pilihan Pack &amp; Cara Pakai:</strong> Pack Ringkas (5k–10k kata, ~1–3 MB) cocok untuk A1–B2. <strong>Pack Lengkap (50.000–120.000 kata, ~15–40 MB)</strong> mencakup mayoritas kata <strong>C1–C2</strong> seperti <em>amalgamation</em> dan <em>to abate</em>. Buka <strong>Settings → Backup &amp; Data → Offline Dictionary Packs</strong>, klik <strong>Import Dictionary Pack (.json / .jsonl / .zip)</strong> (atau coba tombol <strong>Contoh Pack C2 (.json)</strong>). Setelah terpasang, cukup <strong>klik kata di teks bacaan</strong> atau cari lewat <strong>Word/Passage</strong>—definisi &amp; sinonim langsung tampil otomatis di panel <strong>Word &amp; Notes</strong> dengan badge <strong>Offline · IndexedDB</strong>. Hasil lookup online (<strong>Auto-Fill / Translate</strong>) juga otomatis masuk ke <strong>auto-cache</strong>!</span><span class="tut-why-badge">🎯 Mengapa Penting: Kamu bisa membaca buku berat C1–C2 saat di perjalanan/tanpa Wi-Fi tanpa menunggu internet. Kamus offline tidak pernah menimpa kartu vocab pribadi atau kamus online—ketiganya saling melengkapi.</span><span class="tut-tip-badge"><strong>✅ Do's (Anjuran):</strong> Simpan file HTML di folder yang sama · Import 1× saja di tiap perangkat/browser · Rutin <strong>Download Backup (.zip)</strong> · Tunggu progress bar selesai saat import pack besar 50k–120k kata.<br/><strong>⛔ Don'ts (Hindari):</strong> Jangan pakai mode <em>Incognito/Private</em> (IndexedDB terhapus saat tab ditutup) · Jangan tanam file kamus puluhan MB ke dalam HTML · Jangan klik <em>Clear Site Data</em> sebelum backup.</span></div></details><details class="tut-acc"><summary>20. Grafik Known Words Growth, Pop-Up Batch Fill, Custom Warna UI &amp; Deploy Netlify Drop</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Grafik Known Words Growth:</strong> Tampil di <strong>Dashboard → Overview</strong> tepat di atas <em>7-Day Review &amp; Learning Activity</em>. Pilih rentang <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, atau <code>All</code>, klik <strong>⤢ Expand</strong> untuk memperbesar grafik, dan sumbu Y akan otomatis menyesuaikan baseline &amp; batas atas mengikuti jumlah kata Known kamu.</span><span class="tut-how-badge"><strong>Batch Fill Pop-Up &amp; Custom Warna UI:</strong> Tombol <strong>Batch Fill (0)</strong> sekarang membuka pop-up pengaturan terlebih dulu (cakupan passage, filter status 0 / 1–4, batas maksimum kata, prioritas kamus offline IndexedDB, dan fallback online). Warna <em>Headline</em>, <em>Subheadline</em>, <em>Blockquote</em>, <em>Bold</em>, <em>Code</em>, dan <em>Italic</em> bisa diubah langsung dengan live preview &amp; simpan preset di <strong>Settings → Reading</strong>.</span><span class="tut-tip-badge">🚀 <strong>Siap Deploy di Netlify Drop &amp; Multi-Device:</strong> Ubah nama file HTML tunggal ini menjadi <code>index.html</code> di dalam satu folder kosong, lalu seret folder tersebut ke Netlify Drop. Karena berjalan lewat <code>https://</code>, IndexedDB, AudioDB, streaming <code>.jsonl.gz</code>, dan semua preset bekerja lebih stabil di laptop, tablet, maupun HP.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s (Lakukan)</strong><ul><li>Baca materi yang kamu sukai (<em>i+1</em>) secara rutin meski 10 menit/hari.</li><li>Simpan file <strong>.epub</strong> di folder <strong>Books</strong> agar mudah difilter di <em>Reading Stats</em>.</li><li>Unduh <strong>Backup Lengkap (.zip)</strong> sebulan sekali untuk mengamankan audio + data.</li><li>Gunakan <strong>⏱ Track Reading</strong> untuk membangun kebiasaan &amp; memantau WPM asli.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts (Hindari)</strong><ul><li>Jangan import EPUB ber-DRM (file terkunci toko buku tidak bisa dibaca browser).</li><li>Jangan klik <strong>Reset All Data</strong> sebelum mengunduh backup terbaru.</li><li>Jangan menghafal kata tanpa konteks kalimat—selalu cek tab biru <strong>Context Sentences</strong>.</li><li>Jangan lupa hentikan/simpan timer sesi baca saat selesai agar WPM tetap akurat.</li></ul></div></div>`;
+<details class="tut-acc"><summary>16. Pengaturan Tampilan Tablet &amp; Preset Instan</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Kontrol ukuran font bacaan, skala antarmuka (80%–130%), kepadatan layout, dan lebar panel kanan.</span><p>Di <strong>Settings</strong>, atur tampilan paling nyaman untuk laptop maupun tablet, lalu simpan sebagai <strong>Preset</strong> agar bisa berganti tampilan dalam satu klik.</p><span class="tut-why-badge">🎯 Kenapa penting: Kenyamanan mata saat membaca panjang membuat sesi belajar lebih lama dan tidak cepat lelah.</span></div></details><details class="tut-acc"><summary>17. Import File Buku .EPUB Otomatis jadi Subtab</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Unggah e-book <code>.epub</code> langsung dari menu <strong>+ Import</strong>. LexiPage otomatis memecah tiap bab menjadi <strong>Subtab Markdown</strong> di folder <strong>Books</strong>.</span><span class="tut-why-badge">🎯 Kenapa penting: Membaca buku Inggris asli bab demi bab dengan tracking kata &amp; WPM adalah jalur tercepat menuju kefasihan.</span></div></details><details class="tut-acc"><summary>18. Reading Session Tracker (Strava of Reading) &amp; Shortcut Cepat</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Lacak waktu membaca, kata awal–akhir (via tampilan full passage interaktif), WPM, serta lihat heatmap 30 hari &amp; jam baca puncak di <strong>Dashboard → ⏱ Reading Stats</strong> (bisa difilter per folder).</span><span class="tut-tip-badge">⌨ Shortcut Cepat: <code>Alt+1</code> Overview · <code>Alt+R</code> Ranks · <code>Alt+T</code> Reading Stats · <code>Alt+A</code> Activity &amp; SRS · <code>Alt+B</code> Badges · <code>Alt+D</code> Backup &amp; Data.</span></div></details><details class="tut-acc"><summary>19. Kamus &amp; Sinonim Offline (IndexedDB) — Termasuk Kata C1–C2 (amalgamation, abate)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu &amp; Apa itu IndexedDB:</strong> <strong>IndexedDB</strong> adalah "lemari arsip permanen" bawaan browser di penyimpanan perangkatmu (bukan memori sementara/RAM). Karena kamus disimpan di IndexedDB—bukan ditanam di dalam file HTML—kamu cukup <strong>import 1 kali saja per perangkat</strong> (tidak perlu import ulang tiap sesi). File HTML tetap ringan (~1,3 MB) di tablet dan pencarian 1 kata cuma butuh &lt;5 ms.</span><span class="tut-how-badge"><strong>Pilihan Pack &amp; Cara Pakai:</strong> Pack Ringkas (5k–10k kata, ~1–3 MB) cocok untuk A1–B2. <strong>Pack Lengkap (50.000–120.000 kata, ~15–40 MB)</strong> mencakup mayoritas kata <strong>C1–C2</strong> seperti <em>amalgamation</em> dan <em>to abate</em>. Buka <strong>Settings → Backup &amp; Data → Offline Dictionary Packs</strong>, klik <strong>Import Dictionary Pack (.json / .jsonl / .zip)</strong> (atau coba tombol <strong>Contoh Pack C2 (.json)</strong>). Setelah terpasang, cukup <strong>klik kata di teks bacaan</strong> atau cari lewat <strong>Word/Passage</strong>—definisi &amp; sinonim langsung tampil otomatis di panel <strong>Word &amp; Notes</strong> dengan badge <strong>Offline · IndexedDB</strong>. Hasil lookup online (<strong>Auto-Fill / Translate</strong>) juga otomatis masuk ke <strong>auto-cache</strong>!</span><span class="tut-why-badge">🎯 Mengapa Penting: Kamu bisa membaca buku berat C1–C2 saat di perjalanan/tanpa Wi-Fi tanpa menunggu internet. Kamus offline tidak pernah menimpa kartu vocab pribadi atau kamus online—ketiganya saling melengkapi.</span><span class="tut-tip-badge"><strong>✅ Do's (Anjuran):</strong> Simpan file HTML di folder yang sama · Import 1× saja di tiap perangkat/browser · Rutin <strong>Download Backup (.zip)</strong> · Tunggu progress bar selesai saat import pack besar 50k–120k kata.<br/><strong>⛔ Don'ts (Hindari):</strong> Jangan pakai mode <em>Incognito/Private</em> (IndexedDB terhapus saat tab ditutup) · Jangan tanam file kamus puluhan MB ke dalam HTML · Jangan klik <em>Clear Site Data</em> sebelum backup.</span></div></details><details class="tut-acc"><summary>20. Grafik Known Words Growth, Pop-Up Batch Fill, Custom Warna UI &amp; Hosting Cloud</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Grafik Known Words Growth:</strong> Tampil di <strong>Dashboard → Overview</strong> tepat di atas <em>7-Day Review &amp; Learning Activity</em>. Pilih rentang <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, atau <code>All</code>, klik <strong>⤢ Expand</strong> untuk memperbesar grafik, dan sumbu Y akan otomatis menyesuaikan baseline &amp; batas atas mengikuti jumlah kata Known kamu.</span><span class="tut-how-badge"><strong>Batch Fill Pop-Up &amp; Custom Warna UI:</strong> Tombol <strong>Batch Fill (0)</strong> sekarang membuka pop-up pengaturan terlebih dulu (cakupan passage, filter status 0 / 1–4, batas maksimum kata, prioritas kamus offline IndexedDB, dan fallback online). Warna <em>Headline</em>, <em>Subheadline</em>, <em>Blockquote</em>, <em>Bold</em>, <em>Code</em>, dan <em>Italic</em> bisa diubah langsung dengan live preview &amp; simpan preset di <strong>Settings → Reading</strong>.</span><span class="tut-tip-badge">🚀 <strong>Deploy di Cloudflare Pages &amp; GitHub Pages:</strong> Simpan file HTML ini sebagai <code>index.html</code> bersama <code>manifest.json</code>, <code>sw.js</code>, dan 3 ikon PNG. Karena berjalan lewat <code>https://</code>, IndexedDB, AudioDB, streaming <code>.jsonl.gz</code>, dan semua preset bekerja stabil di laptop, tablet, maupun HP.</span></div></details>
+<details class="tut-acc"><summary>21. Riwayat Bookmark, Pencarian Lintas Subtab, Flashcard Pintar &amp; Heatmap Bacaan (Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Riwayat Bookmark:</strong> Klik tombol riwayat (<strong>🕓</strong>) di dekat tombol Bookmark untuk melihat posisi baca sebelumnya lengkap dengan nama subtab, nomor paragraf, persen scroll, dan tanggal/jam — saat diklik, subtab langsung berpindah otomatis.</span><span class="tut-how-badge"><strong>Lintas Subtab &amp; Acak Anti-Clustering:</strong> Pencarian di dalam passage kini memindai seluruh subtab buku multi-bab. Flashcard Studio memakai pengacakan <em>Fisher-Yates</em> anti-clustering agar kartu dari kalimat/level sama tidak menumpuk, dan memprioritaskan kalimat dari passage aktif.</span><span class="tut-why-badge">📊 <strong>Reading Sessions Heatmap:</strong> Buka <strong>Dashboard → Reading Stats</strong> untuk melihat heatmap tahunan (Sen–Min / Jan–Des) khusus sesi membaca yang disimpan. Seluruh fitur ini berjalan 100% <strong>offline</strong>.</span></div></details>
+<details class="tut-acc"><summary>22. Multi-Provider AI Endpoint, Auto-Fallback &amp; AI Tutor (Offline &amp; Online)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Tempat Pengaturan:</strong> Buka tab baru <strong>Settings → AI Endpoint</strong> untuk mencentang dan mengatur urutan prioritas provider memakai tombol <strong>↑ / ↓</strong> (tersimpan aman di <strong>IndexedDB</strong> meski <code>localStorage</code> penuh).</span><span class="tut-how-badge"><strong>Pilihan Offline vs Online:</strong><br/>• <strong>Offline (Lokal, Unlimited):</strong> <em>Termux</em> (<code>localhost:8080</code>), <em>Ollama</em> (<code>localhost:11434</code>), <em>LM Studio</em> (<code>localhost:1234</code> + CORS). Tanpa API Key.<br/>• <strong>Online (Cloud API):</strong> <em>Gemini API</em> (Google AI Studio), <em>Groq</em>, <em>OpenRouter (:free)</em>, <em>Mistral</em>. Jika provider #1 limit (<code>HTTP 429</code>) atau offline, sistem otomatis pindah ke provider aktif berikutnya.</span><span class="tut-tip-badge">✨ <strong>Modal AI Tutor:</strong> 5 mode — Penjelasan Konteks, Bedah Grammar, Draf Flashcard, Sederhanakan (B1/B2), dan Kuis Bacaan — lengkap dengan badge sumber, latency, dan estimasi kuota harian.</span></div></details>
+<details class="tut-acc"><summary>23. Update di Cloudflare Pages &amp; GitHub Pages + Tombol Refresh PWA Teratas (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Update Aman:</strong> Timpa file <code>index.html</code> pada project <strong>Cloudflare Pages</strong> atau repo <strong>GitHub Pages</strong> yang <strong>sudah ada</strong> (jangan buat URL baru agar data lokal tidak terpisah).</span><span class="tut-how-badge"><strong>Hapus Cache UI Saja:</strong> Setelah selesai deploy, buka <strong>Settings → Backup &amp; Data</strong> dan klik tombol <strong>paling atas</strong> (<em>🔄 Muat Ulang Versi Terbaru — Hapus Cache UI Saja</em>). Data bacaan, vocab, audio, bookmark, dan setting AI di IndexedDB tetap aman.</span><span class="tut-tip-badge">🌐 <strong>Proxy Gambar Online:</strong> Gambar artikel web yang terblokir hotlink/CORS otomatis dicoba ulang lewat proxy <code>wsrv.nl</code> saat online.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s (Lakukan)</strong><ul><li>Baca materi yang kamu sukai (<em>i+1</em>) secara rutin meski 10 menit/hari.</li><li>Simpan file <strong>.epub</strong> di folder <strong>Books</strong> agar mudah difilter di <em>Reading Stats</em>.</li><li>Unduh <strong>Backup Lengkap (.zip)</strong> sebulan sekali untuk mengamankan audio + data.</li><li>Gunakan <strong>⏱ Track Reading</strong> untuk membangun kebiasaan &amp; memantau WPM asli.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts (Hindari)</strong><ul><li>Jangan import EPUB ber-DRM (file terkunci toko buku tidak bisa dibaca browser).</li><li>Jangan klik <strong>Reset All Data</strong> sebelum mengunduh backup terbaru.</li><li>Jangan menghafal kata tanpa konteks kalimat—selalu cek tab biru <strong>Context Sentences</strong>.</li><li>Jangan lupa hentikan/simpan timer sesi baca saat selesai agar WPM tetap akurat.</li></ul></div></div>`;
         }
 
         // Switch PS Controller guide between ID and EN
@@ -58560,6 +58709,938 @@ FORMAT JSON WAJIB:
 })();
 </script>
 
+
+
+<!-- ===== LexiPage v4.01: Multi-Provider AI Endpoint + Auto-Fallback + Source Badge + Quota Tracker ===== -->
+<style id="lpAiEndpointStyle">
+  .lp-ai-card {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(139, 92, 246, 0.38);
+    background: rgba(139, 92, 246, 0.06);
+  }
+  .lp-ai-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .lp-ai-title {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lp-ai-prov-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lp-ai-prov {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.32);
+  }
+  .lp-ai-prov.is-enabled {
+    border-color: rgba(139, 92, 246, 0.65);
+    background: rgba(139, 92, 246, 0.09);
+  }
+  .lp-ai-prov-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lp-ai-prov-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .lp-ai-prio-badge {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.25);
+    border: 1px solid rgba(139, 92, 246, 0.45);
+  }
+  .lp-ai-quota-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 11px;
+    opacity: 0.88;
+  }
+  .lp-ai-qbar {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+  }
+  .lp-ai-qfill {
+    height: 100%;
+    border-radius: 999px;
+    background: #34d399;
+    transition: width 0.2s ease;
+  }
+  .lp-ai-qfill.is-warn { background: #fbbf24; }
+  .lp-ai-qfill.is-low { background: #f87171; }
+  .lp-ai-prov-details {
+    margin-top: 8px;
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .lp-ai-prov.is-expanded .lp-ai-prov-details { display: grid; }
+  .lp-ai-field label {
+    display: block;
+    font-size: 11px;
+    opacity: 0.82;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+  .lp-ai-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    font-size: 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: rgba(15, 23, 42, 0.45);
+    color: inherit;
+  }
+  .lp-ai-row2 {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: 6px;
+  }
+  .lp-ai-status { font-size: 11.5px; margin-top: 4px; }
+  .lp-ai-status.is-ok { color: #34d399; }
+  .lp-ai-status.is-err { color: #f87171; }
+  .lp-ai-note {
+    font-size: 11px;
+    opacity: 0.72;
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  .lp-ai-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99980;
+    background: rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lp-ai-modal-backdrop.is-open { display: flex; }
+  .lp-ai-modal {
+    width: min(700px, 100%);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: var(--bg-panel, #1e1e2e);
+    color: var(--text, #f1f5f9);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .lp-ai-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    gap: 10px;
+  }
+  .lp-ai-modal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px 0;
+  }
+  .lp-ai-tab {
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .lp-ai-tab.is-active {
+    background: rgba(139, 92, 246, 0.25);
+    border-color: rgba(139, 92, 246, 0.85);
+  }
+  .lp-ai-modal-body {
+    padding: 12px 16px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lp-ai-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 76px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.4);
+    color: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .lp-ai-source-badge {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #6ee7b7;
+  }
+  .lp-ai-source-badge.is-show { display: inline-flex; }
+  .lp-ai-output {
+    min-height: 110px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.32);
+    font-size: 13.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .lp-ai-run-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lp-ai-meta { font-size: 11.5px; opacity: 0.78; }
+</style>
+
+<div class="lp-ai-modal-backdrop" id="lpAiModal" role="dialog" aria-modal="true" aria-labelledby="lpAiModalTitle">
+  <div class="lp-ai-modal">
+    <div class="lp-ai-modal-head">
+      <div style="font-weight:700;font-size:15px;" id="lpAiModalTitle">✨ AI Tutor (Multi-Provider + Auto-Fallback)</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="btn btn-xs" id="lpAiOpenSettingsBtn">⚙️ Atur Provider</button>
+        <button type="button" class="btn btn-xs" id="lpAiCloseModalBtn">✕</button>
+      </div>
+    </div>
+    <div class="lp-ai-modal-tabs" id="lpAiTabs">
+      <button type="button" class="lp-ai-tab is-active" data-ai-mode="context">Explain in Context</button>
+      <button type="button" class="lp-ai-tab" data-ai-mode="grammar">Explain Grammar</button>
+      <button type="button" class="lp-ai-tab" data-ai-mode="card">Auto-Fill Card</button>
+      <button type="button" class="lp-ai-tab" data-ai-mode="simplify">Simplify (B1/B2)</button>
+      <button type="button" class="lp-ai-tab" data-ai-mode="quiz">Quick Quiz</button>
+    </div>
+    <div class="lp-ai-modal-body">
+      <div style="font-size:11.5px;opacity:.75;">Teks / kata target (otomatis diambil dari seleksi atau paragraf aktif, bisa diedit):</div>
+      <textarea class="lp-ai-textarea" id="lpAiInput" placeholder="Pilih kata atau kalimat di reader, atau tempel teks bahasa Inggris di sini..."></textarea>
+      <div class="lp-ai-run-row">
+        <span class="lp-ai-meta" id="lpAiModelMeta">Memuat status provider...</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-xs" id="lpAiCopyOutBtn">Copy Hasil</button>
+          <button type="button" class="btn btn-sm btn-primary" id="lpAiRunBtn">✨ Tanya AI</button>
+        </div>
+      </div>
+      <div class="lp-ai-source-badge" id="lpAiSourceBadge"></div>
+      <div class="lp-ai-output" id="lpAiOutput">Klik "Tanya AI" untuk mulai. Bila AI #1 limit (HTTP 429) atau offline, sistem otomatis geser ke provider aktif berikutnya.</div>
+    </div>
+  </div>
+</div>
+
+<script id="lpAiEndpointScript">
+(function () {
+  const STORE_KEY = "lexipage_ai_providers_v2";
+  const LEGACY_KEY = "lexipage_ai_endpoint_v1";
+  const USAGE_KEY = "lexipage_ai_usage_daily_v1";
+
+  const DEFAULT_PROVIDERS = [
+    {
+      id: "termux",
+      name: "Termux (Offline Tablet)",
+      url: "http://localhost:8080/v1/chat/completions",
+      model: "local-model",
+      apiKey: "",
+      dailyLimit: 0,
+      enabled: false,
+      local: true,
+      hint: "Kosongkan API Key. Jalankan llama-server di Termux pada port 8080."
+    },
+    {
+      id: "gemini",
+      name: "Gemini API (Online)",
+      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      model: "gemini-2.5-flash",
+      apiKey: "",
+      dailyLimit: 100,
+      enabled: false,
+      local: false,
+      hint: "API Key gratis dari Google AI Studio (kuota terpisah dari Google AI Plus)."
+    },
+    {
+      id: "groq",
+      name: "Groq (Online Cepat)",
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      model: "openai/gpt-oss-120b",
+      apiKey: "",
+      dailyLimit: 100,
+      enabled: false,
+      local: false,
+      hint: "API Key gratis dari console.groq.com (10–30 RPM, sangat cepat)."
+    },
+    {
+      id: "openrouter",
+      name: "OpenRouter (:free)",
+      url: "https://openrouter.ai/api/v1/chat/completions",
+      model: "google/gemma-4-31b-it:free",
+      apiKey: "",
+      dailyLimit: 50,
+      enabled: false,
+      local: false,
+      hint: "API Key gratis dari openrouter.ai (50 req/hari untuk model berakhiran :free)."
+    },
+    {
+      id: "mistral",
+      name: "Mistral (Free Mode)",
+      url: "https://api.mistral.ai/v1/chat/completions",
+      model: "mistral-small-latest",
+      apiKey: "",
+      dailyLimit: 100,
+      enabled: false,
+      local: false,
+      hint: "API Key gratis dari console.mistral.ai."
+    },
+    {
+      id: "ollama",
+      name: "Ollama (Offline Laptop)",
+      url: "http://localhost:11434/v1/chat/completions",
+      model: "qwen3.5:4b",
+      apiKey: "",
+      dailyLimit: 0,
+      enabled: false,
+      local: true,
+      hint: "Kosongkan API Key. Jalankan ollama run qwen3.5:4b di laptop."
+    },
+    {
+      id: "lmstudio",
+      name: "LM Studio (Laptop)",
+      url: "http://localhost:1234/v1/chat/completions",
+      model: "local-model",
+      apiKey: "",
+      dailyLimit: 0,
+      enabled: false,
+      local: true,
+      hint: "Kosongkan API Key. Nyalakan Local Server + CORS di LM Studio."
+    }
+  ];
+
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  // Standalone tiny IndexedDB so AI settings & priority order ALWAYS persist
+  // even when localStorage (~5 MB) is full in IndexedDB-only mode.
+  const AI_IDB_NAME = "LexiPageAiDB";
+  const AI_IDB_STORE = "kv";
+  let _aiDbPromise = null;
+  let _memCfg = null;
+  let _memUsage = null;
+
+  function openAiDb() {
+    if (_aiDbPromise) return _aiDbPromise;
+    _aiDbPromise = new Promise((resolve) => {
+      try {
+        if (!window.indexedDB) { resolve(null); return; }
+        const req = indexedDB.open(AI_IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(AI_IDB_STORE)) db.createObjectStore(AI_IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+    return _aiDbPromise;
+  }
+
+  async function idbGetAi(key) {
+    const db = await openAiDb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(AI_IDB_STORE, "readonly");
+        const r = tx.objectStore(AI_IDB_STORE).get(key);
+        r.onsuccess = () => resolve(r.result || null);
+        r.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  async function idbSetAi(key, val) {
+    const db = await openAiDb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(AI_IDB_STORE, "readwrite");
+        tx.objectStore(AI_IDB_STORE).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  function mergeWithDefaults(parsed) {
+    const baseMap = new Map(DEFAULT_PROVIDERS.map(d => [d.id, Object.assign({}, d)]));
+    const out = [];
+    const seen = new Set();
+    if (parsed && Array.isArray(parsed.providers)) {
+      parsed.providers.forEach(p => {
+        if (!p || !p.id || seen.has(p.id)) return;
+        seen.add(p.id);
+        const def = baseMap.get(p.id) || {};
+        out.push(Object.assign({}, def, p));
+      });
+    }
+    DEFAULT_PROVIDERS.forEach(d => {
+      if (!seen.has(d.id)) out.push(Object.assign({}, d));
+    });
+    return { providers: out };
+  }
+
+  function loadUsage() {
+    const t = todayStr();
+    if (_memUsage && _memUsage.date === t && _memUsage.counts) return _memUsage;
+    try {
+      const raw = JSON.parse(localStorage.getItem(USAGE_KEY) || "{}");
+      if (raw && raw.date === t && raw.counts) {
+        _memUsage = raw;
+        return _memUsage;
+      }
+    } catch (_) {}
+    _memUsage = { date: t, counts: {} };
+    return _memUsage;
+  }
+
+  function saveUsage(u) {
+    _memUsage = u;
+    try { localStorage.setItem(USAGE_KEY, JSON.stringify(u)); } catch (_) {}
+    idbSetAi(USAGE_KEY, u);
+  }
+
+  function recordUsage(providerId, hitLimit) {
+    const u = loadUsage();
+    const cur = u.counts[providerId] || { used: 0, limitHit: false };
+    if (hitLimit) cur.limitHit = true;
+    else cur.used += 1;
+    u.counts[providerId] = cur;
+    saveUsage(u);
+    renderProvidersList();
+    updateMeta();
+  }
+
+  function getQuotaInfo(p) {
+    const u = loadUsage();
+    const rec = u.counts[p.id] || { used: 0, limitHit: false };
+    const limit = Number(p.dailyLimit) || 0;
+    if (limit <= 0) return { used: rec.used, limit: 0, pctLeft: 100, label: `Hari ini: ${rec.used} req (Unlimited lokal)` };
+    const pctLeft = rec.limitHit ? 0 : Math.max(0, Math.round(((limit - rec.used) / limit) * 100));
+    const lbl = rec.limitHit
+      ? `Estimasi: HABIS (0% · 429) — ${rec.used}/${limit} req`
+      : `Estimasi tersisa: ~${pctLeft}% (${Math.max(0, limit - rec.used)}/${limit} req)`;
+    return { used: rec.used, limit, pctLeft, limitHit: rec.limitHit, label: lbl };
+  }
+
+  function loadCfg() {
+    if (_memCfg && Array.isArray(_memCfg.providers) && _memCfg.providers.length) return _memCfg;
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.providers) && parsed.providers.length) {
+          _memCfg = mergeWithDefaults(parsed);
+          return _memCfg;
+        }
+      }
+      // Migrate from v4.00 legacy single config if present
+      const legRaw = localStorage.getItem(LEGACY_KEY);
+      if (legRaw) {
+        const leg = JSON.parse(legRaw);
+        const list = DEFAULT_PROVIDERS.map(d => Object.assign({}, d));
+        const match = list.find(x => x.id === leg.preset) || list[0];
+        if (match) {
+          match.enabled = !!leg.enabled;
+          if (leg.url) match.url = leg.url;
+          if (leg.model) match.model = leg.model;
+          if (leg.apiKey) match.apiKey = leg.apiKey;
+        }
+        _memCfg = { providers: list };
+        return _memCfg;
+      }
+    } catch (_) {}
+    _memCfg = { providers: DEFAULT_PROVIDERS.map(d => Object.assign({}, d)) };
+    return _memCfg;
+  }
+
+  function saveCfg(cfg) {
+    _memCfg = cfg;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (_) {}
+    idbSetAi(STORE_KEY, cfg);
+    updateMeta();
+  }
+
+  async function hydrateFromIdb() {
+    const savedCfg = await idbGetAi(STORE_KEY);
+    if (savedCfg && Array.isArray(savedCfg.providers) && savedCfg.providers.length) {
+      _memCfg = mergeWithDefaults(savedCfg);
+    }
+    const savedUsage = await idbGetAi(USAGE_KEY);
+    if (savedUsage && savedUsage.date === todayStr() && savedUsage.counts) {
+      _memUsage = savedUsage;
+    }
+    renderProvidersList();
+    updateMeta();
+  }
+
+  function normalizeUrl(u) {
+    let url = String(u || "").trim();
+    if (!url) return "";
+    if (!url.endsWith("/chat/completions")) url = url.replace(/\/+$/, "") + "/chat/completions";
+    return url;
+  }
+
+  async function callSingleProvider(p, prompt, systemPrompt, opts) {
+    const endpoint = normalizeUrl(p.url);
+    if (!endpoint) return { ok: false, error: "URL kosong" };
+    if (/^https:\/\//i.test(location.protocol) && /^http:\/\//i.test(endpoint) && !/localhost|127\.0\.0\.1/i.test(endpoint)) {
+      return { ok: false, error: "Diblokir Mixed Content (HTTPS→HTTP IP lain)" };
+    }
+    const headers = { "Content-Type": "application/json" };
+    if (p.apiKey && p.apiKey.trim()) headers["Authorization"] = "Bearer " + p.apiKey.trim();
+    const messages = [];
+    if (systemPrompt) messages.push({ role: "system", content: systemPrompt });
+    messages.push({ role: "user", content: String(prompt || "") });
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs || 35000);
+    const t0 = Date.now();
+    try {
+      const resp = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          model: (p.model || "local-model").trim(),
+          messages,
+          temperature: typeof opts.temperature === "number" ? opts.temperature : 0.4,
+          max_tokens: opts.maxTokens || 700
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      const ms = Date.now() - t0;
+      if (!resp.ok) {
+        const errTxt = (await resp.text().catch(() => "")).slice(0, 140);
+        const is429 = resp.status === 429;
+        return { ok: false, status: resp.status, is429, error: is429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt || resp.statusText}` };
+      }
+      const data = await resp.json();
+      const text = data?.choices?.[0]?.message?.content || "";
+      if (!text) return { ok: false, error: "Respon kosong" };
+      return { ok: true, text: String(text).trim(), ms, provider: p };
+    } catch (e) {
+      clearTimeout(timer);
+      if (e && e.name === "AbortError") return { ok: false, error: "Timeout" };
+      return { ok: false, error: String((e && e.message) || e) };
+    }
+  }
+
+  window.lpAiGetConfig = loadCfg;
+  window.lpAiRecordUsage = recordUsage;
+  window.lpAiGetQuotaInfo = getQuotaInfo;
+  window.lpAiAskWithFallback = async function (prompt, systemPrompt, opts) {
+    opts = opts || {};
+    const cfg = loadCfg();
+    const active = opts.singleProvider
+      ? [opts.singleProvider]
+      : cfg.providers.filter(p => p.enabled);
+
+    if (!active.length) {
+      return { ok: false, error: "Belum ada AI provider yang diaktifkan. Buka Settings → AI Endpoint." };
+    }
+
+    const attempts = [];
+    for (let i = 0; i < active.length; i++) {
+      const p = active[i];
+      if (!opts.singleProvider && !navigator.onLine && !p.local) {
+        attempts.push(`${p.name}: Offline`);
+        continue;
+      }
+      const res = await callSingleProvider(p, prompt, systemPrompt, opts);
+      if (res.ok) {
+        recordUsage(p.id, false);
+        const q = getQuotaInfo(p);
+        return {
+          ok: true,
+          text: res.text,
+          ms: res.ms,
+          providerName: p.name,
+          providerId: p.id,
+          model: p.model,
+          quotaLeftPct: q.pctLeft,
+          quotaLabel: q.label,
+          fallbackFrom: attempts.length ? attempts.slice() : []
+        };
+      }
+      if (res.is429) recordUsage(p.id, true);
+      attempts.push(`${p.name} (${res.error})`);
+    }
+    return {
+      ok: false,
+      error: "Semua provider aktif gagal:\n• " + attempts.join("\n• ")
+    };
+  };
+  window.lpAiAsk = window.lpAiAskWithFallback;
+
+  function updateMeta() {
+    const meta = document.getElementById("lpAiModelMeta");
+    if (!meta) return;
+    const cfg = loadCfg();
+    const active = cfg.providers.filter(p => p.enabled);
+    if (!active.length) {
+      meta.textContent = "Status: Belum ada provider aktif";
+      return;
+    }
+    const first = active[0];
+    const q = getQuotaInfo(first);
+    meta.textContent = `Utama: ${first.name} (${q.limit > 0 ? "~" + q.pctLeft + "% sisa" : "Unlimited"}) · ${active.length} aktif`;
+  }
+
+  let expandedId = "termux";
+  function renderProvidersList() {
+    const box = document.getElementById("lpAiProvList");
+    if (!box) return;
+    const cfg = loadCfg();
+    box.innerHTML = "";
+    cfg.providers.forEach((p, idx) => {
+      const q = getQuotaInfo(p);
+      const div = document.createElement("div");
+      div.className = "lp-ai-prov" + (p.enabled ? " is-enabled" : "") + (expandedId === p.id ? " is-expanded" : "");
+      const barCls = q.pctLeft <= 20 ? "is-low" : (q.pctLeft <= 50 ? "is-warn" : "");
+      div.innerHTML = `
+        <div class="lp-ai-prov-top">
+          <label class="lp-ai-prov-name">
+            <input type="checkbox" data-act="toggle" ${p.enabled ? "checked" : ""} />
+            <span class="lp-ai-prio-badge">#${idx + 1}</span>
+            <span>${p.name}</span>
+          </label>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button type="button" class="btn btn-xs" data-act="up" ${idx === 0 ? "disabled" : ""} title="Naikkan prioritas">↑</button>
+            <button type="button" class="btn btn-xs" data-act="down" ${idx === cfg.providers.length - 1 ? "disabled" : ""} title="Turunkan prioritas">↓</button>
+            <button type="button" class="btn btn-xs" data-act="edit">${expandedId === p.id ? "Tutup" : "Atur"}</button>
+          </div>
+        </div>
+        <div class="lp-ai-quota-row">
+          <div class="lp-ai-qbar"><div class="lp-ai-qfill ${barCls}" style="width:${q.limit > 0 ? q.pctLeft : 100}%"></div></div>
+          <span>${q.label}</span>
+        </div>
+        <div class="lp-ai-prov-details">
+          <div class="lp-ai-field">
+            <label>Endpoint URL</label>
+            <input type="url" data-field="url" value="${p.url || ""}" />
+          </div>
+          <div class="lp-ai-row2">
+            <div class="lp-ai-field">
+              <label>Model Name</label>
+              <input type="text" data-field="model" value="${p.model || ""}" />
+            </div>
+            <div class="lp-ai-field">
+              <label>Batas/Hari (0=∞)</label>
+              <input type="number" min="0" data-field="dailyLimit" value="${Number(p.dailyLimit) || 0}" />
+            </div>
+          </div>
+          <div class="lp-ai-field">
+            <label>API Key (opsional — lokal kosongkan)</label>
+            <input type="password" data-field="apiKey" value="${p.apiKey || ""}" placeholder="Hanya tersimpan di browser ini" autocomplete="off" />
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs btn-primary" data-act="test">Test Koneksi</button>
+            <button type="button" class="btn btn-xs" data-act="resetQuota">Reset Hitungan Hari Ini</button>
+            <span style="font-size:10.5px;opacity:.7;">${p.hint || ""}</span>
+          </div>
+          <div class="lp-ai-status" data-role="status"></div>
+        </div>
+      `;
+
+      div.querySelector('[data-act="toggle"]').addEventListener("change", (e) => {
+        const c = loadCfg();
+        c.providers[idx].enabled = e.target.checked;
+        saveCfg(c);
+        renderProvidersList();
+      });
+      div.querySelector('[data-act="edit"]').addEventListener("click", () => {
+        expandedId = (expandedId === p.id) ? "" : p.id;
+        renderProvidersList();
+      });
+      div.querySelector('[data-act="up"]').addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (idx === 0) return;
+        const c = loadCfg();
+        const tmp = c.providers[idx - 1];
+        c.providers[idx - 1] = c.providers[idx];
+        c.providers[idx] = tmp;
+        saveCfg(c);
+        renderProvidersList();
+      });
+      div.querySelector('[data-act="down"]').addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const c = loadCfg();
+        if (idx >= c.providers.length - 1) return;
+        const tmp = c.providers[idx + 1];
+        c.providers[idx + 1] = c.providers[idx];
+        c.providers[idx] = tmp;
+        saveCfg(c);
+        renderProvidersList();
+      });
+      div.querySelectorAll("input[data-field]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const c = loadCfg();
+          const k = inp.dataset.field;
+          c.providers[idx][k] = k === "dailyLimit" ? Math.max(0, parseInt(inp.value || "0", 10) || 0) : inp.value.trim();
+          saveCfg(c);
+          renderProvidersList();
+        });
+      });
+      div.querySelector('[data-act="resetQuota"]').addEventListener("click", () => {
+        const u = loadUsage();
+        delete u.counts[p.id];
+        saveUsage(u);
+        renderProvidersList();
+        updateMeta();
+      });
+      div.querySelector('[data-act="test"]').addEventListener("click", async () => {
+        const st = div.querySelector('[data-role="status"]');
+        st.className = "lp-ai-status";
+        st.textContent = "Mengetes koneksi...";
+        const c = loadCfg();
+        const curP = c.providers[idx];
+        const res = await callSingleProvider(curP, "Reply with exactly: OK", "Connectivity test. Reply one word.", { maxTokens: 16, timeoutMs: 20000 });
+        if (res.ok) {
+          recordUsage(curP.id, false);
+          st.className = "lp-ai-status is-ok";
+          st.textContent = `✅ Terhubung (${res.ms} ms) — respon: ${res.text.slice(0, 40)}`;
+        } else {
+          if (res.is429) recordUsage(curP.id, true);
+          st.className = "lp-ai-status is-err";
+          st.textContent = `❌ ${res.error}`;
+        }
+      });
+
+      box.appendChild(div);
+    });
+  }
+
+  function injectSettingsCard() {
+    const modal = document.getElementById("modalSettings");
+    if (!modal) return;
+    const existing = document.getElementById("lpAiSettingsCard");
+    const mount = document.getElementById("lpAiSettingsMount") || document.getElementById("stabAi") || modal.querySelector(".modal-body") || modal;
+    if (existing) {
+      if (existing.parentElement !== mount) mount.appendChild(existing);
+      return;
+    }
+    const card = document.createElement("div");
+    card.id = "lpAiSettingsCard";
+    card.className = "lp-ai-card";
+    card.style.marginTop = "0";
+    card.innerHTML = `
+      <div class="lp-ai-card-head">
+        <div class="lp-ai-title">🤖 AI Endpoint — Multi-Provider & Auto-Fallback</div>
+        <span style="font-size:11px;opacity:.78;">Urutan atas → bawah</span>
+      </div>
+      <div class="lp-ai-prov-list" id="lpAiProvList"></div>
+      <div class="lp-ai-note">
+        Centang 2+ provider agar saat provider #1 habis kuota (<strong>HTTP 429</strong>) atau sedang <strong>offline</strong>, LexiPage otomatis pindah ke provider berikutnya. Semua API Key hanya disimpan di perangkat ini (tidak ikut masuk backup). Persentase kuota adalah <strong>estimasi lokal harian</strong> (reset otomatis tiap pergantian hari).
+      </div>
+    `;
+    mount.appendChild(card);
+    renderProvidersList();
+  }
+  window.lpAiRefreshPanel = function () {
+    injectSettingsCard();
+    renderProvidersList();
+    updateMeta();
+  };
+
+  function getSelectedContextText() {
+    const sel = String((window.getSelection && window.getSelection()) || "").trim();
+    if (sel) {
+      try {
+        const anchor = window.getSelection().anchorNode;
+        const p = anchor && (anchor.nodeType === 1 ? anchor : anchor.parentElement)?.closest("p, .para, .reader-para, li");
+        const pText = p ? p.innerText.replace(/\s+/g, " ").trim().slice(0, 500) : "";
+        if (pText && sel.length < 40 && pText !== sel) return `${sel}\n\nKonteks kalimat: ${pText}`;
+      } catch (_) {}
+      return sel.slice(0, 900);
+    }
+    const selWord = document.querySelector(".word.selected, .tok.selected");
+    if (selWord) {
+      const w = (selWord.textContent || "").trim();
+      const p = selWord.closest("p, .para, .reader-para, li");
+      const pText = p ? p.innerText.replace(/\s+/g, " ").trim().slice(0, 500) : "";
+      return pText ? `${w}\n\nKonteks kalimat: ${pText}` : w;
+    }
+    const firstP = document.querySelector("#readerBody p, .reader-content p");
+    return firstP ? firstP.innerText.replace(/\s+/g, " ").trim().slice(0, 500) : "";
+  }
+
+  let currentMode = "context";
+  const PROMPTS = {
+    context: {
+      sys: "You are an English tutor for an Indonesian learner. Explain concisely in natural Indonesian with clear bullet points.",
+      build: (t) => `Jelaskan arti dan nuansa kata/frasa berikut sesuai konteks kalimatnya (termasuk register formal/santai, padanan bahasa Indonesia paling natural, dan 1 contoh kalimat baru):\n\n${t}`
+    },
+    grammar: {
+      sys: "You are an English grammar tutor for an Indonesian learner. Be clear, structured, and concise in Indonesian.",
+      build: (t) => `Bedah grammar kalimat berikut dalam bahasa Indonesia: sebutkan Subject–Verb–Object, tense utama, klausa/frasa penting, dan alasan penulis memakai struktur tersebut:\n\n${t}`
+    },
+    card: {
+      sys: "You create concise SRS flashcards for an Indonesian English learner.",
+      build: (t) => `Buatkan isi kartu flashcard singkat untuk kata/frasa berikut:\n\n${t}\n\nFormat:\n- Arti (ID):\n- Sinonim / Antonim:\n- Contoh kalimat (EN) + arti (ID):\n- Catatan pemakaian / common mistake:`
+    },
+    simplify: {
+      sys: "You rewrite complex English into clear B1/B2 English, plus a short Indonesian summary.",
+      build: (t) => `Sederhanakan paragraf berikut ke bahasa Inggris level B1/B2 yang mudah dipahami, lalu beri ringkasan 1 kalimat dalam bahasa Indonesia:\n\n${t}`
+    },
+    quiz: {
+      sys: "You create reading comprehension quizzes in English with Indonesian explanations.",
+      build: (t) => `Berdasarkan teks berikut, buat 3 soal pilihan ganda singkat untuk menguji pemahaman bacaan (sertakan kunci jawaban & penjelasan singkat di bagian bawah):\n\n${t}`
+    }
+  };
+
+  function openAiModal(mode) {
+    const modal = document.getElementById("lpAiModal");
+    if (!modal) return;
+    if (mode && PROMPTS[mode]) currentMode = mode;
+    modal.querySelectorAll(".lp-ai-tab").forEach(t => t.classList.toggle("is-active", t.dataset.aiMode === currentMode));
+    const inp = document.getElementById("lpAiInput");
+    const fresh = getSelectedContextText();
+    if (inp && fresh) inp.value = fresh;
+    updateMeta();
+    modal.classList.add("is-open");
+  }
+  window.lpOpenAiModal = openAiModal;
+
+  function injectQuickButtons() {
+    const expAi = document.getElementById("btnExportAI");
+    if (expAi && !document.getElementById("btnOpenLpAi")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btnOpenLpAi";
+      btn.className = "btn btn-sm btn-primary";
+      btn.title = "Buka AI Tutor (Multi-Provider + Auto-Fallback)";
+      btn.textContent = "✨ AI Tutor";
+      btn.addEventListener("click", () => openAiModal("context"));
+      expAi.insertAdjacentElement("afterend", btn);
+    }
+  }
+
+  function wireModal() {
+    const modal = document.getElementById("lpAiModal");
+    if (!modal) return;
+    const out = document.getElementById("lpAiOutput");
+    const badge = document.getElementById("lpAiSourceBadge");
+    const inp = document.getElementById("lpAiInput");
+    const runBtn = document.getElementById("lpAiRunBtn");
+
+    document.getElementById("lpAiCloseModalBtn")?.addEventListener("click", () => modal.classList.remove("is-open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("is-open"); });
+    document.getElementById("lpAiOpenSettingsBtn")?.addEventListener("click", () => {
+      modal.classList.remove("is-open");
+      injectSettingsCard();
+      renderProvidersList();
+      if (typeof openModal === "function") openModal("modalSettings");
+      else document.getElementById("modalSettings")?.classList.add("open", "visible", "is-open");
+      document.querySelector('[data-stab="ai"]')?.click();
+      setTimeout(() => document.getElementById("lpAiSettingsCard")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    });
+    modal.querySelectorAll(".lp-ai-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentMode = tab.dataset.aiMode || "context";
+        modal.querySelectorAll(".lp-ai-tab").forEach(t => t.classList.toggle("is-active", t === tab));
+      });
+    });
+    document.getElementById("lpAiCopyOutBtn")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(out.textContent || "");
+        if (typeof showToast === "function") showToast("Hasil AI disalin!");
+      } catch (_) {}
+    });
+    runBtn?.addEventListener("click", async () => {
+      const text = (inp.value || "").trim();
+      if (!text) {
+        out.textContent = "Pilih kata/kalimat di reader atau ketik teks terlebih dahulu.";
+        badge.classList.remove("is-show");
+        return;
+      }
+      const p = PROMPTS[currentMode] || PROMPTS.context;
+      runBtn.disabled = true;
+      badge.classList.remove("is-show");
+      out.textContent = "⏳ Sedang meminta jawaban AI...";
+      const res = await window.lpAiAskWithFallback(p.build(text), p.sys, { maxTokens: 900 });
+      runBtn.disabled = false;
+      if (res.ok) {
+        const fbNote = res.fallbackFrom && res.fallbackFrom.length
+          ? ` · Fallback dari: ${res.fallbackFrom.join(", ")}`
+          : "";
+        badge.textContent = `🤖 Sumber: ${res.providerName} · ${res.model} · ${res.ms} ms${fbNote}`;
+        badge.classList.add("is-show");
+        out.textContent = res.text;
+      } else {
+        out.textContent = `❌ ${res.error}`;
+      }
+    });
+  }
+
+  function init() {
+    injectSettingsCard();
+    injectQuickButtons();
+    wireModal();
+    updateMeta();
+    hydrateFromIdb();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
 
 </body>
 </html>
