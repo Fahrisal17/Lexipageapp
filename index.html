@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.02</title>
+  <title>LexiPage — Interactive English Reader v4.04</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -14697,10 +14697,10 @@
         <button type="button" class="insp-main-tab" data-insp-tab="tools" id="inspTabTools">⚙ Tools</button>
         <button type="button" class="insp-main-tab" data-insp-tab="nav" id="inspTabNav">📑 Navigasi</button>
       </div>
-      <div class="insp-quick-bar" id="inspQuickBar">
-        <button type="button" class="btn btn-sm" id="btnInspQuickWord" title="Quick Search Word, Passage &amp; Dictionary (Ctrl+O)">🔍 Word/Passage</button>
-        <button type="button" class="btn btn-sm" id="btnInspQuickGram" title="Quick Search Grammar &amp; Notes (Ctrl+Shift+O)">🔎 Grammar</button>
-        <button type="button" class="btn btn-sm btn-primary" id="btnInspQuickAdd" title="Add Card without Passage (Ctrl+Shift+A)">➕ Add Card</button>
+      <div class="insp-quick-bar" id="inspQuickBar" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="btnInspQuickWord" title="Kamus Offline / Search in Database (Ctrl+O)">🔍 Kamus Offline / Search in Database</button>
+        <button type="button" class="btn btn-sm" id="btnInspQuickGram" title="Quick Search Grammar Notes (Ctrl+Shift+O)">🔎 Grammar Notes</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnInspQuickAdd" title="Add Card No Passage (Ctrl+Shift+A)">➕ Add Card No Passage</button>
       </div>
       <div class="insp-tools-pane" id="inspToolsPane">
         <div class="insp-tools-section">
@@ -14793,6 +14793,7 @@
             <button type="button" class="btn btn-sm" id="toolBtnTranslate">Translate View</button>
             <button type="button" class="btn btn-sm" id="toolBtnNotes">Notes</button>
             <button type="button" class="btn btn-sm" id="toolBtnMd" title="Buka Markdown editor tepat di paragraf yang sedang dibaca">MD or edit this section</button>
+            <button type="button" class="btn btn-sm btn-primary" id="toolBtnAiTools" title="Buka AI Tools (Explain, Grammar, Card, Simplify, Quiz)">✨ AI Tools</button>
             <button type="button" class="btn btn-sm" id="toolBtnExportAI">Export AI</button>
             <button type="button" class="btn btn-sm" id="toolBtnSearch">🔍 Search</button>
             <button type="button" class="btn btn-sm" id="toolBtnBatchFill">Batch Fill (0)</button>
@@ -16935,6 +16936,23 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.04 — Quick Quiz Interaktif &amp; Gamified + AI API di Menu Quiz (Starter Pack &amp; Tambah Soal) (2027-01-01)</summary>
+            <ul>
+              <li><strong>Quick Quiz Interaktif di AI Tools:</strong> menampilkan teks bacaan (<em>passage</em>) yang bisa dibuka-tutup langsung di atas soal pilihan ganda yang bisa diklik. Kunci jawaban dan pembahasan disembunyikan sampai kamu menekan <strong>✅ Submit Jawaban</strong>, lalu menampilkan skor, persentase, highlight benar/salah, dan tombol <strong>🔄 Ulangi Kuis</strong>.</li>
+              <li><strong>AI API di Menu Quiz (<code>Prompt AI &amp; Import</code>):</strong> menambahkan tombol <strong>✨ Starter Pack via AI API</strong> pada bagian <em>1. Starter Pack</em> serta tombol <strong>⚡ AI</strong> di setiap tipe soal pada bagian <em>2. Tambah Soal Baru per Tipe</em>. Hasil JSON otomatis masuk ke kotak <em>3. Import Hasil AI</em> lengkap dengan badge sumber AI untuk dicek 1 klik sebelum <em>Import ke Bank Soal</em>.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v4.03 — Para Tools Simplify, Badge Sumber AI, Pop-Up Ganti Provider Inline, AI Tools Lengkap &amp; Batch AI API (2027-01-01)</summary>
+            <ul>
+              <li><strong>Tombol <code>✨ Simplify</code> di Para Tools:</strong> setiap paragraf kini memiliki tombol <em>Read</em>, <em>Audio</em>, <em>🌐 ID</em>, dan <strong>✨ Simplify</strong> (B1/B2 inline) dengan cache per paragraf dan badge kecil nama provider &amp; model AI sumbernya.</li>
+              <li><strong>Sumber AI di Setiap Hasil &amp; Additional Notes:</strong> memasukkan hasil dari <em>AI Tools</em> ke <em>Additional Notes</em> otomatis menambahkan baris atribusi <em>Sumber AI</em> (provider &amp; model), begitu juga pada status <em>Batch AI Explanation</em>.</li>
+              <li><strong>Pop-Up Ganti Provider Inline (Tanpa Keluar AI Tools):</strong> tombol <em>Atur Provider</em> di dalam <em>AI Tools</em> kini membuka pop-up ringkas untuk centang, ubah prioritas <code>↑</code>/<code>↓</code>, dan <em>Test</em> provider secara langsung (100% sinkron dengan <em>Settings → AI Endpoint</em>).</li>
+              <li><strong>Upgrade Penuh AI Tools &amp; Label Inspector:</strong> rename tombol Inspector (<em>Kamus Offline / Search in Database</em>, <em>Grammar Notes</em>, <em>Add Card No Passage</em>), ganti <em>AI Tutor</em> → <strong>AI Tools</strong> (+ tombol di <em>Tools → Aksi Passage &amp; AI</em>), fix deteksi kata/paragraf + pemilih kata di passage, opsi Bahasa &amp; Panjang + Live Prompt Preview, serta mode Preview/Edit Markdown.</li>
+              <li><strong>Batch AI Explanation (API + Panduan Offline/Online):</strong> ditambah pilihan Bahasa, tombol <strong>✨ Jalankan via AI API</strong> (masuk otomatis ke tab <em>2. Import Response</em> untuk review 1 klik, alur manual tetap aman), serta panduan singkat Offline &amp; Online langsung di dalam modal.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.02 — Tab AI Endpoint Khusus, Fix Tombol ↑/↓ (IndexedDB), Refresh PWA di Atas, Migrasi Cloudflare/GitHub &amp; Dokumentasi Lengkap (2027-01-01)</summary>
             <ul>
               <li><strong>Tab Baru Khusus <em>AI Endpoint</em> di Settings:</strong> memindahkan panel konfigurasi multi-provider AI ke tab terdedikasi di samping <em>Keyboard Shortcuts</em> dan <em>Backup &amp; Data</em>, lengkap dengan <strong>Panduan Khusus AI Endpoint</strong> (Offline: Termux/Ollama/LM Studio &amp; Online: Gemini/Groq/OpenRouter/Mistral).</li>
@@ -17584,7 +17602,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.02</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.04</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -18103,6 +18121,13 @@
       </div>
       <div class="modal-body" style="max-height:76vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
         <div id="aiqProgressBar" style="padding:8px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:0.8rem;"></div>
+        <details style="border:1px solid var(--border);border-radius:10px;padding:7px 10px;background:var(--bg-subtle);font-size:0.78rem;line-height:1.5;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--accent);">📘 Panduan Cepat Batch AI Explanation (Offline &amp; Online)</summary>
+          <div style="margin-top:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">
+            <div><strong>⚡ Cara 1 — Langsung via AI API (Tanpa Keluar App)</strong><br/>Pilih bahasa → klik <strong>✨ Jalankan via AI API</strong>. Mendukung AI <strong>Offline</strong> lokal (<em>Termux, Ollama, LM Studio</em>) dan <strong>Online</strong> cloud (<em>Gemini, Groq, OpenRouter, Mistral</em>) dengan auto-fallback. Hasil otomatis masuk ke tab <strong>2. Import Response</strong> lengkap dengan nama sumber AI untuk dicek 1 klik sebelum simpan.</div>
+            <div><strong>📋 Cara 2 — Manual Copy-Paste (Saat API Habis)</strong><br/>Klik <strong>Copy Prompt</strong> atau <strong>Download .md</strong> → tempel ke AI favoritmu (ChatGPT/Gemini/Claude) → salin balasannya (atau upload file <code>.json/.md/.txt</code>) di tab <strong>2. Import Response</strong> → klik <strong>Import ke Additional Notes</strong>.</div>
+          </div>
+        </details>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm btn-primary" id="aiqTabExportBtn">1. Select &amp; Export Prompt</button>
@@ -18126,19 +18151,33 @@
           <div id="aiqQueueList" style="max-height:240px;overflow-y:auto;"></div>
           <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <span>Generated AI Prompt (auto-synced)</span>
-            <label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;text-transform:none;font-size:0.74rem;color:var(--text-main);">
-              Format Output AI:
-              <select class="select" id="aiqOutputFormat" style="font-size:0.74rem;padding:2px 7px;">
-                <option value="json" selected>JSON (.json — Paling Akurat)</option>
-                <option value="md">Markdown (.md — Heading ## word)</option>
-                <option value="txt">Plain Text (.txt — Blok Word:)</option>
-              </select>
-            </label>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;text-transform:none;font-size:0.74rem;color:var(--text-main);">
+                Bahasa:
+                <select class="select" id="aiqLangSel" style="font-size:0.74rem;padding:2px 7px;">
+                  <option value="both" selected>Gabungan (ID + EN)</option>
+                  <option value="id">Bahasa Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;text-transform:none;font-size:0.74rem;color:var(--text-main);">
+                Format Output AI:
+                <select class="select" id="aiqOutputFormat" style="font-size:0.74rem;padding:2px 7px;">
+                  <option value="json" selected>JSON (.json — Paling Akurat)</option>
+                  <option value="md">Markdown (.md — Heading ## word)</option>
+                  <option value="txt">Plain Text (.txt — Blok Word:)</option>
+                </select>
+              </label>
+            </div>
           </div>
           <textarea class="textarea" id="aiqPromptPreview" readonly style="min-height:130px;font-family:ui-monospace,monospace;font-size:0.76rem;line-height:1.4;"></textarea>
-          <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" id="aiqBtnDownloadMd">⬇ Download .md</button>
-            <button type="button" class="btn btn-sm btn-primary" id="aiqBtnCopyPrompt">📋 Copy Prompt</button>
+          <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+            <span id="aiqApiRunStatus" style="font-size:0.76rem;color:var(--text-muted);"></span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="aiqBtnDownloadMd">⬇ Download .md</button>
+              <button type="button" class="btn btn-sm" id="aiqBtnCopyPrompt">📋 Copy Prompt</button>
+              <button type="button" class="btn btn-sm btn-primary" id="aiqBtnRunViaApi" title="Kirim langsung via AI API (multi-provider + auto-fallback), hasil masuk ke tab Import untuk dicek">✨ Jalankan via AI API</button>
+            </div>
           </div>
         </div>
 
@@ -32476,6 +32515,8 @@
             <div><strong>Select Phrase:</strong> Tap 2+ words in the passage without opening the virtual keyboard.</div>
             <div><strong>Select Highlight:</strong> Tap only the start &amp; end word to highlight or add a note (ideal for tablets).</div>
             <div><strong>Offline EN→ID Dict:</strong> Imported <code>.json</code> packs auto smart-merge with EN→EN packs, showing colored POS pills, ID meanings, synonyms &amp; <em>Pakai ke Kartu</em>.</div>
+            <div><strong>Kamus Offline / Search, Grammar Notes &amp; Add Card No Passage:</strong> Quick top buttons for fast lookup, notes, and standalone cards.</div>
+            <div><strong>AI Tools &amp; Para Simplify:</strong> Open <em>AI Tools</em> (Word &amp; Notes or <em>Tools → Aksi Passage &amp; AI</em>) for context, grammar, cards, B1/B2 simplify, &amp; quizzes — plus inline <em>✨ Simplify</em> per paragraph showing the AI source badge.</div>
             <div><strong>Auto-Fill &amp; Translate:</strong> Fetch definitions, Indonesian translation, synonyms &amp; audio.</div>
             <div><strong>Linked Cards:</strong> Connect synonyms, antonyms, or word families for the Knowledge Graph.</div>
             <div><strong>Visual Memory:</strong> Attach an image or Wikimedia thumbnail to strengthen recall.</div>
@@ -32497,6 +32538,8 @@
             <div><strong>Select Phrase:</strong> Ketuk 2+ kata langsung di passage tanpa memunculkan keyboard layar.</div>
             <div><strong>Select Highlight:</strong> Ketuk kata awal &amp; akhir saja untuk stabilo atau tambah catatan (nyaman di tablet).</div>
             <div><strong>Kamus Offline EN→ID:</strong> Pack <code>.json</code> otomatis <em>smart-merge</em> dengan pack EN→EN, menampilkan pill warna POS, arti ID, sinonim &amp; tombol <em>Pakai ke Kartu</em>.</div>
+            <div><strong>Kamus Offline / Search, Grammar Notes &amp; Add Card No Passage:</strong> Tombol cepat atas untuk cari kata, catatan grammar, dan tambah kartu mandiri.</div>
+            <div><strong>AI Tools &amp; Simplify Paragraf:</strong> Buka <em>AI Tools</em> (di Word &amp; Notes atau <em>Tools → Aksi Passage &amp; AI</em>) untuk penjelasan konteks, grammar, kartu, simplify, &amp; kuis — plus tombol <em>✨ Simplify</em> di tiap paragraf lengkap dengan badge sumber AI.</div>
             <div><strong>Auto-Fill &amp; Translate:</strong> Ambil definisi, terjemahan Indonesia, sinonim &amp; audio otomatis.</div>
             <div><strong>Linked Cards:</strong> Hubungkan sinonim, antonim, atau word family ke Knowledge Graph.</div>
             <div><strong>Visual Memory:</strong> Lampirkan gambar atau thumbnail Wikimedia agar lebih mudah diingat.</div>
@@ -33666,9 +33709,56 @@
             }
           });
 
+          const bSimp = document.createElement("button");
+          bSimp.type = "button";
+          bSimp.className = "para-tool-btn";
+          bSimp.textContent = "✨ Simplify";
+          bSimp.title = "Sederhanakan paragraf ini ke level B1/B2 via AI Endpoint (inline + badge sumber AI)";
+          bSimp.addEventListener("click", async ev => {
+            ev.stopPropagation();
+            const existing = p.nextElementSibling;
+            if (existing && existing.classList.contains("para-simplify-box")) {
+              existing.remove();
+              return;
+            }
+            const nextBox = (existing && existing.classList.contains("para-trans-box")) ? existing : p;
+            const box = document.createElement("div");
+            box.className = "para-trans-box para-simplify-box";
+            box.style.borderLeftColor = "#8b5cf6";
+            box.innerHTML = `<div class="para-trans-head"><span class="pt-head-lbl">✨ Simplified (B1/B2)</span><button type="button" class="btn btn-xs">×</button></div><div class="para-trans-text"><span class="qs-loading-spin"></span> Simplifying via AI...</div>`;
+            box.querySelector("button").addEventListener("click", () => box.remove());
+            nextBox.insertAdjacentElement("afterend", box);
+            window.__lpParaSimpCache = window.__lpParaSimpCache || {};
+            const cacheKey = raw.trim().slice(0, 400);
+            if (window.__lpParaSimpCache[cacheKey]) {
+              const cached = window.__lpParaSimpCache[cacheKey];
+              box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${cached.src})`;
+              box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(cached.text) : escapeHtml(cached.text);
+              return;
+            }
+            if (typeof window.lpAiAskWithFallback !== "function") {
+              box.querySelector(".para-trans-text").textContent = "Modul AI Endpoint belum siap.";
+              return;
+            }
+            const res = await window.lpAiAskWithFallback(
+              `Sederhanakan paragraf berikut ke bahasa Inggris level B1/B2 yang jelas & mudah dipahami, lalu beri 1 kalimat ringkasan bahasa Indonesia:\n\n${raw}`,
+              "You rewrite complex English into clear B1/B2 English formatted cleanly in Markdown.",
+              { maxTokens: 600, timeoutMs: 35000 }
+            );
+            if (res && res.ok) {
+              const srcLbl = `🤖 ${res.providerName} · ${res.model} · ${res.ms} ms`;
+              window.__lpParaSimpCache[cacheKey] = { text: res.text, src: srcLbl };
+              box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${srcLbl})`;
+              box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(res.text) : escapeHtml(res.text);
+            } else {
+              box.querySelector(".para-trans-text").textContent = `❌ ${(res && res.error) || "Gagal menyederhanakan. Cek Settings → AI Endpoint."}`;
+            }
+          });
+
           row.appendChild(bRead);
           row.appendChild(bAudio);
           row.appendChild(bTrans);
+          row.appendChild(bSimp);
           p.appendChild(row);
         });
       }
@@ -34778,11 +34868,18 @@
               '[{"word": "example", "explanation": "**1. Word meaning:** ...\n\n**2. Meaning in context:** ...\n\n**3. Common patterns:** ..."}]',
               "```"
             ];
+        const aiqLang = $("aiqLangSel")?.value || "both";
+        const langLine = aiqLang === "en"
+          ? "Language: Write all explanations clearly in English."
+          : (aiqLang === "id"
+              ? "Language: Write all explanations clearly in natural Bahasa Indonesia (keep English example sentences & headwords)."
+              : "Language: Combine clear Bahasa Indonesia explanations with key English definitions, collocations, and example sentences.");
         const lines = [
           "From this (single, multiple words/phrases) explain:",
           "- the word meaning",
           "- the word/phrase meaning in the context",
           "- what the word is often used in (common patterns/collocations)? Give examples",
+          langLine,
           "",
           ...fmtBlock,
           "",
@@ -35021,6 +35118,33 @@
       $("aiqPassageFilter")?.addEventListener("change", aiqRenderModal);
       $("aiqStatusFilter")?.addEventListener("change", aiqRenderModal);
       $("aiqOutputFormat")?.addEventListener("change", aiqUpdatePromptOnly);
+      $("aiqLangSel")?.addEventListener("change", aiqUpdatePromptOnly);
+      $("aiqBtnRunViaApi")?.addEventListener("click", async () => {
+        const promptTxt = ($("aiqPromptPreview")?.value || "").trim();
+        const stEl = $("aiqApiRunStatus");
+        const runBtn = $("aiqBtnRunViaApi");
+        const sel = aiqGetVisibleItems().filter(x => x.selected !== false);
+        if (!sel.length || !promptTxt) {
+          if (stEl) stEl.textContent = "⚠️ Pilih minimal 1 kata dulu.";
+          return;
+        }
+        if (typeof window.lpAiAskWithFallback !== "function") {
+          if (stEl) stEl.textContent = "❌ Modul AI Endpoint belum siap.";
+          return;
+        }
+        if (runBtn) runBtn.disabled = true;
+        if (stEl) stEl.textContent = `⏳ Mengirim ${sel.length} kata ke AI API...`;
+        const res = await window.lpAiAskWithFallback(promptTxt, "You are a precise English vocabulary tutor. Strictly follow the requested output format (JSON / Markdown / Plain Text).", { maxTokens: 1600, timeoutMs: 60000 });
+        if (runBtn) runBtn.disabled = false;
+        if (res && res.ok) {
+          if (stEl) stEl.textContent = `✅ Selesai via ${res.providerName} (${res.ms} ms) — dibuka di tab Import untuk dicek.`;
+          if ($("aiqImportText")) $("aiqImportText").value = res.text;
+          if ($("aiqImportStatus")) $("aiqImportStatus").textContent = `✅ Hasil AI siap (${res.providerName} · ${res.model} · ${res.ms} ms). Periksa lalu klik Import ke Additional Notes.`;
+          openAiBatchModal("import");
+        } else {
+          if (stEl) stEl.textContent = `❌ ${(res && res.error) || "Gagal menghubungi AI API"}`;
+        }
+      });
       $("aiqBtnSelectAll")?.addEventListener("click", () => { aiqGetVisibleItems().forEach(x => { x.selected = true; }); saveState(); aiqRenderModal(); });
       $("aiqBtnSelectNone")?.addEventListener("click", () => { aiqGetVisibleItems().forEach(x => { x.selected = false; }); saveState(); aiqRenderModal(); });
       $("aiqBtnRemoveDone")?.addEventListener("click", () => { state.aiExplainQueue = aiqEnsure().filter(x => !x.done); saveState(); aiqUpdateCounts(); aiqRenderModal(); });
@@ -36758,9 +36882,56 @@
             }
           });
 
+          const bSimp = document.createElement("button");
+          bSimp.type = "button";
+          bSimp.className = "para-tool-btn";
+          bSimp.textContent = "✨ Simplify";
+          bSimp.title = "Sederhanakan paragraf ini ke level B1/B2 via AI Endpoint (inline + badge sumber AI)";
+          bSimp.addEventListener("click", async ev => {
+            ev.stopPropagation();
+            const existing = p.nextElementSibling;
+            if (existing && existing.classList.contains("para-simplify-box")) {
+              existing.remove();
+              return;
+            }
+            const nextBox = (existing && existing.classList.contains("para-trans-box")) ? existing : p;
+            const box = document.createElement("div");
+            box.className = "para-trans-box para-simplify-box";
+            box.style.borderLeftColor = "#8b5cf6";
+            box.innerHTML = `<div class="para-trans-head"><span class="pt-head-lbl">✨ Simplified (B1/B2)</span><button type="button" class="btn btn-xs">×</button></div><div class="para-trans-text"><span class="qs-loading-spin"></span> Simplifying via AI...</div>`;
+            box.querySelector("button").addEventListener("click", () => box.remove());
+            nextBox.insertAdjacentElement("afterend", box);
+            window.__lpParaSimpCache = window.__lpParaSimpCache || {};
+            const cacheKey = raw.trim().slice(0, 400);
+            if (window.__lpParaSimpCache[cacheKey]) {
+              const cached = window.__lpParaSimpCache[cacheKey];
+              box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${cached.src})`;
+              box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(cached.text) : escapeHtml(cached.text);
+              return;
+            }
+            if (typeof window.lpAiAskWithFallback !== "function") {
+              box.querySelector(".para-trans-text").textContent = "Modul AI Endpoint belum siap.";
+              return;
+            }
+            const res = await window.lpAiAskWithFallback(
+              `Sederhanakan paragraf berikut ke bahasa Inggris level B1/B2 yang jelas & mudah dipahami, lalu beri 1 kalimat ringkasan bahasa Indonesia:\n\n${raw}`,
+              "You rewrite complex English into clear B1/B2 English formatted cleanly in Markdown.",
+              { maxTokens: 600, timeoutMs: 35000 }
+            );
+            if (res && res.ok) {
+              const srcLbl = `🤖 ${res.providerName} · ${res.model} · ${res.ms} ms`;
+              window.__lpParaSimpCache[cacheKey] = { text: res.text, src: srcLbl };
+              box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${srcLbl})`;
+              box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(res.text) : escapeHtml(res.text);
+            } else {
+              box.querySelector(".para-trans-text").textContent = `❌ ${(res && res.error) || "Gagal menyederhanakan. Cek Settings → AI Endpoint."}`;
+            }
+          });
+
           row.appendChild(bRead);
           row.appendChild(bAudio);
           row.appendChild(bTrans);
+          row.appendChild(bSimp);
           p.appendChild(row);
         });
       };
@@ -37075,9 +37246,56 @@
             } catch (err) { txtEl.textContent = (err && err.message) ? err.message : "Offline or translation API unavailable."; }
           });
 
+          const bSimp = document.createElement("button");
+          bSimp.type = "button";
+          bSimp.className = "para-tool-btn";
+          bSimp.textContent = "✨ Simplify";
+          bSimp.title = "Sederhanakan paragraf ini ke level B1/B2 via AI Endpoint (inline + badge sumber AI)";
+          bSimp.addEventListener("click", async ev => {
+            ev.stopPropagation();
+            const existing = p.nextElementSibling;
+            if (existing && existing.classList.contains("para-simplify-box")) {
+              existing.remove();
+              return;
+            }
+            const nextBox = (existing && existing.classList.contains("para-trans-box")) ? existing : p;
+            const box = document.createElement("div");
+            box.className = "para-trans-box para-simplify-box";
+            box.style.borderLeftColor = "#8b5cf6";
+            box.innerHTML = `<div class="para-trans-head"><span class="pt-head-lbl">✨ Simplified (B1/B2)</span><button type="button" class="btn btn-xs">×</button></div><div class="para-trans-text"><span class="qs-loading-spin"></span> Simplifying via AI...</div>`;
+            box.querySelector("button").addEventListener("click", () => box.remove());
+            nextBox.insertAdjacentElement("afterend", box);
+            window.__lpParaSimpCache = window.__lpParaSimpCache || {};
+            const cacheKey = raw.trim().slice(0, 400);
+            if (window.__lpParaSimpCache[cacheKey]) {
+              const cached = window.__lpParaSimpCache[cacheKey];
+              box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${cached.src})`;
+              box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(cached.text) : escapeHtml(cached.text);
+              return;
+            }
+            if (typeof window.lpAiAskWithFallback !== "function") {
+              box.querySelector(".para-trans-text").textContent = "Modul AI Endpoint belum siap.";
+              return;
+            }
+            const res = await window.lpAiAskWithFallback(
+              `Sederhanakan paragraf berikut ke bahasa Inggris level B1/B2 yang jelas & mudah dipahami, lalu beri 1 kalimat ringkasan bahasa Indonesia:\n\n${raw}`,
+              "You rewrite complex English into clear B1/B2 English formatted cleanly in Markdown.",
+              { maxTokens: 600, timeoutMs: 35000 }
+            );
+            if (res && res.ok) {
+              const srcLbl = `🤖 ${res.providerName} · ${res.model} · ${res.ms} ms`;
+              window.__lpParaSimpCache[cacheKey] = { text: res.text, src: srcLbl };
+              box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${srcLbl})`;
+              box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(res.text) : escapeHtml(res.text);
+            } else {
+              box.querySelector(".para-trans-text").textContent = `❌ ${(res && res.error) || "Gagal menyederhanakan. Cek Settings → AI Endpoint."}`;
+            }
+          });
+
           row.appendChild(bRead);
           row.appendChild(bAudio);
           row.appendChild(bTrans);
+          row.appendChild(bSimp);
           p.appendChild(row);
         });
       };
@@ -55161,9 +55379,11 @@ const _v385Esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replac
       </label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button class="lp-qz-btn primary" type="button" id="lpQzCopyStarterBtn">📋 Copy Starter Pack Prompt</button>
+        <button class="lp-qz-btn submit" type="button" id="lpQzRunStarterApiBtn" title="Kirim prompt Starter Pack langsung ke AI API (Offline/Online + Auto-Fallback)">✨ Starter Pack via AI API</button>
         <button class="lp-qz-btn sm" type="button" id="lpQzCopyOrganizeOnlyBtn">📋 Copy Rapikan Paragraf Saja</button>
         <button class="lp-qz-btn sm" type="button" id="lpQzDownloadPassageBtn">📥 Download Passage (.txt)</button>
       </div>
+      <div id="lpQzStarterApiStatus" style="display:none;margin-top:8px;font-size:0.77rem;font-weight:600;color:var(--qz-muted);"></div>
     </div>
 
     <!-- Append per Type -->
@@ -55881,7 +56101,10 @@ ${document.getElementById("lpQzChkIncludeText")?.checked !== false ? ("PASSAGE:\
       return `
         <div class="lp-qz-append-item">
           <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.icon} ${escHtml(t.short)} <span style="color:var(--qz-muted);">(${avail}/10)</span></span>
-          <button class="lp-qz-btn sm" type="button" data-qz-copy-type="${t.key}">Copy</button>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button class="lp-qz-btn sm" type="button" data-qz-copy-type="${t.key}">Copy</button>
+            <button class="lp-qz-btn sm primary" type="button" data-qz-api-type="${t.key}" title="Generate soal tipe ini langsung via AI API">⚡ AI</button>
+          </div>
         </div>
       `;
     }).join("");
@@ -55890,6 +56113,13 @@ ${document.getElementById("lpQzChkIncludeText")?.checked !== false ? ("PASSAGE:\
       btn.addEventListener("click", () => {
         const prompt = buildAppendTypePrompt(btn.dataset.qzCopyType);
         copyText(prompt, `Prompt +soal baru (${TYPE_MAP[btn.dataset.qzCopyType].short}) disalin!`);
+      });
+    });
+    grid.querySelectorAll("[data-qz-api-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tk = btn.dataset.qzApiType;
+        const prompt = buildAppendTypePrompt(tk);
+        runQuizPromptViaApi(prompt, `Tambah Soal (${TYPE_MAP[tk]?.short || tk})`, btn, null);
       });
     });
   }
@@ -57007,8 +57237,66 @@ ${document.getElementById("lpQzChkIncludeText")?.checked !== false ? ("PASSAGE:\
     document.getElementById("lpQzStartBtn")?.addEventListener("click", startQuizFromSetup);
 
     // Prompt Studio copy & import
+    async function runQuizPromptViaApi(prompt, label, triggerBtn, statusEl) {
+      const impTa = document.getElementById("lpQzImportText");
+      const impSt = document.getElementById("lpQzImportStatus");
+      if (!prompt || !prompt.trim()) {
+        toast("Passage kosong — pilih passage terlebih dahulu.");
+        return;
+      }
+      if (typeof window.lpAiAskWithFallback !== "function") {
+        if (statusEl) { statusEl.style.display = "block"; statusEl.textContent = "❌ Modul AI Endpoint belum siap."; }
+        toast("Modul AI Endpoint belum siap.");
+        return;
+      }
+      const origTxt = triggerBtn ? triggerBtn.textContent : "";
+      if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = "⏳..."; }
+      if (statusEl) { statusEl.style.display = "block"; statusEl.textContent = `⏳ Mengirim ${label} ke AI API...`; }
+      if (impSt) {
+        impSt.style.display = "block";
+        impSt.style.background = "rgba(99,102,241,0.14)";
+        impSt.style.color = "var(--qz-text)";
+        impSt.textContent = `⏳ Sedang meminta ${label} dari AI API...`;
+      }
+      try {
+        const res = await window.lpAiAskWithFallback(
+          prompt,
+          "You are an IELTS Reading test generator. Return ONLY valid raw JSON matching the requested schema.",
+          { maxTokens: 4000, timeoutMs: 90000 }
+        );
+        if (res && res.ok) {
+          if (impTa) impTa.value = res.text;
+          const msg = `✅ ${label} selesai via 🤖 ${res.providerName} · ${res.model} · ${res.ms} ms — periksa di bawah lalu klik Import ke Bank Soal.`;
+          if (statusEl) { statusEl.style.display = "block"; statusEl.textContent = msg; }
+          if (impSt) {
+            impSt.style.display = "block";
+            impSt.style.background = "rgba(16,185,129,0.16)";
+            impSt.style.color = "#10b981";
+            impSt.textContent = msg;
+          }
+          impTa?.scrollIntoView({ behavior: "smooth", block: "center" });
+          toast(`✅ ${label} siap di kotak Import!`);
+        } else {
+          const errMsg = `❌ ${(res && res.error) || "Gagal menghubungi AI API."}`;
+          if (statusEl) { statusEl.style.display = "block"; statusEl.textContent = errMsg; }
+          if (impSt) {
+            impSt.style.display = "block";
+            impSt.style.background = "rgba(239,68,68,0.15)";
+            impSt.style.color = "#ef4444";
+            impSt.textContent = errMsg;
+          }
+        }
+      } finally {
+        if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = origTxt; }
+      }
+    }
+    window.__lpRunQuizPromptViaApi = runQuizPromptViaApi;
+
     document.getElementById("lpQzCopyStarterBtn")?.addEventListener("click", () => {
       copyText(buildStarterPackPrompt(), "Starter Pack Prompt berhasil disalin!");
+    });
+    document.getElementById("lpQzRunStarterApiBtn")?.addEventListener("click", function () {
+      runQuizPromptViaApi(buildStarterPackPrompt(), "Starter Pack", this, document.getElementById("lpQzStarterApiStatus"));
     });
     document.getElementById("lpQzCopyOrganizeOnlyBtn")?.addEventListener("click", () => {
       copyText(buildOrganizeOnlyPrompt(), "Prompt Rapikan Paragraf berhasil disalin!");
@@ -58920,16 +59208,46 @@ FORMAT JSON WAJIB:
   }
   .lp-ai-source-badge.is-show { display: inline-flex; }
   .lp-ai-output {
-    min-height: 110px;
-    padding: 12px;
+    min-height: 130px;
+    max-height: 44vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    background: rgba(15, 23, 42, 0.32);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(15, 23, 42, 0.36);
     font-size: 13.5px;
-    line-height: 1.6;
-    white-space: pre-wrap;
+    line-height: 1.62;
     word-break: break-word;
   }
+  .lp-ai-output.is-raw { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12.5px; }
+  .lp-ai-output h1, .lp-ai-output h2, .lp-ai-output h3, .lp-ai-output h4 { margin: 10px 0 4px; font-size: 14px; color: #c4b5fd; }
+  .lp-ai-output p { margin: 4px 0 8px; }
+  .lp-ai-output ul, .lp-ai-output ol { margin: 4px 0 8px 18px; padding: 0; }
+  .lp-ai-output li { margin: 3px 0; }
+  .lp-ai-output code { background: rgba(148,163,184,0.18); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+  .lp-ai-opt-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 11.5px; }
+  .lp-ai-opt-row select { padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.55); color: inherit; font-size: 11.5px; }
+  .lp-ai-prompt-box { border: 1px dashed rgba(148,163,184,0.32); border-radius: 10px; padding: 8px 10px; background: rgba(15,23,42,0.22); }
+  .lp-ai-prompt-box summary { cursor: pointer; font-size: 11.5px; font-weight: 600; opacity: .88; }
+  .lp-ai-prompt-pre { width: 100%; box-sizing: border-box; margin-top: 6px; min-height: 70px; max-height: 180px; padding: 8px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25); background: rgba(2,6,23,0.45); color: inherit; font-family: ui-monospace, monospace; font-size: 11.5px; line-height: 1.45; resize: vertical; }
+  .lp-ai-picker-grid { display: flex; flex-wrap: wrap; gap: 5px; max-height: 46vh; overflow-y: auto; padding: 6px 0; }
+  .lp-ai-pick-tok { border: 1px solid rgba(148,163,184,0.28); background: rgba(30,41,59,0.55); color: inherit; border-radius: 6px; padding: 3px 7px; font-size: 12.5px; cursor: pointer; }
+  .lp-ai-pick-tok:hover, .lp-ai-pick-tok.is-picked { background: #7c3aed; border-color: #a78bfa; color: #fff; }
+  .lp-qq-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .lp-qq-passage { border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; padding: 8px 11px; background: rgba(15,23,42,0.35); font-size: 12.5px; line-height: 1.55; }
+  .lp-qq-passage summary { cursor: pointer; font-weight: 700; color: #a78bfa; }
+  .lp-qq-card { border: 1px solid rgba(148,163,184,0.24); border-radius: 10px; padding: 10px 12px; background: rgba(15,23,42,0.28); display: flex; flex-direction: column; gap: 7px; }
+  .lp-qq-q { font-weight: 700; font-size: 13px; line-height: 1.45; }
+  .lp-qq-opts { display: flex; flex-direction: column; gap: 5px; }
+  .lp-qq-opt { text-align: left; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.28); background: rgba(30,41,59,0.45); color: inherit; font-size: 12.5px; cursor: pointer; transition: all .15s; }
+  .lp-qq-opt:hover:not(:disabled) { border-color: #a78bfa; background: rgba(124,58,237,0.2); }
+  .lp-qq-opt.is-chosen { border-color: #8b5cf6; background: rgba(124,58,237,0.32); font-weight: 600; }
+  .lp-qq-opt.is-correct { border-color: #10b981 !important; background: rgba(16,185,129,0.22) !important; color: #6ee7b7; font-weight: 700; }
+  .lp-qq-opt.is-wrong { border-color: #ef4444 !important; background: rgba(239,68,68,0.2) !important; color: #fca5a5; }
+  .lp-qq-exp { margin-top: 4px; padding: 7px 10px; border-radius: 8px; font-size: 12px; background: rgba(16,185,129,0.1); border-left: 3px solid #10b981; line-height: 1.5; }
+  .lp-qq-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .lp-ai-run-row {
     display: flex;
     align-items: center;
@@ -58941,9 +59259,9 @@ FORMAT JSON WAJIB:
 </style>
 
 <div class="lp-ai-modal-backdrop" id="lpAiModal" role="dialog" aria-modal="true" aria-labelledby="lpAiModalTitle">
-  <div class="lp-ai-modal">
+  <div class="lp-ai-modal" style="max-height:90vh;display:flex;flex-direction:column;overflow:hidden;">
     <div class="lp-ai-modal-head">
-      <div style="font-weight:700;font-size:15px;" id="lpAiModalTitle">✨ AI Tutor (Multi-Provider + Auto-Fallback)</div>
+      <div style="font-weight:700;font-size:15px;" id="lpAiModalTitle">✨ AI Tools (Multi-Provider + Auto-Fallback)</div>
       <div style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="btn btn-xs" id="lpAiOpenSettingsBtn">⚙️ Atur Provider</button>
         <button type="button" class="btn btn-xs" id="lpAiCloseModalBtn">✕</button>
@@ -58956,18 +59274,71 @@ FORMAT JSON WAJIB:
       <button type="button" class="lp-ai-tab" data-ai-mode="simplify">Simplify (B1/B2)</button>
       <button type="button" class="lp-ai-tab" data-ai-mode="quiz">Quick Quiz</button>
     </div>
-    <div class="lp-ai-modal-body">
-      <div style="font-size:11.5px;opacity:.75;">Teks / kata target (otomatis diambil dari seleksi atau paragraf aktif, bisa diedit):</div>
+    <div class="lp-ai-modal-body" style="flex:1 1 auto;min-height:0;overflow-y:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:11.5px;opacity:.8;">Kata &amp; konteks aktif (otomatis dari kata di Inspector / seleksi):</span>
+        <button type="button" class="btn btn-xs" id="lpAiPickWordBtn">🎯 Pilih Kata di Passage</button>
+      </div>
       <textarea class="lp-ai-textarea" id="lpAiInput" placeholder="Pilih kata atau kalimat di reader, atau tempel teks bahasa Inggris di sini..."></textarea>
+      <div class="lp-ai-opt-row">
+        <label>Bahasa:
+          <select id="lpAiLangSel">
+            <option value="both" selected>Gabungan (ID + EN)</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label>Panjang:
+          <select id="lpAiLenSel">
+            <option value="short">Singkat</option>
+            <option value="medium" selected>Medium</option>
+            <option value="detail">Detail</option>
+          </select>
+        </label>
+        <span class="lp-ai-meta" id="lpAiModelMeta" style="margin-left:auto;">Memuat status provider...</span>
+      </div>
+      <details class="lp-ai-prompt-box" id="lpAiPromptDetails">
+        <summary>👁 Lihat Prompt (otomatis update sesuai pilihan di atas)</summary>
+        <textarea class="lp-ai-prompt-pre" id="lpAiPromptPreview" readonly></textarea>
+      </details>
       <div class="lp-ai-run-row">
-        <span class="lp-ai-meta" id="lpAiModelMeta">Memuat status provider...</span>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-xs" id="lpAiCopyOutBtn">Copy Hasil</button>
-          <button type="button" class="btn btn-sm btn-primary" id="lpAiRunBtn">✨ Tanya AI</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-xs" id="lpAiToggleEditOutBtn" title="Beralih antara Preview Markdown dan Edit mentah">✏️ Edit Hasil</button>
+          <button type="button" class="btn btn-xs" id="lpAiCopyOutBtn">📋 Copy Hasil</button>
+          <button type="button" class="btn btn-xs" id="lpAiInsertNoteBtn" title="Masukkan hasil Markdown mentah langsung ke Additional Notes kata aktif">➕ Masukkan ke Additional Notes</button>
         </div>
+        <button type="button" class="btn btn-sm btn-primary" id="lpAiRunBtn">✨ Tanya AI</button>
       </div>
       <div class="lp-ai-source-badge" id="lpAiSourceBadge"></div>
       <div class="lp-ai-output" id="lpAiOutput">Klik "Tanya AI" untuk mulai. Bila AI #1 limit (HTTP 429) atau offline, sistem otomatis geser ke provider aktif berikutnya.</div>
+      <textarea class="lp-ai-textarea" id="lpAiOutputRaw" style="display:none;min-height:160px;max-height:44vh;font-family:ui-monospace,monospace;font-size:12.5px;" placeholder="Edit hasil Markdown sebelum copy atau masukkan ke Additional Notes..."></textarea>
+    </div>
+  </div>
+</div>
+<div class="lp-ai-modal-backdrop" id="lpAiQuickProvModal" style="z-index:10098;">
+  <div class="lp-ai-modal" style="max-width:560px;max-height:82vh;display:flex;flex-direction:column;">
+    <div class="lp-ai-modal-head">
+      <div style="font-weight:700;font-size:14px;">⚙️ Pilih &amp; Urutkan Provider AI (Sync)</div>
+      <button type="button" class="btn btn-xs" id="lpAiQuickProvCloseBtn">✕</button>
+    </div>
+    <div class="lp-ai-modal-body" style="overflow-y:auto;">
+      <div style="font-size:11.5px;opacity:.78;">Centang &amp; atur prioritas (<code>↑</code>/<code>↓</code>) langsung di sini tanpa meninggalkan AI Tools. Perubahan otomatis sinkron dengan <strong>Settings → AI Endpoint</strong>.</div>
+      <div id="lpAiQuickProvList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      <div style="display:flex;justify-content:flex-end;padding-top:4px;">
+        <button type="button" class="btn btn-xs" id="lpAiGoFullSettingsBtn">Pengaturan Lengkap (URL / API Key) →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="lp-ai-modal-backdrop" id="lpAiPickerModal" style="z-index:10095;">
+  <div class="lp-ai-modal" style="max-width:680px;max-height:84vh;display:flex;flex-direction:column;">
+    <div class="lp-ai-modal-head">
+      <div style="font-weight:700;font-size:14px;">🎯 Pilih Kata / Paragraf dari Passage</div>
+      <button type="button" class="btn btn-xs" id="lpAiPickerCloseBtn">✕</button>
+    </div>
+    <div class="lp-ai-modal-body" style="overflow-y:auto;">
+      <div style="font-size:11.5px;opacity:.78;">Klik kata mana saja di bawah ini untuk menjadikannya target AI Tools lengkap dengan kalimat konteksnya:</div>
+      <div id="lpAiPickerBody" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
   </div>
 </div>
@@ -59462,7 +59833,7 @@ FORMAT JSON WAJIB:
             cls: "is-ok",
             text: `✅ Terhubung (${res.ms} ms) — respon: ${res.text.slice(0, 40)}`
           };
-          recordUsage(curP.id, false); // re-renders list & preserves lastTestStatus
+          recordUsage(curP.id, false);
         } else {
           lastTestStatus[curP.id] = {
             cls: "is-err",
@@ -59509,51 +59880,302 @@ FORMAT JSON WAJIB:
     updateMeta();
   };
 
+  function cleanUiNoise(s) {
+    return String(s || "")
+      .replace(/[🔊🌐⟳↓📖✨]/g, " ")
+      .replace(/\b(?:Read|Audio|Translate|AUTO|UK\s*\|?\s*US)\b(?:\s*\|?\s*(?:Read|Audio|ID|UK|US|Translate))*/gi, " ")
+      .replace(/\s+ID\s*$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  let currentPickedWord = "";
+  let currentPickedKey = "";
+
   function getSelectedContextText() {
-    const sel = String((window.getSelection && window.getSelection()) || "").trim();
-    if (sel) {
-      try {
-        const anchor = window.getSelection().anchorNode;
+    // 1) Explicit browser text selection inside reader
+    try {
+      const selObj = window.getSelection && window.getSelection();
+      const sel = String(selObj || "").trim();
+      if (sel && sel.length >= 2) {
+        const anchor = selObj.anchorNode;
         const p = anchor && (anchor.nodeType === 1 ? anchor : anchor.parentElement)?.closest("p, .para, .reader-para, li");
-        const pText = p ? p.innerText.replace(/\s+/g, " ").trim().slice(0, 500) : "";
-        if (pText && sel.length < 40 && pText !== sel) return `${sel}\n\nKonteks kalimat: ${pText}`;
+        const pText = p ? cleanUiNoise(p.innerText).slice(0, 600) : "";
+        if (sel.length < 40 && pText && pText !== sel) {
+          currentPickedWord = sel;
+          return `${sel}\n\nKonteks kalimat: ${pText}`;
+        }
+        return cleanUiNoise(sel).slice(0, 900);
+      }
+    } catch (_) {}
+
+    // 2) Active Inspector word (most accurate when user tapped a word card!)
+    const inspWordEl = document.getElementById("inspWord");
+    const inspWord = inspWordEl ? inspWordEl.textContent.trim() : "";
+    const hasActiveWord = inspWord && inspWord !== "Select a word" && inspWord !== "-";
+    if (hasActiveWord) {
+      currentPickedWord = inspWord;
+      try {
+        if (typeof selectedKey === "string" && selectedKey) currentPickedKey = selectedKey;
       } catch (_) {}
-      return sel.slice(0, 900);
+      // Try finding the exact selected token paragraph in DOM first
+      const selTok = document.querySelector(".word.selected, .tok.selected, .is-selected");
+      let pText = "";
+      if (selTok) {
+        const p = selTok.closest("p, .para, .reader-para, li");
+        if (p) pText = cleanUiNoise(p.innerText).slice(0, 600);
+      }
+      // Fallback: grab the first clean context sentence from Inspector (#inspContext)
+      if (!pText) {
+        const ctxNodes = document.querySelectorAll("#inspContext .ctx-sent-text, #inspContext .ctx-all-sent-text");
+        if (ctxNodes.length) pText = cleanUiNoise(ctxNodes[0].textContent).slice(0, 600);
+      }
+      // Fallback: find paragraph in reader containing the exact active word
+      if (!pText) {
+        const paras = document.querySelectorAll("#readerBody p, .reader-content p, .para");
+        const reW = new RegExp("\\b" + inspWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+        for (const p of paras) {
+          const t = cleanUiNoise(p.innerText);
+          if (reW.test(t)) { pText = t.slice(0, 600); break; }
+        }
+      }
+      return pText ? `${inspWord}\n\nKonteks kalimat: ${pText}` : inspWord;
     }
+
+    // 3) Fallback: currently selected token or first paragraph
     const selWord = document.querySelector(".word.selected, .tok.selected");
     if (selWord) {
       const w = (selWord.textContent || "").trim();
       const p = selWord.closest("p, .para, .reader-para, li");
-      const pText = p ? p.innerText.replace(/\s+/g, " ").trim().slice(0, 500) : "";
+      const pText = p ? cleanUiNoise(p.innerText).slice(0, 600) : "";
+      currentPickedWord = w;
       return pText ? `${w}\n\nKonteks kalimat: ${pText}` : w;
     }
     const firstP = document.querySelector("#readerBody p, .reader-content p");
-    return firstP ? firstP.innerText.replace(/\s+/g, " ").trim().slice(0, 500) : "";
+    return firstP ? cleanUiNoise(firstP.innerText).slice(0, 600) : "";
   }
 
   let currentMode = "context";
+  let lastRawOutput = "";
+  let lastAiSource = null;
+  let isEditOutMode = false;
+
   const PROMPTS = {
     context: {
-      sys: "You are an English tutor for an Indonesian learner. Explain concisely in natural Indonesian with clear bullet points.",
-      build: (t) => `Jelaskan arti dan nuansa kata/frasa berikut sesuai konteks kalimatnya (termasuk register formal/santai, padanan bahasa Indonesia paling natural, dan 1 contoh kalimat baru):\n\n${t}`
+      sys: "You are a clear English tutor. Format cleanly with Markdown (### headings, **bold**, and bullet points) ready for study notes.",
+      build: (t) => `Jelaskan arti dan nuansa kata/frasa berikut sesuai konteks kalimatnya (termasuk register formal/santai, padanan natural, dan contoh kalimat baru):\n\n${t}`
     },
     grammar: {
-      sys: "You are an English grammar tutor for an Indonesian learner. Be clear, structured, and concise in Indonesian.",
-      build: (t) => `Bedah grammar kalimat berikut dalam bahasa Indonesia: sebutkan Subject–Verb–Object, tense utama, klausa/frasa penting, dan alasan penulis memakai struktur tersebut:\n\n${t}`
+      sys: "You are a clear English grammar tutor. Use clean Markdown formatting (### headings, **bold**, bullet points).",
+      build: (t) => `Bedah grammar kalimat berikut: sebutkan Subject–Verb–Object, tense utama, klausa/frasa penting, dan alasan penulis memakai struktur tersebut:\n\n${t}`
     },
     card: {
-      sys: "You create concise SRS flashcards for an Indonesian English learner.",
-      build: (t) => `Buatkan isi kartu flashcard singkat untuk kata/frasa berikut:\n\n${t}\n\nFormat:\n- Arti (ID):\n- Sinonim / Antonim:\n- Contoh kalimat (EN) + arti (ID):\n- Catatan pemakaian / common mistake:`
+      sys: "You create concise SRS flashcards formatted cleanly in Markdown.",
+      build: (t) => `Buatkan isi kartu flashcard untuk kata/frasa berikut:\n\n${t}\n\nFormat:\n- **Arti / Meaning:**\n- **Sinonim / Antonim:**\n- **Contoh kalimat:**\n- **Catatan pemakaian / common mistake:**`
     },
     simplify: {
-      sys: "You rewrite complex English into clear B1/B2 English, plus a short Indonesian summary.",
-      build: (t) => `Sederhanakan paragraf berikut ke bahasa Inggris level B1/B2 yang mudah dipahami, lalu beri ringkasan 1 kalimat dalam bahasa Indonesia:\n\n${t}`
+      sys: "You rewrite complex English into clear B1/B2 English formatted cleanly in Markdown.",
+      build: (t) => `Sederhanakan paragraf berikut ke bahasa Inggris level B1/B2 yang mudah dipahami, lalu beri ringkasan singkat:\n\n${t}`
     },
     quiz: {
-      sys: "You create reading comprehension quizzes in English with Indonesian explanations.",
-      build: (t) => `Berdasarkan teks berikut, buat 3 soal pilihan ganda singkat untuk menguji pemahaman bacaan (sertakan kunci jawaban & penjelasan singkat di bagian bawah):\n\n${t}`
+      sys: "You create reading comprehension quizzes. Output ONLY a valid JSON array with no extra prose.",
+      build: (t) => `Berdasarkan teks berikut, buat 3 soal pilihan ganda untuk menguji pemahaman bacaan. Balas HANYA dengan JSON array valid format berikut:\n\`\`\`json\n[{"question":"...","options":["A. ...","B. ...","C. ...","D. ..."],"answer":"A","explanation":"..."}]\n\`\`\`\n\nTeks:\n${t}`
     }
   };
+
+  function getLangDirective() {
+    const v = document.getElementById("lpAiLangSel")?.value || "both";
+    if (v === "en") return "Bahasa output: **English only**.";
+    if (v === "id") return "Bahasa output: **Bahasa Indonesia** (pertahankan kata/contoh kalimat Inggris).";
+    return "Bahasa output: **Gabungan Bahasa Indonesia & English** (penjelasan natural ID + istilah/contoh EN).";
+  }
+  function getLenDirective() {
+    const v = document.getElementById("lpAiLenSel")?.value || "medium";
+    if (v === "short") return "Panjang & kedalaman: **Singkat & padat** (maks 4–6 poin ringkas).";
+    if (v === "detail") return "Panjang & kedalaman: **Detail & mendalam** (lengkap dengan nuansa, kolokasi, kesalahan umum, dan beberapa contoh).";
+    return "Panjang & kedalaman: **Medium** (cukup jelas, terstruktur rapi, tidak bertele-tele).";
+  }
+  function buildLivePrompt() {
+    const text = (document.getElementById("lpAiInput")?.value || "").trim() || "(pilih kata/kalimat terlebih dahulu)";
+    const p = PROMPTS[currentMode] || PROMPTS.context;
+    return `${p.build(text)}\n\n${getLangDirective()}\n${getLenDirective()}`;
+  }
+  function updateLivePromptPreview() {
+    const pre = document.getElementById("lpAiPromptPreview");
+    if (pre) pre.value = buildLivePrompt();
+  }
+
+  function renderMdPreview(md) {
+    if (typeof window.renderMarkdownSafe === "function") return window.renderMarkdownSafe(md);
+    if (typeof renderMarkdownSafe === "function") return renderMarkdownSafe(md);
+    const esc = String(md || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const fmt = s => s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
+    return esc.split(/\r?\n/).map(line => {
+      const t = line.trim();
+      if (!t) return "";
+      if (/^#{1,4}\s+/.test(t)) return `<h4>${fmt(t.replace(/^#{1,4}\s+/, ""))}</h4>`;
+      if (/^[-*•]\s+/.test(t)) return `<div>• ${fmt(t.replace(/^[-*•]\s+/, ""))}</div>`;
+      if (/^---+\s*$/.test(t)) return `<hr style="opacity:.2;margin:8px 0;">`;
+      return `<p>${fmt(t)}</p>`;
+    }).join("");
+  }
+
+  function tryParseQuickQuiz(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return null;
+    const cands = [];
+    const m = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (m) cands.push(m[1].trim());
+    const a = s.indexOf("["), b = s.lastIndexOf("]");
+    if (a >= 0 && b > a) cands.push(s.slice(a, b + 1));
+    cands.push(s);
+    for (const c of cands) {
+      try {
+        const arr = JSON.parse(c);
+        if (Array.isArray(arr) && arr.length && arr[0].question && Array.isArray(arr[0].options)) {
+          return arr.filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2);
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function renderInteractiveQuiz(container, items, passageText) {
+    container.innerHTML = "";
+    const wrap = document.createElement("div");
+    wrap.className = "lp-qq-wrap";
+
+    if (passageText) {
+      const det = document.createElement("details");
+      det.className = "lp-qq-passage";
+      det.open = true;
+      const sum = document.createElement("summary");
+      sum.textContent = "📖 Teks Bacaan (Passage)";
+      const pBody = document.createElement("div");
+      pBody.style.marginTop = "6px";
+      pBody.style.whiteSpace = "pre-wrap";
+      pBody.textContent = passageText;
+      det.appendChild(sum);
+      det.appendChild(pBody);
+      wrap.appendChild(det);
+    }
+
+    const chosen = new Array(items.length).fill(-1);
+    let submitted = false;
+    const scoreBadge = document.createElement("span");
+    scoreBadge.style.cssText = "font-size:12.5px;font-weight:700;color:#c4b5fd;";
+    scoreBadge.textContent = `0/${items.length} dijawab`;
+
+    const qCards = [];
+    items.forEach((q, qi) => {
+      const card = document.createElement("div");
+      card.className = "lp-qq-card";
+      const qEl = document.createElement("div");
+      qEl.className = "lp-qq-q";
+      qEl.textContent = `${qi + 1}. ${q.question}`;
+      const optsEl = document.createElement("div");
+      optsEl.className = "lp-qq-opts";
+      const optBtns = [];
+      const letters = ["A", "B", "C", "D", "E"];
+      const rawAns = String(q.answer || "A").trim().toUpperCase().replace(/[^A-E]/g, "").slice(0, 1) || "A";
+      const ansIdx = Math.max(0, letters.indexOf(rawAns));
+
+      q.options.forEach((optTxt, oi) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "lp-qq-opt";
+        b.textContent = String(optTxt || "");
+        b.addEventListener("click", () => {
+          if (submitted) return;
+          chosen[qi] = oi;
+          optBtns.forEach((ob, j) => ob.classList.toggle("is-chosen", j === oi));
+          const answered = chosen.filter(x => x >= 0).length;
+          scoreBadge.textContent = `${answered}/${items.length} dijawab`;
+        });
+        optBtns.push(b);
+        optsEl.appendChild(b);
+      });
+
+      const expEl = document.createElement("div");
+      expEl.className = "lp-qq-exp";
+      expEl.style.display = "none";
+      card.appendChild(qEl);
+      card.appendChild(optsEl);
+      card.appendChild(expEl);
+      wrap.appendChild(card);
+      qCards.push({ optBtns, ansIdx, expEl, explanation: q.explanation || "", rawAns });
+    });
+
+    const bar = document.createElement("div");
+    bar.className = "lp-qq-bar";
+    const subBtn = document.createElement("button");
+    subBtn.type = "button";
+    subBtn.className = "btn btn-sm btn-primary";
+    subBtn.textContent = "✅ Submit Jawaban";
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "btn btn-xs";
+    resetBtn.textContent = "🔄 Ulangi Kuis";
+    resetBtn.style.display = "none";
+
+    subBtn.addEventListener("click", () => {
+      if (submitted) return;
+      submitted = true;
+      let right = 0;
+      qCards.forEach((qc, qi) => {
+        const pick = chosen[qi];
+        if (pick === qc.ansIdx) right++;
+        qc.optBtns.forEach((ob, oi) => {
+          ob.disabled = true;
+          ob.classList.remove("is-chosen");
+          if (oi === qc.ansIdx) ob.classList.add("is-correct");
+          else if (oi === pick && pick !== qc.ansIdx) ob.classList.add("is-wrong");
+        });
+        qc.expEl.style.display = "block";
+        qc.expEl.textContent = `${pick === qc.ansIdx ? "✅ Benar!" : `❌ Jawaban benar: ${qc.rawAns}`} ${qc.explanation ? "— " + qc.explanation : ""}`;
+      });
+      const pct = Math.round((right / items.length) * 100);
+      const cheer = pct === 100 ? "🏆 Sempurna!" : (pct >= 67 ? "👏 Bagus!" : "💪 Ayo coba lagi!");
+      scoreBadge.textContent = `${cheer} Skor: ${right}/${items.length} (${pct}%)`;
+      subBtn.style.display = "none";
+      resetBtn.style.display = "inline-flex";
+    });
+    resetBtn.addEventListener("click", () => renderInteractiveQuiz(container, items, passageText));
+
+    bar.appendChild(scoreBadge);
+    const rightBtns = document.createElement("div");
+    rightBtns.style.cssText = "display:flex;gap:6px;";
+    rightBtns.appendChild(resetBtn);
+    rightBtns.appendChild(subBtn);
+    bar.appendChild(rightBtns);
+    wrap.appendChild(bar);
+    container.appendChild(wrap);
+  }
+
+  function syncAiOutputView() {
+    const out = document.getElementById("lpAiOutput");
+    const rawTa = document.getElementById("lpAiOutputRaw");
+    const tog = document.getElementById("lpAiToggleEditOutBtn");
+    if (!out || !rawTa) return;
+    if (isEditOutMode) {
+      rawTa.value = lastRawOutput;
+      rawTa.style.display = "block";
+      out.style.display = "none";
+      if (tog) tog.textContent = "👁 Preview Hasil";
+    } else {
+      lastRawOutput = rawTa.style.display === "block" ? rawTa.value : lastRawOutput;
+      const quizItems = (currentMode === "quiz" && lastRawOutput) ? tryParseQuickQuiz(lastRawOutput) : null;
+      if (quizItems) {
+        const passageTxt = (document.getElementById("lpAiInput")?.value || "").trim();
+        renderInteractiveQuiz(out, quizItems, passageTxt);
+      } else {
+        out.innerHTML = lastRawOutput ? renderMdPreview(lastRawOutput) : "Klik \"Tanya AI\" untuk mulai. Bila AI #1 limit (HTTP 429) atau offline, sistem otomatis geser ke provider aktif berikutnya.";
+      }
+      out.style.display = "block";
+      rawTa.style.display = "none";
+      if (tog) tog.textContent = "✏️ Edit Hasil";
+    }
+  }
 
   function openAiModal(mode) {
     const modal = document.getElementById("lpAiModal");
@@ -59563,47 +60185,102 @@ FORMAT JSON WAJIB:
     const inp = document.getElementById("lpAiInput");
     const fresh = getSelectedContextText();
     if (inp && fresh) inp.value = fresh;
+    updateLivePromptPreview();
     updateMeta();
     modal.classList.add("is-open");
   }
   window.lpOpenAiModal = openAiModal;
 
+  function openWordPicker() {
+    const pk = document.getElementById("lpAiPickerModal");
+    const body = document.getElementById("lpAiPickerBody");
+    if (!pk || !body) return;
+    body.innerHTML = "";
+    const paras = Array.from(document.querySelectorAll("#readerBody p, .reader-content p, .para")).slice(0, 40);
+    if (!paras.length) {
+      body.innerHTML = `<div style="opacity:.75;font-size:12.5px;">Tidak ada paragraf aktif di reader.</div>`;
+    } else {
+      paras.forEach((p, idx) => {
+        const cleanP = cleanUiNoise(p.innerText);
+        if (!cleanP || cleanP.length < 4) return;
+        const card = document.createElement("div");
+        card.style.cssText = "border:1px solid rgba(148,163,184,0.22);border-radius:10px;padding:8px 10px;background:rgba(15,23,42,0.3);";
+        const head = document.createElement("div");
+        head.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;opacity:.78;";
+        head.innerHTML = `<span>Paragraf ${idx + 1}</span>`;
+        const useP = document.createElement("button");
+        useP.type = "button";
+        useP.className = "btn btn-xs";
+        useP.textContent = "Pakai seluruh paragraf";
+        useP.addEventListener("click", () => {
+          document.getElementById("lpAiInput").value = cleanP.slice(0, 900);
+          updateLivePromptPreview();
+          pk.classList.remove("is-open");
+        });
+        head.appendChild(useP);
+        card.appendChild(head);
+        const grid = document.createElement("div");
+        grid.className = "lp-ai-picker-grid";
+        cleanP.split(/\s+/).filter(Boolean).slice(0, 60).forEach(rawW => {
+          const w = rawW.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
+          if (!w || w.length < 2) return;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "lp-ai-pick-tok";
+          b.textContent = w;
+          b.addEventListener("click", () => {
+            currentPickedWord = w;
+            document.getElementById("lpAiInput").value = `${w}\n\nKonteks kalimat: ${cleanP.slice(0, 600)}`;
+            updateLivePromptPreview();
+            pk.classList.remove("is-open");
+          });
+          grid.appendChild(b);
+        });
+        card.appendChild(grid);
+        body.appendChild(card);
+      });
+    }
+    pk.classList.add("is-open");
+  }
+
   function injectQuickButtons() {
-    // 1) Inside passage toolbar next to Export AI
     const expAi = document.getElementById("btnExportAI");
     if (expAi && !document.getElementById("btnOpenLpAi")) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.id = "btnOpenLpAi";
       btn.className = "btn btn-sm btn-primary";
-      btn.title = "Buka AI Tutor (Multi-Provider + Auto-Fallback)";
-      btn.textContent = "✨ AI Tutor";
+      btn.title = "Buka AI Tools (Multi-Provider + Auto-Fallback)";
+      btn.textContent = "✨ AI Tools";
       btn.addEventListener("click", () => openAiModal("context"));
       expAi.insertAdjacentElement("afterend", btn);
     }
-    // 2) Directly inside Inspector right next to "→ AI Batch (N)" (always visible when selecting a word!)
     const inspBatchBtn = document.getElementById("btnOpenAiBatchFromInsp");
     if (inspBatchBtn && !document.getElementById("btnOpenLpAiInsp")) {
       const btnInsp = document.createElement("button");
       btnInsp.type = "button";
       btnInsp.id = "btnOpenLpAiInsp";
       btnInsp.className = "btn btn-xs btn-primary";
-      btnInsp.title = "Tanya AI: Explain, Grammar, Card, Simplify, Quiz";
-      btnInsp.textContent = "✨ AI Tutor";
+      btnInsp.title = "Buka AI Tools: Explain, Grammar, Card, Simplify, Quiz";
+      btnInsp.textContent = "✨ AI Tools";
       btnInsp.addEventListener("click", () => openAiModal("context"));
       inspBatchBtn.insertAdjacentElement("beforebegin", btnInsp);
     }
-    // 3) Directly in the always-visible reader toolbar next to Plain Text / Immersive
     const immBtn = document.getElementById("btnImmersiveMode");
     if (immBtn && !document.getElementById("btnOpenLpAiReader")) {
       const btnRd = document.createElement("button");
       btnRd.type = "button";
       btnRd.id = "btnOpenLpAiReader";
       btnRd.className = "btn btn-sm btn-primary";
-      btnRd.title = "Buka AI Tutor (Explain, Grammar, Card, Simplify, Quiz)";
-      btnRd.textContent = "✨ AI Tutor";
+      btnRd.title = "Buka AI Tools (Explain, Grammar, Card, Simplify, Quiz)";
+      btnRd.textContent = "✨ AI Tools";
       btnRd.addEventListener("click", () => openAiModal("context"));
       immBtn.insertAdjacentElement("afterend", btnRd);
+    }
+    const toolBtn = document.getElementById("toolBtnAiTools");
+    if (toolBtn && !toolBtn.dataset.wired) {
+      toolBtn.dataset.wired = "1";
+      toolBtn.addEventListener("click", () => openAiModal("context"));
     }
   }
 
@@ -59611,13 +60288,96 @@ FORMAT JSON WAJIB:
     const modal = document.getElementById("lpAiModal");
     if (!modal) return;
     const out = document.getElementById("lpAiOutput");
+    const rawTa = document.getElementById("lpAiOutputRaw");
     const badge = document.getElementById("lpAiSourceBadge");
     const inp = document.getElementById("lpAiInput");
     const runBtn = document.getElementById("lpAiRunBtn");
 
     document.getElementById("lpAiCloseModalBtn")?.addEventListener("click", () => modal.classList.remove("is-open"));
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("is-open"); });
+    document.getElementById("lpAiPickerCloseBtn")?.addEventListener("click", () => document.getElementById("lpAiPickerModal")?.classList.remove("is-open"));
+    document.getElementById("lpAiPickerModal")?.addEventListener("click", (e) => { if (e.target.id === "lpAiPickerModal") e.target.classList.remove("is-open"); });
+    document.getElementById("lpAiPickWordBtn")?.addEventListener("click", openWordPicker);
+    function renderQuickProvPopup() {
+      const box = document.getElementById("lpAiQuickProvList");
+      if (!box) return;
+      const cfg = loadCfg();
+      box.innerHTML = "";
+      cfg.providers.forEach((p, idx) => {
+        const q = getQuotaInfo(p);
+        const stObj = lastTestStatus[p.id] || null;
+        const stPill = stObj && stObj.cls === "is-ok"
+          ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(16,185,129,0.18);color:#10b981;">● OK</span>`
+          : (stObj && stObj.cls === "is-err"
+              ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(239,68,68,0.18);color:#ef4444;">● Gagal</span>`
+              : "");
+        const row = document.createElement("div");
+        row.style.cssText = "border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:8px 10px;background:rgba(15,23,42,0.34);display:flex;flex-direction:column;gap:5px;";
+        row.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;">
+              <input type="checkbox" data-qp="toggle" ${p.enabled ? "checked" : ""} />
+              <span class="lp-ai-prio-badge">#${idx + 1}</span>
+              <span>${p.name}</span>${stPill}
+            </label>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn btn-xs" data-qp="up" ${idx === 0 ? "disabled" : ""}>↑</button>
+              <button type="button" class="btn btn-xs" data-qp="down" ${idx === cfg.providers.length - 1 ? "disabled" : ""}>↓</button>
+              <button type="button" class="btn btn-xs btn-primary" data-qp="test">Test</button>
+            </div>
+          </div>
+          <div style="font-size:11px;opacity:.75;">${p.model || "-"} · ${q.label}</div>
+        `;
+        row.querySelector('[data-qp="toggle"]').addEventListener("change", (ev) => {
+          const c = loadCfg();
+          c.providers[idx].enabled = ev.target.checked;
+          saveCfg(c);
+          renderProvidersList();
+          renderQuickProvPopup();
+        });
+        row.querySelector('[data-qp="up"]').addEventListener("click", (ev) => {
+          ev.preventDefault(); ev.stopPropagation();
+          if (idx === 0) return;
+          const c = loadCfg();
+          const t = c.providers[idx - 1]; c.providers[idx - 1] = c.providers[idx]; c.providers[idx] = t;
+          saveCfg(c);
+          renderProvidersList();
+          renderQuickProvPopup();
+        });
+        row.querySelector('[data-qp="down"]').addEventListener("click", (ev) => {
+          ev.preventDefault(); ev.stopPropagation();
+          const c = loadCfg();
+          if (idx >= c.providers.length - 1) return;
+          const t = c.providers[idx + 1]; c.providers[idx + 1] = c.providers[idx]; c.providers[idx] = t;
+          saveCfg(c);
+          renderProvidersList();
+          renderQuickProvPopup();
+        });
+        row.querySelector('[data-qp="test"]').addEventListener("click", async () => {
+          const c = loadCfg();
+          const curP = c.providers[idx];
+          const res = await callSingleProvider(curP, "Reply with exactly: OK", "Connectivity test.", { maxTokens: 16, timeoutMs: 20000 });
+          if (res.ok) {
+            lastTestStatus[curP.id] = { cls: "is-ok", text: `✅ Terhubung (${res.ms} ms) — respon: ${res.text.slice(0, 40)}` };
+            recordUsage(curP.id, false);
+          } else {
+            lastTestStatus[curP.id] = { cls: "is-err", text: `❌ ${res.error}` };
+            if (res.is429) recordUsage(curP.id, true);
+            else renderProvidersList();
+          }
+          renderQuickProvPopup();
+        });
+        box.appendChild(row);
+      });
+    }
     document.getElementById("lpAiOpenSettingsBtn")?.addEventListener("click", () => {
+      renderQuickProvPopup();
+      document.getElementById("lpAiQuickProvModal")?.classList.add("is-open");
+    });
+    document.getElementById("lpAiQuickProvCloseBtn")?.addEventListener("click", () => document.getElementById("lpAiQuickProvModal")?.classList.remove("is-open"));
+    document.getElementById("lpAiQuickProvModal")?.addEventListener("click", (e) => { if (e.target.id === "lpAiQuickProvModal") e.target.classList.remove("is-open"); });
+    document.getElementById("lpAiGoFullSettingsBtn")?.addEventListener("click", () => {
+      document.getElementById("lpAiQuickProvModal")?.classList.remove("is-open");
       modal.classList.remove("is-open");
       injectSettingsCard();
       renderProvidersList();
@@ -59630,26 +60390,67 @@ FORMAT JSON WAJIB:
       tab.addEventListener("click", () => {
         currentMode = tab.dataset.aiMode || "context";
         modal.querySelectorAll(".lp-ai-tab").forEach(t => t.classList.toggle("is-active", t === tab));
+        updateLivePromptPreview();
       });
     });
+    inp?.addEventListener("input", updateLivePromptPreview);
+    document.getElementById("lpAiLangSel")?.addEventListener("change", updateLivePromptPreview);
+    document.getElementById("lpAiLenSel")?.addEventListener("change", updateLivePromptPreview);
+
+    document.getElementById("lpAiToggleEditOutBtn")?.addEventListener("click", () => {
+      isEditOutMode = !isEditOutMode;
+      syncAiOutputView();
+    });
+    rawTa?.addEventListener("input", () => { lastRawOutput = rawTa.value; });
+
     document.getElementById("lpAiCopyOutBtn")?.addEventListener("click", async () => {
+      const txt = isEditOutMode && rawTa ? rawTa.value : (lastRawOutput || out.textContent || "");
       try {
-        await navigator.clipboard.writeText(out.textContent || "");
-        if (typeof showToast === "function") showToast("Hasil AI disalin!");
+        await navigator.clipboard.writeText(txt);
+        if (typeof showToast === "function") showToast("Hasil AI (Markdown) disalin!");
       } catch (_) {}
     });
+
+    document.getElementById("lpAiInsertNoteBtn")?.addEventListener("click", () => {
+      const md = (isEditOutMode && rawTa ? rawTa.value : lastRawOutput || "").trim();
+      if (!md) {
+        if (typeof showToast === "function") showToast("Belum ada hasil AI untuk dimasukkan.");
+        return;
+      }
+      const noteTa = document.getElementById("inspNote");
+      if (!noteTa) {
+        if (typeof showToast === "function") showToast("Pilih kata di Inspector terlebih dahulu.");
+        return;
+      }
+      const srcFooter = lastAiSource
+        ? `\n\n*— Sumber AI: ${lastAiSource.providerName} (${lastAiSource.model})*`
+        : "";
+      const finalMd = md.includes("Sumber AI:") ? md : (md + srcFooter);
+      const existing = (noteTa.value || "").trim();
+      noteTa.value = existing ? `${existing}\n\n---\n\n${finalMd}` : finalMd;
+      noteTa.dispatchEvent(new Event("input", { bubbles: true }));
+      noteTa.dispatchEvent(new Event("change", { bubbles: true }));
+      if (typeof syncInspNoteDisplay === "function") syncInspNoteDisplay("preview");
+      if (typeof showToast === "function") showToast("✅ Hasil AI dimasukkan ke Additional Notes (Markdown)!");
+    });
+
     runBtn?.addEventListener("click", async () => {
       const text = (inp.value || "").trim();
       if (!text) {
+        lastRawOutput = "";
         out.textContent = "Pilih kata/kalimat di reader atau ketik teks terlebih dahulu.";
         badge.classList.remove("is-show");
         return;
       }
       const p = PROMPTS[currentMode] || PROMPTS.context;
+      const fullPrompt = buildLivePrompt();
       runBtn.disabled = true;
       badge.classList.remove("is-show");
+      isEditOutMode = false;
+      rawTa.style.display = "none";
+      out.style.display = "block";
       out.textContent = "⏳ Sedang meminta jawaban AI...";
-      const res = await window.lpAiAskWithFallback(p.build(text), p.sys, { maxTokens: 900 });
+      const res = await window.lpAiAskWithFallback(fullPrompt, p.sys, { maxTokens: 1100 });
       runBtn.disabled = false;
       if (res.ok) {
         const fbNote = res.fallbackFrom && res.fallbackFrom.length
@@ -59657,8 +60458,12 @@ FORMAT JSON WAJIB:
           : "";
         badge.textContent = `🤖 Sumber: ${res.providerName} · ${res.model} · ${res.ms} ms${fbNote}`;
         badge.classList.add("is-show");
-        out.textContent = res.text;
+        lastAiSource = { providerName: res.providerName, model: res.model, ms: res.ms };
+        lastRawOutput = res.text;
+        rawTa.value = res.text;
+        syncAiOutputView();
       } else {
+        lastRawOutput = "";
         out.textContent = `❌ ${res.error}`;
       }
     });
