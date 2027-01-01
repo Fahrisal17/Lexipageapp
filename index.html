@@ -4539,7 +4539,7 @@
     #modalQuickInspector { z-index: 1680; }
     #modalEditCard { z-index: 1690; }
     #modalContextAll { z-index: 1700; }
-    #modalAudioCompressor { z-index: 1750; }
+    #modalAudioCompressor { z-index: 100005 !important; }
     #modalExportParaZip { z-index: 1650; }
     #modalExportSinglePassage { z-index: 1660; }
 
@@ -29075,6 +29075,13 @@
         }
       }
 
+      window.lpOpenAudioCompressor = function (fileOrBlob, fileName) {
+        return openAudioCompressorModal(fileOrBlob, fileName);
+      };
+      window.lpGetAudioBlob = async function (idbKey) {
+        if (typeof AudioDB !== "undefined" && AudioDB.get) return AudioDB.get(idbKey);
+        return null;
+      };
       async function openAudioCompressorModal(fileOrBlob, fileName) {
         compTargetFile = fileOrBlob;
         compCancelled = false;
@@ -34044,6 +34051,7 @@
           row.innerHTML = `
             <span style="font-size:0.75rem;color:var(--text-muted);width:24px;">#${idx + 1}</span>
             <input class="input" type="text" value="${escapeHtml(tr.title || `Part ${idx + 1}`)}" style="flex:1;padding:4px 7px;font-size:0.8rem;" />
+            ${tr.idbKey ? `<button type="button" class="btn btn-xs btn-warning" data-ma-comp="1" title="Kompres ke MP3 ringan">🗜️</button>` : ""}
             <button type="button" class="btn btn-xs" data-ma-up="1">↑</button>
             <button type="button" class="btn btn-xs" data-ma-dn="1">↓</button>
             <button type="button" class="btn btn-xs btn-danger" data-ma-del="1">×</button>
@@ -34067,6 +34075,17 @@
             renderMultiAudioManageList();
             renderMultiAudioBar();
           });
+          const compBtn = row.querySelector("[data-ma-comp]");
+          if (compBtn && tr.idbKey) {
+            compBtn.addEventListener("click", async () => {
+              const blob = (typeof AudioDB !== "undefined" && AudioDB.get) ? await AudioDB.get(tr.idbKey) : null;
+              if (!blob) {
+                if (typeof showToast === "function") showToast("File audio lokal tidak ditemukan di IndexedDB.");
+                return;
+              }
+              openAudioCompressorModal(blob, (tr.title || `part-${idx + 1}`) + ".wav");
+            });
+          }
           row.querySelector("[data-ma-del]").addEventListener("click", () => {
             tracks.splice(idx, 1);
             saveState();
@@ -60360,12 +60379,17 @@ FORMAT JSON WAJIB:
         : (stObj && stObj.cls === "is-err"
             ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(239,68,68,0.18);color:#ef4444;">● Gagal</span>`
             : "");
+      const quotaPill = (q.limit > 0 && (q.limitHit || q.pctLeft <= 0))
+        ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(239,68,68,0.22);color:#f87171;">⛔ LIMIT HABIS — Ganti model</span>`
+        : ((q.limit > 0 && q.pctLeft <= 15)
+            ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(245,158,11,0.2);color:#fbbf24;">⚠️ Kuota tipis (~${q.pctLeft}%)</span>`
+            : "");
       div.innerHTML = `
         <div class="lp-ai-prov-top">
           <label class="lp-ai-prov-name">
             <input type="checkbox" data-act="toggle" ${p.enabled ? "checked" : ""} />
             <span class="lp-ai-prio-badge">#${idx + 1}</span>
-            <span>${p.name}</span>${stPill}
+            <span>${p.name}</span>${stPill}${quotaPill}
           </label>
           <div style="display:flex;gap:4px;align-items:center;">
             <button type="button" class="btn btn-xs" data-act="up" ${idx === 0 ? "disabled" : ""} title="Naikkan prioritas">↑</button>
@@ -61973,6 +61997,13 @@ FORMAT JSON WAJIB:
             : `Pakai key ${adapter.reuseKeyFrom.toUpperCase()} aktif`)
         : "Belum ada API key";
       const charBarCls = q.charPctLeft <= 15 ? "is-low" : (q.charPctLeft <= 40 ? "is-warn" : "");
+      const ttsExhausted = q.limitHit || (q.charLimit > 0 && q.charPctLeft <= 0) || (q.reqLimit > 0 && q.reqPctLeft <= 0);
+      const ttsLow = !ttsExhausted && ((q.charLimit > 0 && q.charPctLeft <= 15) || (q.reqLimit > 0 && q.reqPctLeft <= 15));
+      const ttsQuotaBadge = ttsExhausted
+        ? `<span class="lp-tts-pill" style="background:rgba(239,68,68,0.22);color:#f87171;">⛔ LIMIT HABIS — Ganti model</span>`
+        : (ttsLow
+            ? `<span class="lp-tts-pill is-warn">⚠️ Kuota tipis</span>`
+            : "");
       const reqBarCls = q.reqPctLeft <= 15 ? "is-low" : (q.reqPctLeft <= 40 ? "is-warn" : "");
       const isGuideOpen = !!openGuides[p.id];
       const guide = (mMeta && mMeta.guide) || { title: adapter.name, summary: "", bullets: [] };
@@ -61985,7 +62016,7 @@ FORMAT JSON WAJIB:
             <input type="checkbox" data-act="toggle" ${p.enabled ? "checked" : ""} />
             <span class="lp-tts-prio-badge">#${idx + 1}</span>
             <span>${esc(adapter.name)}</span>
-            <span class="lp-tts-pill ${resolvedKey ? "is-ok" : "is-warn"}">${esc(keySourceLabel)}</span>
+            <span class="lp-tts-pill ${resolvedKey ? "is-ok" : "is-warn"}">${esc(keySourceLabel)}</span>${ttsQuotaBadge}
           </label>
           <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
             <button type="button" class="btn btn-xs" data-act="guide" title="Panduan & aturan model">? Guide</button>
@@ -62202,7 +62233,7 @@ FORMAT JSON WAJIB:
   .lp-tts-prep-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 99985;
+    z-index: 99998;
     background: rgba(2, 6, 23, 0.7);
     backdrop-filter: blur(4px);
     display: none;
@@ -62660,10 +62691,26 @@ FORMAT JSON WAJIB:
       <div class="lp-tts-prep-modal" role="dialog" aria-modal="true" aria-label="Siap TTS & Range Picker">
         <div class="lp-tts-prep-head">
           <div class="lp-tts-prep-title">🧹 Siap TTS — Pembersih Teks, Range Picker & Auto-Prompt</div>
-          <button type="button" class="btn btn-xs" id="lpTtsPrepClose">Tutup</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn btn-xs" id="lpTtsPrepGuideBtn" title="Panduan pemula Siap TTS">? Guide</button>
+            <button type="button" class="btn btn-xs" id="lpTtsPrepClose">Tutup</button>
+          </div>
         </div>
 
         <div class="lp-tts-prep-body">
+          <div class="lp-tts-guide-box" id="lpTtsPrepGuideBox">
+            <h5>📖 Panduan Sederhana "Siap TTS" (Untuk Pemula)</h5>
+            <div>Menu ini bertugas <strong>merapikan tulisan</strong> sebelum diubah menjadi suara supaya AI TTS tidak ikut membaca tanda aneh seperti bintang (<code>**</code>), link URL, atau potongan kode.</div>
+            <ul>
+              <li><strong>1. Pilih Provider &amp; Model:</strong> Angka karakter, kata, jumlah potongan (<em>chunk</em>), dan sisa kuota langsung berubah otomatis. Warna <strong style="color:#10b981;">Hijau = Aman</strong>, <strong style="color:#f59e0b;">Kuning = Hampir habis</strong>, <strong style="color:#ef4444;">Merah = Limit habis (ganti model!)</strong>.</li>
+              <li><strong>2. Rentang Passage (opsional):</strong> Kalau artikel terlalu panjang, pilih hanya paragraf tertentu (mis. P1 sampai P4) supaya hemat kuota.</li>
+              <li><strong>3. Bersihkan Markdown/Link/Kode:</strong> Otomatis membuang simbol, gambar, link, dan tag tersembunyi tanpa menghapus isi cerita.</li>
+              <li><strong>4. Auto-Prompt "Siap TTS" (opsional):</strong>
+                <br>• <em>Salin Prompt:</em> salin perintah siap tempel ke ChatGPT/Gemini web kalau ingin merapikan manual.
+                <br>• <em>Rapikan Otomatis:</em> langsung pakai AI Teks yang aktif di LexiPage (otomatis pindah provider kalau satu error/limit).</li>
+              <li><strong>5. Lanjut Generate Audio:</strong> Klik tombol di kanan bawah untuk langsung mengirim teks bersih ke AI TTS Generator.</li>
+            </ul>
+          </div>
           <!-- Provider & Model Selector (Dynamic Limit) -->
           <div class="lp-tts-prep-box">
             <div class="lp-tts-prep-box-title">
@@ -62697,6 +62744,10 @@ FORMAT JSON WAJIB:
                 <div id="lpTtsMetQuotaTitle">Sisa Kuota</div>
                 <div class="lp-tts-metric-val" id="lpTtsMetQuotaLeft">∞</div>
               </div>
+            </div>
+            <div class="lp-ai-banner is-danger" id="lpTtsPrepQuotaWarn" style="display:none;margin-top:4px;">
+              <span class="lp-ai-banner-text" id="lpTtsPrepQuotaWarnTxt"></span>
+              <button type="button" class="btn btn-xs" id="lpTtsPrepSwitchAltBtn">Ganti Model</button>
             </div>
           </div>
 
@@ -62825,6 +62876,22 @@ FORMAT JSON WAJIB:
       const pill = backdrop.querySelector("#lpTtsPrepLimitPill");
       pill.className = "lp-tts-limit-pill " + (m.status === "red" ? "is-red" : (m.status === "yellow" ? "is-yellow" : "is-green"));
       pill.textContent = m.statusLabel;
+      const warnBox = backdrop.querySelector("#lpTtsPrepQuotaWarn");
+      const warnTxt = backdrop.querySelector("#lpTtsPrepQuotaWarnTxt");
+      const swBtn = backdrop.querySelector("#lpTtsPrepSwitchAltBtn");
+      if (warnBox && warnTxt && swBtn) {
+        const adapter = window.lpTtsAdapters && window.lpTtsAdapters[pid];
+        const alt = adapter && adapter.models ? adapter.models.find(x => x.id !== mid) : null;
+        if (m.status === "red") {
+          warnBox.style.display = "flex";
+          warnTxt.textContent = `⛔ Kuota ${mid} habis/tidak cukup untuk teks ini. Silakan ganti model atau perkecil rentang paragraf.`;
+          swBtn.style.display = alt ? "inline-flex" : "none";
+          swBtn.textContent = alt ? `Pindah ke ${alt.id}` : "Ganti Model";
+          swBtn.onclick = alt ? () => { modelSel.value = alt.id; updateMetricsFromClean(); } : null;
+        } else {
+          warnBox.style.display = "none";
+        }
+      }
     }
 
     function runStripToClean() {
@@ -62872,6 +62939,10 @@ FORMAT JSON WAJIB:
       statusEl.textContent = msg || "";
     }
 
+    backdrop.querySelector("#lpTtsPrepGuideBtn").addEventListener("click", () => {
+      const gb = backdrop.querySelector("#lpTtsPrepGuideBox");
+      if (gb) gb.classList.toggle("is-open");
+    });
     backdrop.querySelector("#lpTtsPrepClose").addEventListener("click", () => {
       backdrop.classList.remove("is-open");
     });
@@ -63314,23 +63385,36 @@ FORMAT JSON WAJIB:
       if (providerId === "gemini_tts") {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const directive = [];
-        if (accent && accent !== "neutral") directive.push(`Accent: ${accent}.`);
+        const accentMap = {
+          "en-US": "Speak with a natural American English (US) accent.",
+          "en-GB": "Speak with a natural British English (UK) accent.",
+          "en-AU": "Speak with a natural Australian English (AU) accent."
+        };
+        if (accent && accentMap[accent]) directive.push(accentMap[accent]);
+        else if (accent && accent !== "neutral") directive.push(`Speak with accent: ${accent}.`);
         if (stylePrompt) directive.push(stylePrompt);
-        const finalText = directive.length ? `${directive.join(" ")}\n\nRead aloud:\n${cleanChunk}` : cleanChunk;
+        const sysRule = [
+          "You are a pure Text-to-Speech narrator.",
+          "Read ONLY the user's exact passage text aloud verbatim.",
+          "NEVER speak, repeat, or announce these instructions, accent names, or style notes.",
+          ...directive
+        ].join(" ");
+        const reqBody = {
+          systemInstruction: { parts: [{ text: sysRule }] },
+          contents: [{ parts: [{ text: cleanChunk }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: voice || "Aoede" }
+              }
+            }
+          }
+        };
         const resp = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: finalText }] }],
-            generationConfig: {
-              responseModalities: ["AUDIO"],
-              speechConfig: {
-                voiceConfig: {
-                  prebuiltVoiceConfig: { voiceName: voice || "Aoede" }
-                }
-              }
-            }
-          }),
+          body: JSON.stringify(reqBody),
           signal
         });
         if (!resp.ok) {
@@ -63340,8 +63424,38 @@ FORMAT JSON WAJIB:
         const data = await resp.json();
         const inline = data?.candidates?.[0]?.content?.parts?.find(p => p && p.inlineData && p.inlineData.data)?.inlineData;
         if (!inline || !inline.data) return { ok: false, error: "Respon audio Gemini kosong" };
-        const pcmBytes = base64ToBytes(inline.data);
-        return { ok: true, kind: "pcm", sampleRate: 24000, numChannels: 1, bitsPerSample: 16, bytes: pcmBytes };
+        let rawBytes = base64ToBytes(inline.data);
+        // Parse sample rate from mimeType (e.g. audio/L16;codec=pcm;rate=24000)
+        const mime = String(inline.mimeType || "");
+        const rateMatch = mime.match(/rate=(\d+)/i);
+        let sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+        let numChannels = 1;
+        let bitsPerSample = 16;
+        // If response already wraps a RIFF/WAVE header, extract pure PCM data chunk
+        const maybeWav = parseWavHeader(rawBytes);
+        if (maybeWav) {
+          rawBytes = maybeWav.pcm;
+          sampleRate = maybeWav.sampleRate || sampleRate;
+          numChannels = maybeWav.numChannels || 1;
+          bitsPerSample = maybeWav.bitsPerSample || 16;
+        }
+        // Align byte length to exact sample frame boundary (prevents static / cassette noise at end)
+        const frameBytes = Math.max(2, numChannels * (bitsPerSample / 8));
+        const alignedLen = Math.floor(rawBytes.byteLength / frameBytes) * frameBytes;
+        const pcmBytes = rawBytes.slice(0, alignedLen);
+        // Apply gentle 20ms fade-out at end of PCM16 chunk to remove pop/crackling tail
+        if (bitsPerSample === 16 && pcmBytes.byteLength >= 4) {
+          const dv = new DataView(pcmBytes.buffer, pcmBytes.byteOffset, pcmBytes.byteLength);
+          const totalSamples = Math.floor(pcmBytes.byteLength / 2);
+          const fadeSamples = Math.min(totalSamples, Math.round(sampleRate * 0.02));
+          for (let i = 0; i < fadeSamples; i++) {
+            const idx = totalSamples - fadeSamples + i;
+            const factor = 1 - (i / fadeSamples);
+            const val = dv.getInt16(idx * 2, true);
+            dv.setInt16(idx * 2, Math.round(val * factor), true);
+          }
+        }
+        return { ok: true, kind: "pcm", sampleRate, numChannels, bitsPerSample, bytes: pcmBytes };
       }
 
       if (providerId === "groq_tts") {
@@ -63590,10 +63704,24 @@ FORMAT JSON WAJIB:
       <div class="lp-tts-gen-modal" role="dialog" aria-modal="true" aria-label="AI TTS Generator">
         <div class="lp-tts-gen-head">
           <div class="lp-tts-gen-title">🎙️ AI TTS Generator — Top-Down Settings</div>
-          <button type="button" class="btn btn-xs" id="lpTtsGenClose">Tutup</button>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn btn-xs" id="lpTtsGenGuideBtn" title="Tutorial pemula AI TTS Generator">? Guide</button>
+            <button type="button" class="btn btn-xs" id="lpTtsGenClose">Tutup</button>
+          </div>
         </div>
 
         <div class="lp-tts-gen-body">
+          <div class="lp-tts-guide-box" id="lpTtsGenGuideBox">
+            <h5>📖 Tutorial Lengkap AI TTS Generator (Ramah Pemula)</h5>
+            <div>Ubah passage menjadi suara narasi natural seperti audiobook langsung dari LexiPage:</div>
+            <ul>
+              <li><strong>Langkah 1 — Sumber Teks:</strong> Ambil otomatis dari passage aktif (<em>↻ Dari Passage Aktif</em>) atau rapikan dulu lewat <strong>🧹 Rapikan via Prep</strong> agar simbol Markdown/link/kode tidak ikut terbaca.</li>
+              <li><strong>Langkah 2 — Provider &amp; Model:</strong> Pilih satu model manual, atau centang <em>Mode Auto-Fallback</em> supaya otomatis pindah ke provider lain kalau satu sedang error atau limit habis.</li>
+              <li><strong>Langkah 3 — Karakter / Suara:</strong> Pilih suara dari daftar. Khusus <strong>Gemini TTS</strong>, kamu juga bisa mengetik <em>nama suara custom</em> dari Google AI Studio (mis. <code>Nika</code>, <code>Bodi</code>, <code>Lumi</code>, <code>Sola</code>, <code>Koda</code>).</li>
+              <li><strong>Langkah 4 — Aksen &amp; Gaya:</strong> Instruksi aksen &amp; gaya sekarang dikirim tersembunyi melalui <code>systemInstruction</code>, jadi <strong>tidak akan dibaca out loud</strong> sebelum isi cerita!</li>
+              <li><strong>Langkah 5 — Generate, Kompres &amp; Pasang:</strong> Setelah selesai, kamu bisa langsung klik <strong>🗜️ Kompres MP3</strong> (mengecilkan WAV 4 MB jadi ratusan KB) dan <strong>➕ Pasang ke Passage Aktif</strong> tanpa perlu download manual.</li>
+            </ul>
+          </div>
           <!-- 1. Sumber Teks -->
           <div class="lp-tts-gen-step">
             <div class="lp-tts-gen-step-head">
@@ -63629,13 +63757,24 @@ FORMAT JSON WAJIB:
                 <select id="lpTtsGenModel"></select>
               </div>
             </div>
+            <div class="lp-ai-banner is-danger" id="lpTtsGenQuotaWarn" style="display:none;margin-top:4px;">
+              <span class="lp-ai-banner-text" id="lpTtsGenQuotaWarnTxt"></span>
+              <button type="button" class="btn btn-xs" id="lpTtsGenSwitchAltBtn">Ganti Model</button>
+            </div>
           </div>
 
           <!-- 3. Karakter / Suara -->
           <div class="lp-tts-gen-step">
             <div class="lp-tts-gen-step-head"><span>3. Karakter / Suara</span></div>
-            <div class="lp-tts-gen-field">
-              <select id="lpTtsGenVoice"></select>
+            <div class="lp-tts-gen-grid2">
+              <div class="lp-tts-gen-field">
+                <label>Pilih Suara Preset</label>
+                <select id="lpTtsGenVoice"></select>
+              </div>
+              <div class="lp-tts-gen-field">
+                <label>Nama Suara Custom (opsional — mis. Nika, Lumi, Bodi)</label>
+                <input type="text" id="lpTtsGenVoiceCustom" placeholder="Kosongkan untuk pakai pilihan di samping" />
+              </div>
             </div>
           </div>
 
@@ -63684,7 +63823,8 @@ FORMAT JSON WAJIB:
             <audio id="lpTtsGenAudio" controls></audio>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn btn-xs btn-primary" id="lpTtsGenDownload">⬇ Unduh Audio</button>
-              <button type="button" class="btn btn-xs" id="lpTtsGenUseResult" style="display:none;">➕ Pasang ke Target</button>
+              <button type="button" class="btn btn-xs btn-warning" id="lpTtsGenCompress">🗜️ Kompres MP3</button>
+              <button type="button" class="btn btn-xs btn-primary" id="lpTtsGenUseResult">➕ Pasang ke Passage Aktif</button>
               <span id="lpTtsGenResultMeta" style="font-size:11px;opacity:.82;"></span>
             </div>
           </div>
@@ -63706,6 +63846,7 @@ FORMAT JSON WAJIB:
     const provSel = backdrop.querySelector("#lpTtsGenProvider");
     const modelSel = backdrop.querySelector("#lpTtsGenModel");
     const voiceSel = backdrop.querySelector("#lpTtsGenVoice");
+    const voiceCustomInp = backdrop.querySelector("#lpTtsGenVoiceCustom");
     const accentSel = backdrop.querySelector("#lpTtsGenAccent");
     const stylePresetSel = backdrop.querySelector("#lpTtsGenStylePreset");
     const styleCustomInp = backdrop.querySelector("#lpTtsGenStyleCustom");
@@ -63787,9 +63928,29 @@ FORMAT JSON WAJIB:
         const pill = backdrop.querySelector("#lpTtsGenLimitPill");
         pill.className = "lp-tts-limit-pill " + (m.status === "red" ? "is-red" : (m.status === "yellow" ? "is-yellow" : "is-green"));
         pill.textContent = m.statusLabel;
+        const warnBox = backdrop.querySelector("#lpTtsGenQuotaWarn");
+        const warnTxt = backdrop.querySelector("#lpTtsGenQuotaWarnTxt");
+        const swBtn = backdrop.querySelector("#lpTtsGenSwitchAltBtn");
+        if (warnBox && warnTxt && swBtn) {
+          const adapter = window.lpTtsAdapters && window.lpTtsAdapters[pid];
+          const alt = adapter && adapter.models ? adapter.models.find(x => x.id !== mid) : null;
+          if (m.status === "red") {
+            warnBox.style.display = "flex";
+            warnTxt.textContent = `⛔ Kuota ${mid} habis/tidak cukup. Ganti model atau aktifkan Mode Auto-Fallback.`;
+            swBtn.style.display = alt ? "inline-flex" : "none";
+            swBtn.textContent = alt ? `Pindah ke ${alt.id}` : "Ganti Model";
+            swBtn.onclick = alt ? () => { modelSel.value = alt.id; updateStats(); } : null;
+          } else {
+            warnBox.style.display = "none";
+          }
+        }
       }
     }
 
+    backdrop.querySelector("#lpTtsGenGuideBtn").addEventListener("click", () => {
+      const gb = backdrop.querySelector("#lpTtsGenGuideBox");
+      if (gb) gb.classList.toggle("is-open");
+    });
     backdrop.querySelector("#lpTtsGenClose").addEventListener("click", () => {
       if (activeAbort) activeAbort.abort();
       backdrop.classList.remove("is-open");
@@ -63821,9 +63982,7 @@ FORMAT JSON WAJIB:
       backdrop.querySelector("#lpTtsGenPauseVal").textContent = pauseInp.value + " ms";
     });
     stylePresetSel.addEventListener("change", () => {
-      if (stylePresetSel.value && !styleCustomInp.value.trim()) {
-        styleCustomInp.value = stylePresetSel.value;
-      }
+      styleCustomInp.value = stylePresetSel.value || "";
     });
     backdrop.querySelector("#lpTtsGenFromReader").addEventListener("click", () => {
       if (typeof window.lpTtsGetActiveParagraphs === "function") {
@@ -63853,10 +64012,42 @@ FORMAT JSON WAJIB:
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     });
+    const compResultBtn = backdrop.querySelector("#lpTtsGenCompress");
+    if (compResultBtn) {
+      compResultBtn.addEventListener("click", () => {
+        if (!lastResultBlob || !lastResultMeta) return;
+        const fname = `lexipage-tts-${lastResultMeta.providerId}-${Date.now()}.${lastResultMeta.ext || "wav"}`;
+        if (typeof window.lpOpenAudioCompressor === "function") {
+          window.lpOpenAudioCompressor(lastResultBlob, fname);
+        } else {
+          alert("Kompresor Audio belum siap.");
+        }
+      });
+    }
     useBtn.addEventListener("click", () => {
-      if (typeof activeOnReady === "function" && lastResultBlob && lastResultMeta) {
+      if (!lastResultBlob || !lastResultMeta) return;
+      if (typeof activeOnReady === "function") {
         activeOnReady(lastResultBlob, lastResultMeta);
         backdrop.classList.remove("is-open");
+        return;
+      }
+      // Default fallback when opened from Settings: attach directly to active passage Multi-Audio!
+      const maInput = document.getElementById("maFileInput");
+      if (!maInput) {
+        alert("Buka sebuah passage terlebih dahulu untuk memasang audio ini.");
+        return;
+      }
+      try {
+        const fname = `ai-tts-${lastResultMeta.providerId}-${Date.now()}.${lastResultMeta.ext || "wav"}`;
+        const file = new File([lastResultBlob], fname, { type: lastResultBlob.type || "audio/wav" });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        maInput.files = dt.files;
+        maInput.dispatchEvent(new Event("change", { bubbles: true }));
+        backdrop.classList.remove("is-open");
+        if (typeof showToast === "function") showToast("✅ Audio AI TTS berhasil dipasang ke Multi-Audio passage!");
+      } catch (e) {
+        alert("Gagal memasang otomatis. Silakan klik Unduh Audio lalu import manual.");
       }
     });
 
@@ -63884,7 +64075,7 @@ FORMAT JSON WAJIB:
         autoFallback: autoFbCb.checked,
         providerId: provSel.value,
         modelId: modelSel.value,
-        voice: voiceSel.value,
+        voice: (voiceCustomInp && voiceCustomInp.value.trim()) ? voiceCustomInp.value.trim() : voiceSel.value,
         accent: accentSel.value,
         stylePrompt,
         pauseMs: Number(pauseInp.value) || 350,
@@ -63921,7 +64112,7 @@ FORMAT JSON WAJIB:
       audioEl.playbackRate = Number(speedInp.value || 1);
       backdrop.querySelector("#lpTtsGenResultTitle").textContent = `✅ Audio siap (${res.providerName} · ${res.ext.toUpperCase()})`;
       backdrop.querySelector("#lpTtsGenResultMeta").textContent = `${fmtBytes(res.blob.size)} · ${fmtNum(res.chars)} kar · ${res.chunks} chunk`;
-      useBtn.style.display = typeof activeOnReady === "function" ? "inline-flex" : "none";
+      useBtn.style.display = "inline-flex";
       resBox.classList.add("is-ready");
       updateStats();
     });
@@ -63929,7 +64120,7 @@ FORMAT JSON WAJIB:
     backdrop._syncOpen = function (opts) {
       opts = opts || {};
       activeOnReady = typeof opts.onReady === "function" ? opts.onReady : null;
-      useBtn.textContent = opts.useLabel || "➕ Pasang ke Target";
+      useBtn.textContent = opts.useLabel || "➕ Pasang ke Passage Aktif";
       populateProviders();
       if (typeof opts.text === "string" && opts.text.trim()) {
         textTa.value = opts.text;
@@ -63942,7 +64133,7 @@ FORMAT JSON WAJIB:
       autoFbCb.checked = !!opts.autoFallback;
       provSel.disabled = autoFbCb.checked;
       modelSel.disabled = autoFbCb.checked;
-      useBtn.style.display = (activeOnReady && lastResultBlob) ? "inline-flex" : "none";
+      useBtn.style.display = lastResultBlob ? "inline-flex" : "none";
       updateStats();
     };
 
