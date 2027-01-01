@@ -29645,7 +29645,23 @@
             audioFolder.file(`${safeId}.${ext}`, item.blob);
           });
 
-          statusEl.textContent = `Membuat arsip ZIP (${audioItems.length} audio)...`;
+          statusEl.textContent = "Mengambil gambar offline dari IndexedDB...";
+          const imgItems = typeof window.lpListImagesFromIDB === "function"
+            ? await window.lpListImagesFromIDB()
+            : [];
+          const imgFolder = zip.folder("images");
+          const imgManifest = [];
+          imgItems.forEach((item, idx) => {
+            if (!item || !item.key || !item.dataUrl) return;
+            const fname = `img_${idx}.txt`;
+            imgFolder.file(fname, item.dataUrl);
+            imgManifest.push({ file: fname, key: item.key });
+          });
+          if (imgManifest.length > 0) {
+            imgFolder.file("_manifest.json", JSON.stringify(imgManifest));
+          }
+
+          statusEl.textContent = `Membuat arsip ZIP (${audioItems.length} audio, ${imgManifest.length} gambar)...`;
           const t0 = Date.now();
           const zipBlob = await zip.generateAsync(
             { type: "blob", compression: "STORE" },
@@ -29727,13 +29743,37 @@
               metaEl.textContent = `${pct}% (${restored}/${audioEntries.length})`;
             }
 
+            let restoredImgs = 0;
+            const imgManifestEntry = zip.file("images/_manifest.json");
+            if (imgManifestEntry && typeof saveImageDataUrl === "function") {
+              statusEl.textContent = "Memulihkan gambar offline ke IndexedDB...";
+              try {
+                const imgManifest = JSON.parse(await imgManifestEntry.async("string"));
+                if (Array.isArray(imgManifest)) {
+                  for (let i = 0; i < imgManifest.length; i++) {
+                    const rec = imgManifest[i];
+                    if (!rec || !rec.file || !rec.key) continue;
+                    const fe = zip.file("images/" + rec.file);
+                    if (!fe) continue;
+                    const dataUrl = await fe.async("string");
+                    if (dataUrl) {
+                      await saveImageDataUrl(rec.key, dataUrl);
+                      restoredImgs++;
+                    }
+                  }
+                }
+              } catch (_) {}
+            }
+
             state = migrateState(parsed);
             saveState();
             selectedWordIndex = null; selectedKey = null; currentPageIdx = 0;
             fillEl.style.width = "100%";
             metaEl.textContent = "100%";
-            renderReader(); refreshIdbStorageStats(); closeModal("modalSettings");
-            showToast(`Backup .zip dipulihkan! (${restored} audio masuk IndexedDB)`);
+            renderReader();
+            if (typeof window.lpHydratePendingReaderImages === "function") window.lpHydratePendingReaderImages();
+            refreshIdbStorageStats(); closeModal("modalSettings");
+            showToast(`Backup .zip dipulihkan! (${restored} audio, ${restoredImgs} gambar masuk IndexedDB)`);
             setTimeout(() => progBox.classList.remove("visible"), 1600);
           } else {
             const text = await file.text();
@@ -46900,8 +46940,11 @@ const _v385Esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replac
             req.onsuccess = (e) => {
               const cur = e.target.result;
               if (cur) {
-                const val = String(cur.value || "");
-                items.push({ key: String(cur.key || ""), dataUrl: val, size: Math.round(val.length * 0.75) });
+                const raw = cur.value;
+                let val = "";
+                if (typeof raw === "string") val = raw;
+                else if (raw && typeof raw === "object") val = String(raw.dataUrl || raw.url || "");
+                if (val) items.push({ key: String(cur.key || ""), dataUrl: val, size: Math.round(val.length * 0.75) });
                 cur.continue();
               } else {
                 resolve(items);
