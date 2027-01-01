@@ -59705,6 +59705,247 @@ FORMAT JSON WAJIB:
   </div>
 </div>
 
+
+<style id="lpAiTtsSettingsStyle">
+  .lp-ai-field select,
+  .lp-tts-field select,
+  .lp-tts-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    font-size: 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    background: var(--bg-panel, rgba(15, 23, 42, 0.55));
+    color: inherit;
+  }
+  .lp-ai-field select:focus,
+  .lp-tts-field select:focus,
+  .lp-tts-field input:focus {
+    outline: none;
+    border-color: var(--accent, #8b5cf6);
+  }
+  .lp-ai-template-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+  .lp-ai-banner {
+    font-size: 11px;
+    line-height: 1.45;
+    padding: 7px 9px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .lp-ai-banner.is-warn {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    color: var(--text, inherit);
+  }
+  .lp-ai-banner.is-danger {
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: var(--text, inherit);
+  }
+  .lp-ai-banner.is-info {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: var(--text, inherit);
+  }
+  .lp-ai-banner-text {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  /* AI TTS & Voices Section */
+  .lp-tts-card {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(16, 185, 129, 0.36);
+    background: rgba(16, 185, 129, 0.05);
+  }
+  .lp-tts-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .lp-tts-title {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lp-tts-prov-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lp-tts-prov {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.28);
+  }
+  .lp-tts-prov.is-enabled {
+    border-color: rgba(16, 185, 129, 0.62);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .lp-tts-prov-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lp-tts-prov-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    flex-wrap: wrap;
+  }
+  .lp-tts-prio-badge {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.22);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+  }
+  .lp-tts-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.18);
+    color: inherit;
+    opacity: 0.9;
+  }
+  .lp-tts-pill.is-ok {
+    background: rgba(16, 185, 129, 0.18);
+    color: #10b981;
+  }
+  .lp-tts-pill.is-warn {
+    background: rgba(245, 158, 11, 0.18);
+    color: #f59e0b;
+  }
+  .lp-tts-quota-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 6px 12px;
+    margin-top: 7px;
+  }
+  .lp-tts-quota-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    opacity: 0.9;
+  }
+  .lp-tts-qbar {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+  }
+  .lp-tts-qfill {
+    height: 100%;
+    border-radius: 999px;
+    background: #34d399;
+    transition: width 0.2s ease;
+  }
+  .lp-tts-qfill.is-warn { background: #fbbf24; }
+  .lp-tts-qfill.is-low { background: #f87171; }
+  .lp-tts-prov-details {
+    margin-top: 9px;
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .lp-tts-prov.is-expanded .lp-tts-prov-details {
+    display: grid;
+  }
+  .lp-tts-row2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .lp-tts-field label {
+    display: block;
+    font-size: 11px;
+    opacity: 0.82;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .lp-tts-check-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+  .lp-tts-spec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 10.5px;
+  }
+  .lp-tts-spec-chip {
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(148, 163, 184, 0.1);
+  }
+  .lp-tts-guide-box {
+    display: none;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px dashed rgba(16, 185, 129, 0.48);
+    background: rgba(15, 23, 42, 0.38);
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .lp-tts-guide-box.is-open {
+    display: block;
+  }
+  .lp-tts-guide-box h5 {
+    margin: 0 0 5px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #34d399;
+  }
+  .lp-tts-guide-box ul {
+    margin: 4px 0 0 16px;
+    padding: 0;
+  }
+  .lp-tts-guide-box li {
+    margin-bottom: 3px;
+  }
+  .lp-tts-guide-box code {
+    font-size: 10.5px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.18);
+  }
+</style>
+
 <script id="lpAiEndpointScript">
 (function () {
   const STORE_KEY = "lexipage_ai_providers_v2";
@@ -59727,12 +59968,12 @@ FORMAT JSON WAJIB:
       id: "gemini",
       name: "Gemini API (Online)",
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       apiKey: "",
       dailyLimit: 100,
       enabled: false,
       local: false,
-      hint: "API Key gratis dari Google AI Studio (kuota terpisah dari Google AI Plus)."
+      hint: "API Key gratis dari Google AI Studio (kuota terpisah dari Google AI Plus). Per Des 2026, gemini-2.5-flash di-deprecate → auto-route ke gemini-3.5-flash-lite."
     },
     {
       id: "groq",
@@ -60072,6 +60313,35 @@ FORMAT JSON WAJIB:
     meta.textContent = `Utama: ${first.name} (${q.limit > 0 ? "~" + q.pctLeft + "% sisa" : "Unlimited"}) · ${active.length} aktif`;
   }
 
+  const TEXT_MODEL_TEMPLATES = {
+    groq: [
+      { id: "qwen/qwen3.8-27b", label: "qwen/qwen3.8-27b — Qwen 3.8 27B (Teks/Chat)" },
+      { id: "allam-2-7b", label: "allam-2-7b — Allam 2 7B (Teks/Chat)" },
+      { id: "openai/gpt-oss-20b", label: "openai/gpt-oss-20b — GPT-OSS 20B (Cepat)" },
+      { id: "openai/gpt-oss-120b", label: "openai/gpt-oss-120b — GPT-OSS 120B (Kuat)" }
+    ],
+    gemini: [
+      { id: "gemini-3.8-flash", label: "gemini-3.8-flash — Terbaru & Cerdas (Gratis)" },
+      { id: "gemini-3.6-flash", label: "gemini-3.6-flash — Seimbang & Cepat (Gratis)" },
+      { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite — Pengganti 2.5-flash (Gratis)" },
+      { id: "gemini-3.1-flash-lite", label: "gemini-3.1-flash-lite — Ringan & Hemat (Gratis)" },
+      { id: "gemini-4-hydrogen", label: "gemini-4-hydrogen — Ringkas / Eksperimental (Gratis)" },
+      { id: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite — Legacy (Akun 2.5 Lama)" }
+    ]
+  };
+  window.lpAiTextModelTemplates = TEXT_MODEL_TEMPLATES;
+
+  function getSuggestedAltModel(providerId, currentModel) {
+    const list = TEXT_MODEL_TEMPLATES[providerId] || [];
+    if (!list.length) return null;
+    const alt = list.find(m => m.id !== currentModel);
+    return alt || list[0];
+  }
+
+  function escapeAttr(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
   let expandedId = "termux";
   const lastTestStatus = {};
   function renderProvidersList() {
@@ -60112,16 +60382,51 @@ FORMAT JSON WAJIB:
             <label>Endpoint URL</label>
             <input type="url" data-field="url" value="${p.url || ""}" />
           </div>
+          ${(() => {
+            const tplList = TEXT_MODEL_TEMPLATES[p.id] || [];
+            const isCustom = tplList.length > 0 && !tplList.some(m => m.id === p.model);
+            const isDeprecatedGemini = p.id === "gemini" && String(p.model || "").trim() === "gemini-2.5-flash";
+            const isQuotaLow = q.limit > 0 && (q.limitHit || q.pctLeft <= 15);
+            const altModel = getSuggestedAltModel(p.id, p.model);
+            let banners = "";
+            if (isDeprecatedGemini) {
+              banners += `<div class="lp-ai-banner is-info">
+                <span class="lp-ai-banner-text">ℹ️ Per Des 2026, <code>gemini-2.5-flash</code> sudah di-deprecate & otomatis dialihkan (auto-route) ke <code>gemini-3.5-flash-lite</code>.</span>
+                <button type="button" class="btn btn-xs btn-primary" data-act="switchModel" data-model="gemini-3.5-flash-lite">Ganti ke 3.5-flash-lite</button>
+              </div>`;
+            }
+            if (p.id === "groq") {
+              banners += `<div class="lp-ai-banner is-info">
+                <span class="lp-ai-banner-text">ℹ️ Slot ini khusus <strong>Groq Teks</strong> (<code>/chat/completions</code>). Untuk model TTS <code>canopylabs/orpheus-v1-english</code> (<code>/audio/speech</code>), atur di bagian <strong>AI TTS & Voices</strong> di bawah.</span>
+              </div>`;
+            }
+            if (isQuotaLow) {
+              banners += `<div class="lp-ai-banner ${q.limitHit ? "is-danger" : "is-warn"}">
+                <span class="lp-ai-banner-text">${q.limitHit ? "⛔" : "⚠️"} Estimasi kuota harian <strong>${escapeAttr(p.model)}</strong> ${q.limitHit ? "habis (429)" : "hampir habis (~" + q.pctLeft + "% sisa)"}. ${altModel ? "Saran: pindah ke <code>" + escapeAttr(altModel.id) + "</code>." : "Pertimbangkan pindah ke provider berikutnya."}</span>
+                ${altModel ? `<button type="button" class="btn btn-xs" data-act="switchModel" data-model="${escapeAttr(altModel.id)}">Pindah ke ${escapeAttr(altModel.id)}</button>` : ""}
+              </div>`;
+            }
+            const tplSelect = tplList.length
+              ? `<div class="lp-ai-template-row lp-ai-field">
+                  <label>Template Model Cepat (${p.id === "groq" ? "Groq Teks" : "Gemini Teks"})</label>
+                  <select data-act="pickTemplate">
+                    ${tplList.map(m => `<option value="${escapeAttr(m.id)}" ${p.model === m.id ? "selected" : ""}>${escapeAttr(m.label)}</option>`).join("")}
+                    <option value="__custom__" ${isCustom ? "selected" : ""}>— Custom (ketik manual di bawah) —</option>
+                  </select>
+                </div>`
+              : "";
+            return tplSelect + `
           <div class="lp-ai-row2">
             <div class="lp-ai-field">
-              <label>Model Name</label>
-              <input type="text" data-field="model" value="${p.model || ""}" />
+              <label>Model Name (Custom tetap bisa)</label>
+              <input type="text" data-field="model" value="${escapeAttr(p.model || "")}" />
             </div>
             <div class="lp-ai-field">
               <label>Batas/Hari (0=∞)</label>
               <input type="number" min="0" data-field="dailyLimit" value="${Number(p.dailyLimit) || 0}" />
             </div>
-          </div>
+          </div>` + banners;
+          })()}
           <div class="lp-ai-field">
             <label>API Key (opsional — lokal kosongkan)</label>
             <input type="password" data-field="apiKey" value="${p.apiKey || ""}" placeholder="Hanya tersimpan di browser ini" autocomplete="off" />
@@ -60166,6 +60471,30 @@ FORMAT JSON WAJIB:
         c.providers[idx] = tmp;
         saveCfg(c);
         renderProvidersList();
+      });
+      const tplSel = div.querySelector('[data-act="pickTemplate"]');
+      if (tplSel) {
+        tplSel.addEventListener("change", () => {
+          if (tplSel.value === "__custom__") {
+            const mInp = div.querySelector('input[data-field="model"]');
+            if (mInp) mInp.focus();
+            return;
+          }
+          const c = loadCfg();
+          c.providers[idx].model = tplSel.value;
+          saveCfg(c);
+          renderProvidersList();
+        });
+      }
+      div.querySelectorAll('[data-act="switchModel"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-model");
+          if (!target) return;
+          const c = loadCfg();
+          c.providers[idx].model = target;
+          saveCfg(c);
+          renderProvidersList();
+        });
       });
       div.querySelectorAll("input[data-field]").forEach(inp => {
         inp.addEventListener("change", () => {
@@ -60240,6 +60569,7 @@ FORMAT JSON WAJIB:
     injectSettingsCard();
     renderProvidersList();
     updateMeta();
+    if (typeof window.lpTtsRefreshPanel === "function") window.lpTtsRefreshPanel();
   };
 
   function cleanUiNoise(s) {
@@ -60958,6 +61288,2908 @@ FORMAT JSON WAJIB:
     document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
     init();
+  }
+})();
+</script>
+
+
+<script id="lpAiTtsFoundationScript">
+(function () {
+  const TTS_STORE_KEY = "lexipage_tts_providers_v1";
+  const TTS_USAGE_KEY = "lexipage_tts_usage_v1";
+  const AI_IDB_NAME = "LexiPageAiDB";
+  const AI_IDB_STORE = "kv";
+
+  let _ttsDbPromise = null;
+  let _memTtsCfg = null;
+  let _memTtsUsage = null;
+  let expandedTtsId = "gemini_tts";
+  const openGuides = {};
+
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function monthStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString("id-ID");
+  }
+
+  // Standalone IndexedDB helper sharing LexiPageAiDB (never touches StateDB or .zip backups)
+  function openTtsDb() {
+    if (_ttsDbPromise) return _ttsDbPromise;
+    _ttsDbPromise = new Promise((resolve) => {
+      try {
+        if (!window.indexedDB) { resolve(null); return; }
+        const req = indexedDB.open(AI_IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(AI_IDB_STORE)) db.createObjectStore(AI_IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+    return _ttsDbPromise;
+  }
+  async function idbGetTts(key) {
+    const db = await openTtsDb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(AI_IDB_STORE, "readonly");
+        const r = tx.objectStore(AI_IDB_STORE).get(key);
+        r.onsuccess = () => resolve(r.result || null);
+        r.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+  async function idbSetTts(key, val) {
+    const db = await openTtsDb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(AI_IDB_STORE, "readwrite");
+        tx.objectStore(AI_IDB_STORE).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Arsitektur Adapter TTS (satu blok konfigurasi per provider)
+  // -------------------------------------------------------------------------
+  const TTS_ADAPTERS = {
+    gemini_tts: {
+      id: "gemini_tts",
+      name: "Gemini TTS",
+      shortName: "Gemini",
+      reuseKeyFrom: "gemini",
+      endpoint: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+      maxChars: 4000,
+      format: "audio/wav (PCM 24kHz → dikonversi di Sesi 3)",
+      supportsStyle: true,
+      supportsTags: true,
+      tagSyntax: "natural_prompt",
+      rateLimit: "Free tier ~3–10 RPM / kuota harian per project",
+      quotaPeriod: "daily",
+      charLimit: 50000,
+      reqLimit: 100,
+      models: [
+        {
+          id: "gemini-3.8-flash-tts",
+          label: "gemini-3.8-flash-tts (Kualitas Utama)",
+          maxChars: 4000,
+          quotaPeriod: "daily",
+          charLimit: 50000,
+          reqLimit: 100,
+          rateLimit: "~3–10 RPM",
+          guide: {
+            title: "Panduan Gemini 3.8 Flash TTS",
+            summary: "Suara paling ekspresif & natural untuk audiobook panjang maupun narasi artikel.",
+            bullets: [
+              "Gunakan instruksi gaya di awal prompt, mis.: <code>Read in a warm, calm British narrator voice</code>.",
+              "Mendukung jeda & ekspresi natural lewat tanda baca, <code>[calm]</code>, <code>[excited]</code>, atau <code>&lt;short pause&gt;</code>.",
+              "Bisa memakai API Key yang sama dengan Gemini AI Endpoint (Teks), atau key terpisah dari project AI Studio lain agar kuota tidak bentrok.",
+              "Jika teks > 4.000 karakter, di Sesi 3 otomatis dipecah per kalimat/paragraf (chunking)."
+            ]
+          }
+        },
+        {
+          id: "gemini-3.8-flash-lite-tts",
+          label: "gemini-3.8-flash-lite-tts (Hemat & Cepat)",
+          maxChars: 4000,
+          quotaPeriod: "daily",
+          charLimit: 100000,
+          reqLimit: 200,
+          rateLimit: "~10–15 RPM",
+          guide: {
+            title: "Panduan Gemini 3.8 Flash-Lite TTS",
+            summary: "Lebih cepat dan hemat kuota — cocok untuk passage panjang atau review cepat.",
+            bullets: [
+              "Cocok sebagai fallback otomatis saat kuota <code>gemini-3.8-flash-tts</code> menipis.",
+              "Gaya bicara tetap mendukung instruksi sederhana seperti <code>Read clearly at a steady pace</code>.",
+              "Tetap pisahkan angka/singkatan rumit di Sesi 2 (Auto-Prompt Siap TTS) agar pengucapan presisi."
+            ]
+          }
+        },
+        {
+          id: "gemini-2.5-flash-preview-tts",
+          label: "gemini-2.5-flash-preview-tts (Legacy)",
+          maxChars: 3500,
+          quotaPeriod: "daily",
+          charLimit: 30000,
+          reqLimit: 50,
+          rateLimit: "~3 RPM",
+          guide: {
+            title: "Panduan Gemini 2.5 Flash Preview TTS (Legacy)",
+            summary: "Model lama untuk kompatibilitas akun yang masih memakai kuota preview 2.5.",
+            bullets: [
+              "Disarankan pindah ke <code>gemini-3.8-flash-tts</code> atau <code>gemini-3.8-flash-lite-tts</code> untuk stabilitas & kuota terbaru.",
+              "Gunakan teks bersih tanpa simbol Markdown agar jeda terdengar natural."
+            ]
+          }
+        }
+      ],
+      voices: [
+        { id: "Kore", label: "Kore — Jernih & Netral (F)" },
+        { id: "Puck", label: "Puck — Ceria & Ekspresif (M)" },
+        { id: "Charon", label: "Charon — Dalam & Tenang (M)" },
+        { id: "Aoede", label: "Aoede — Hangat & Storytelling (F)" },
+        { id: "Fenrir", label: "Fenrir — Tegas & Dokumenter (M)" },
+        { id: "Leda", label: "Leda — Lembut & Santai (F)" }
+      ],
+      accents: [
+        { id: "en-US", label: "American English (US)" },
+        { id: "en-GB", label: "British English (UK)" },
+        { id: "en-AU", label: "Australian English (AU)" },
+        { id: "neutral", label: "Neutral / Mengikuti teks" }
+      ],
+      stylePresets: [
+        { id: "warm_narrator", label: "Warm Narrator", prompt: "Read in a warm, clear, natural audiobook narrator tone." },
+        { id: "calm", label: "Calm & Relaxed", prompt: "Read calmly and steadily with gentle pauses." },
+        { id: "energetic", label: "Energetic / Podcast", prompt: "Read with lively, engaging podcast energy." },
+        { id: "storytelling", label: "Storytelling", prompt: "Read with expressive storytelling pacing and clear dialogue contrast." }
+      ]
+    },
+
+    groq_tts: {
+      id: "groq_tts",
+      name: "Groq Orpheus (TTS)",
+      shortName: "Groq",
+      reuseKeyFrom: "groq",
+      endpoint: "https://api.groq.com/openai/v1/audio/speech",
+      maxChars: 200,
+      format: "audio/wav",
+      supportsStyle: false,
+      supportsTags: true,
+      tagSyntax: "bracket_direction",
+      rateLimit: "Limit ketat: maks 200 karakter/request (~10 RPM free tier)",
+      quotaPeriod: "daily",
+      charLimit: 20000,
+      reqLimit: 100,
+      models: [
+        {
+          id: "canopylabs/orpheus-v1-english",
+          label: "canopylabs/orpheus-v1-english (TTS · maks 200 kar/req)",
+          maxChars: 200,
+          quotaPeriod: "daily",
+          charLimit: 20000,
+          reqLimit: 100,
+          rateLimit: "~10 RPM · maks 200 kar/req",
+          guide: {
+            title: "Panduan Groq Orpheus v1 English",
+            summary: "Endpoint /audio/speech super cepat di Groq, khusus bahasa Inggris, dengan batas 200 karakter per request.",
+            bullets: [
+              "Berbeda dari model <strong>Groq Teks</strong> (<code>qwen/qwen3.8-27b</code>, <code>allam-2-7b</code>) yang memakai <code>/chat/completions</code>.",
+              "Wajib dipecah (chunk) maksimal <strong>200 karakter</strong> per request — di Sesi 2 & 3 jumlah chunk dihitung otomatis.",
+              "Mendukung vocal direction inline singkat seperti <code>[cheerful]</code>, <code>[whisper]</code>, <code>[laugh]</code> (tag yang tidak dikenal bisa dibersihkan oleh <code>lpTtsSanitizeTags</code>).",
+              "Cocok untuk kalimat pendek, kosakata, dialog singkat, atau fallback cepat."
+            ]
+          }
+        }
+      ],
+      voices: [
+        { id: "autumn", label: "Autumn (F)" },
+        { id: "diana", label: "Diana (F)" },
+        { id: "hannah", label: "Hannah (F)" },
+        { id: "austin", label: "Austin (M)" },
+        { id: "daniel", label: "Daniel (M)" },
+        { id: "troy", label: "Troy (M)" }
+      ],
+      accents: [
+        { id: "en-US", label: "English (US/Natural)" }
+      ],
+      stylePresets: [
+        { id: "default", label: "Natural", prompt: "" },
+        { id: "cheerful", label: "Cheerful ([cheerful])", prompt: "[cheerful]" },
+        { id: "calm", label: "Soft / Calm", prompt: "[soft]" }
+      ]
+    },
+
+    deepgram_tts: {
+      id: "deepgram_tts",
+      name: "Deepgram (Aura)",
+      shortName: "Deepgram",
+      reuseKeyFrom: "",
+      endpoint: "https://api.deepgram.com/v1/speak?model={model}",
+      maxChars: 2000,
+      format: "audio/mpeg (MP3)",
+      supportsStyle: false,
+      supportsTags: false,
+      tagSyntax: "none",
+      rateLimit: "Kredit awal gratis ($200 trial) · stabil untuk batch",
+      quotaPeriod: "monthly",
+      charLimit: 250000,
+      reqLimit: 1500,
+      models: [
+        {
+          id: "aura-2-thalia-en",
+          label: "Aura-2 · Thalia (US, Jernih & Ekspresif)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi (batch aman)",
+          guide: {
+            title: "Panduan Deepgram Aura-2",
+            summary: "TTS sangat cepat & output langsung MP3 — hemat waktu dan kuota untuk passage panjang.",
+            bullets: [
+              "Tidak mendukung tag ekspresi seperti <code>[calm]</code> atau <code>&lt;short pause&gt;</code>; sistem otomatis menghapusnya sebelum dikirim agar tidak ikut terbaca.",
+              "Gunakan tanda baca bersih (koma, titik, elipsis) untuk mengatur intonasi & jeda.",
+              "Masukkan API Key dari <strong>console.deepgram.com</strong> (hanya tersimpan lokal di perangkat ini).",
+              "Pilih model sesuai suara: <code>aura-2-thalia-en</code>, <code>aura-2-asteria-en</code>, <code>aura-2-orion-en</code>, atau <code>aura-2-arcas-en</code>."
+            ]
+          }
+        },
+        {
+          id: "aura-2-asteria-en",
+          label: "Aura-2 · Asteria (US, Profesional)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi",
+          guide: {
+            title: "Panduan Deepgram Aura-2 Asteria",
+            summary: "Suara wanita profesional, jelas untuk artikel berita & materi belajar.",
+            bullets: [
+              "Sama seperti Aura-2 lain: tanpa tag ekspresi, maksimalkan tanda baca.",
+              "Output langsung berupa MP3."
+            ]
+          }
+        },
+        {
+          id: "aura-2-orion-en",
+          label: "Aura-2 · Orion (US, Pria Hangat)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi",
+          guide: {
+            title: "Panduan Deepgram Aura-2 Orion",
+            summary: "Suara pria hangat untuk storytelling atau narasi santai.",
+            bullets: [
+              "Tanpa tag ekspresi inline — bersihkan Markdown & simbol dulu di Sesi 2."
+            ]
+          }
+        },
+        {
+          id: "aura-2-arcas-en",
+          label: "Aura-2 · Arcas (US, Pria Tegas)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi",
+          guide: {
+            title: "Panduan Deepgram Aura-2 Arcas",
+            summary: "Suara pria natural dan tegas untuk esai, opini, atau dokumenter.",
+            bullets: [
+              "Maksimal 2.000 karakter per request; teks panjang otomatis dipecah per paragraf."
+            ]
+          }
+        },
+        {
+          id: "aura-asteria-en",
+          label: "Aura-1 · Asteria (Legacy / Lebih Murah)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 300000,
+          reqLimit: 2000,
+          rateLimit: "Tinggi",
+          guide: {
+            title: "Panduan Deepgram Aura-1 (Legacy)",
+            summary: "Generasi pertama Aura; masih stabil dan hemat kredit untuk bacaan sehari-hari.",
+            bullets: [
+              "Gunakan Aura-2 bila butuh intonasi & prosodi lebih modern.",
+              "Tidak mendukung tag ekspresi inline."
+            ]
+          }
+        }
+      ],
+      voices: [
+        { id: "aura-2-thalia-en", label: "Thalia — Aura-2 (F)" },
+        { id: "aura-2-asteria-en", label: "Asteria — Aura-2 (F)" },
+        { id: "aura-2-orion-en", label: "Orion — Aura-2 (M)" },
+        { id: "aura-2-arcas-en", label: "Arcas — Aura-2 (M)" },
+        { id: "aura-asteria-en", label: "Asteria — Aura-1 (F)" }
+      ],
+      accents: [
+        { id: "en-US", label: "American English (US)" },
+        { id: "en-GB", label: "British (pilih voice UK bila tersedia)" }
+      ],
+      stylePresets: [
+        { id: "default", label: "Natural (Default)", prompt: "" }
+      ]
+    },
+
+    speechify_tts: {
+      id: "speechify_tts",
+      name: "Speechify (Simba)",
+      shortName: "Speechify",
+      reuseKeyFrom: "",
+      endpoint: "https://api.sws.speechify.com/v1/audio/speech",
+      maxChars: 1500,
+      format: "audio/mpeg (MP3)",
+      supportsStyle: true,
+      supportsTags: true,
+      tagSyntax: "ssml_basic",
+      rateLimit: "Free tier bulanan (umumnya 50.000 karakter/bulan)",
+      quotaPeriod: "monthly",
+      charLimit: 50000,
+      reqLimit: 300,
+      models: [
+        {
+          id: "simba-3.5",
+          label: "Simba 3.5 (Terbaru · Paling Natural)",
+          maxChars: 1500,
+          quotaPeriod: "monthly",
+          charLimit: 50000,
+          reqLimit: 300,
+          rateLimit: "Standar API Speechify",
+          guide: {
+            title: "Panduan Speechify Simba 3.5",
+            summary: "Model terbaru Speechify untuk kualitas narasi audiobook dan intonasi emosi.",
+            bullets: [
+              "Mendukung SSML dasar (mis. jeda <code>&lt;break time=\"400ms\"/&gt;</code> atau penekanan ringan) bila diaktifkan.",
+              "Kuota gratis dihitung <strong>bulanan</strong> (~50.000 karakter/bulan tergantung paket akun).",
+              "Simpan API Key dari Speechify AI API — tidak masuk file backup .zip."
+            ]
+          }
+        },
+        {
+          id: "simba-3.2",
+          label: "Simba 3.2 (Seimbang · Multilingual)",
+          maxChars: 1500,
+          quotaPeriod: "monthly",
+          charLimit: 50000,
+          reqLimit: 300,
+          rateLimit: "Standar API Speechify",
+          guide: {
+            title: "Panduan Speechify Simba 3.2",
+            summary: "Versi seimbang untuk kecepatan & dukungan aksen lintas bahasa.",
+            bullets: [
+              "Bagus jika passage mencampur istilah asing atau kutipan non-Inggris.",
+              "Periksa sisa kuota karakter bulanan di progress bar."
+            ]
+          }
+        },
+        {
+          id: "simba-3.0",
+          label: "Simba 3.0 (Klasik / Stabil)",
+          maxChars: 1500,
+          quotaPeriod: "monthly",
+          charLimit: 50000,
+          reqLimit: 300,
+          rateLimit: "Standar API Speechify",
+          guide: {
+            title: "Panduan Speechify Simba 3.0",
+            summary: "Versi klasik Simba yang stabil untuk teks bacaan panjang.",
+            bullets: [
+              "Jaga chunk tetap ≤ 1.500 karakter agar respon cepat dan minim timeout."
+            ]
+          }
+        }
+      ],
+      voices: [
+        { id: "henry", label: "Henry — Narrator (M)" },
+        { id: "gwyneth", label: "Gwyneth — Clear (F)" },
+        { id: "oliver", label: "Oliver — British (M)" },
+        { id: "lisa", label: "Lisa — Warm (F)" }
+      ],
+      accents: [
+        { id: "en-US", label: "American English (US)" },
+        { id: "en-GB", label: "British English (UK)" },
+        { id: "multilingual", label: "Multilingual" }
+      ],
+      stylePresets: [
+        { id: "default", label: "Natural", prompt: "" },
+        { id: "narrator", label: "Audiobook Narrator", prompt: "narration" },
+        { id: "calm", label: "Calm", prompt: "calm" }
+      ]
+    }
+  };
+
+  const DEFAULT_TTS_PROVIDERS = [
+    {
+      id: "gemini_tts",
+      enabled: true,
+      reuseKey: true,
+      apiKey: "",
+      model: "gemini-3.8-flash-tts",
+      voice: "Aoede",
+      accent: "en-US",
+      charLimit: 50000,
+      reqLimit: 100
+    },
+    {
+      id: "groq_tts",
+      enabled: false,
+      reuseKey: true,
+      apiKey: "",
+      model: "canopylabs/orpheus-v1-english",
+      voice: "autumn",
+      accent: "en-US",
+      charLimit: 20000,
+      reqLimit: 100
+    },
+    {
+      id: "deepgram_tts",
+      enabled: false,
+      reuseKey: false,
+      apiKey: "",
+      model: "aura-2-thalia-en",
+      voice: "aura-2-thalia-en",
+      accent: "en-US",
+      charLimit: 250000,
+      reqLimit: 1500
+    },
+    {
+      id: "speechify_tts",
+      enabled: false,
+      reuseKey: false,
+      apiKey: "",
+      model: "simba-3.5",
+      voice: "henry",
+      accent: "en-US",
+      charLimit: 50000,
+      reqLimit: 300
+    }
+  ];
+
+  function mergeTtsDefaults(parsed) {
+    const baseMap = new Map(DEFAULT_TTS_PROVIDERS.map(d => [d.id, Object.assign({}, d)]));
+    const out = [];
+    const seen = new Set();
+    if (parsed && Array.isArray(parsed.providers)) {
+      parsed.providers.forEach(p => {
+        if (!p || !p.id || !TTS_ADAPTERS[p.id] || seen.has(p.id)) return;
+        seen.add(p.id);
+        out.push(Object.assign({}, baseMap.get(p.id), p));
+      });
+    }
+    DEFAULT_TTS_PROVIDERS.forEach(d => {
+      if (!seen.has(d.id)) out.push(Object.assign({}, d));
+    });
+    return { providers: out };
+  }
+
+  function loadTtsCfg() {
+    if (_memTtsCfg && Array.isArray(_memTtsCfg.providers)) return _memTtsCfg;
+    try {
+      const raw = localStorage.getItem(TTS_STORE_KEY);
+      if (raw) {
+        _memTtsCfg = mergeTtsDefaults(JSON.parse(raw));
+        return _memTtsCfg;
+      }
+    } catch (_) {}
+    _memTtsCfg = mergeTtsDefaults(null);
+    return _memTtsCfg;
+  }
+
+  function saveTtsCfg(cfg) {
+    _memTtsCfg = cfg;
+    try { localStorage.setItem(TTS_STORE_KEY, JSON.stringify(cfg)); } catch (_) {}
+    idbSetTts(TTS_STORE_KEY, cfg);
+  }
+
+  function loadTtsUsage() {
+    if (_memTtsUsage && _memTtsUsage.records) return _memTtsUsage;
+    try {
+      const raw = JSON.parse(localStorage.getItem(TTS_USAGE_KEY) || "{}");
+      if (raw && raw.records) {
+        _memTtsUsage = raw;
+        return _memTtsUsage;
+      }
+    } catch (_) {}
+    _memTtsUsage = { records: {} };
+    return _memTtsUsage;
+  }
+
+  function saveTtsUsage(u) {
+    _memTtsUsage = u;
+    try { localStorage.setItem(TTS_USAGE_KEY, JSON.stringify(u)); } catch (_) {}
+    idbSetTts(TTS_USAGE_KEY, u);
+  }
+
+  function getModelMeta(providerId, modelId) {
+    const adapter = TTS_ADAPTERS[providerId];
+    if (!adapter) return null;
+    return adapter.models.find(m => m.id === modelId) || adapter.models[0];
+  }
+
+  function usageBucketKey(providerId, modelId, period) {
+    const stamp = period === "monthly" ? monthStr() : todayStr();
+    return `${providerId}::${modelId}::${stamp}`;
+  }
+
+  function getTtsQuotaInfo(providerId, modelId) {
+    const cfg = loadTtsCfg();
+    const p = cfg.providers.find(x => x.id === providerId);
+    const adapter = TTS_ADAPTERS[providerId];
+    if (!adapter) return { charsUsed: 0, reqUsed: 0, charLimit: 0, reqLimit: 0, charPctLeft: 100, reqPctLeft: 100, period: "daily", maxChars: 1000, limitHit: false };
+    const mid = modelId || (p && p.model) || adapter.models[0].id;
+    const mMeta = getModelMeta(providerId, mid);
+    const period = (mMeta && mMeta.quotaPeriod) || adapter.quotaPeriod || "daily";
+    const charLimit = Number((p && p.charLimit) || (mMeta && mMeta.charLimit) || adapter.charLimit) || 0;
+    const reqLimit = Number((p && p.reqLimit) || (mMeta && mMeta.reqLimit) || adapter.reqLimit) || 0;
+    const maxChars = (mMeta && mMeta.maxChars) || adapter.maxChars || 1000;
+
+    const u = loadTtsUsage();
+    const bKey = usageBucketKey(providerId, mid, period);
+    const rec = u.records[bKey] || { chars: 0, reqs: 0, limitHit: false };
+    const charPctLeft = charLimit > 0 ? (rec.limitHit ? 0 : Math.max(0, Math.round(((charLimit - rec.chars) / charLimit) * 100))) : 100;
+    const reqPctLeft = reqLimit > 0 ? (rec.limitHit ? 0 : Math.max(0, Math.round(((reqLimit - rec.reqs) / reqLimit) * 100))) : 100;
+    return {
+      providerId,
+      modelId: mid,
+      period,
+      periodLabel: period === "monthly" ? "Bulan ini" : "Hari ini",
+      maxChars,
+      charsUsed: rec.chars || 0,
+      reqsUsed: rec.reqs || 0,
+      charLimit,
+      reqLimit,
+      charsLeft: charLimit > 0 ? Math.max(0, charLimit - (rec.chars || 0)) : Infinity,
+      reqsLeft: reqLimit > 0 ? Math.max(0, reqLimit - (rec.reqs || 0)) : Infinity,
+      charPctLeft,
+      reqPctLeft,
+      limitHit: !!rec.limitHit
+    };
+  }
+
+  function recordTtsUsage(providerId, modelId, chars, hitLimit) {
+    const adapter = TTS_ADAPTERS[providerId];
+    if (!adapter) return;
+    const mMeta = getModelMeta(providerId, modelId);
+    const period = (mMeta && mMeta.quotaPeriod) || adapter.quotaPeriod || "daily";
+    const bKey = usageBucketKey(providerId, mMeta ? mMeta.id : modelId, period);
+    const u = loadTtsUsage();
+    const rec = u.records[bKey] || { chars: 0, reqs: 0, limitHit: false };
+    if (hitLimit) {
+      rec.limitHit = true;
+    } else {
+      rec.chars = (rec.chars || 0) + Math.max(0, Number(chars) || 0);
+      rec.reqs = (rec.reqs || 0) + 1;
+    }
+    u.records[bKey] = rec;
+    saveTtsUsage(u);
+    renderTtsPanel();
+  }
+
+  function resetTtsUsage(providerId, modelId) {
+    const adapter = TTS_ADAPTERS[providerId];
+    if (!adapter) return;
+    const mMeta = getModelMeta(providerId, modelId);
+    const period = (mMeta && mMeta.quotaPeriod) || adapter.quotaPeriod || "daily";
+    const bKey = usageBucketKey(providerId, mMeta ? mMeta.id : modelId, period);
+    const u = loadTtsUsage();
+    delete u.records[bKey];
+    saveTtsUsage(u);
+    renderTtsPanel();
+  }
+
+  function resolveTtsApiKey(providerId) {
+    const cfg = loadTtsCfg();
+    const p = cfg.providers.find(x => x.id === providerId);
+    const adapter = TTS_ADAPTERS[providerId];
+    if (!p || !adapter) return "";
+    // Custom key takes priority when reuseKey is off or custom key is explicitly typed
+    if (p.apiKey && p.apiKey.trim()) return p.apiKey.trim();
+    if (p.reuseKey && adapter.reuseKeyFrom && typeof window.lpAiGetConfig === "function") {
+      try {
+        const textCfg = window.lpAiGetConfig();
+        const src = (textCfg.providers || []).find(x => x.id === adapter.reuseKeyFrom);
+        if (src && src.apiKey && src.apiKey.trim()) return src.apiKey.trim();
+      } catch (_) {}
+    }
+    return "";
+  }
+
+  function sanitizeTtsTags(text, providerId) {
+    let t = String(text || "");
+    const adapter = TTS_ADAPTERS[providerId];
+    if (!adapter || !adapter.supportsTags) {
+      // Strip bracket expression tags and simple pause tags for providers that read them aloud
+      t = t.replace(/\[(?:calm|excited|whisper|laugh|sigh|sad|happy|cheerful|soft|pause|short pause|long pause)\]/gi, " ");
+      t = t.replace(/<(?:short pause|long pause|pause|break[^>]*)\/?>/gi, " ");
+    } else if (adapter.tagSyntax === "bracket_direction") {
+      t = t.replace(/<(?:short pause|long pause|pause|break[^>]*)\/?>/gi, " ");
+    } else if (adapter.tagSyntax === "ssml_basic") {
+      t = t.replace(/<(?:short pause)>/gi, '<break time="350ms"/>');
+      t = t.replace(/<(?:long pause)>/gi, '<break time="750ms"/>');
+    }
+    return t.replace(/[ \t]{2,}/g, " ").trim();
+  }
+
+  // Expose globals for Sesi 2, 3, and 4
+  window.lpTtsAdapters = TTS_ADAPTERS;
+  window.lpTtsModelTemplates = Object.fromEntries(
+    Object.values(TTS_ADAPTERS).map(a => [a.id, a.models.map(m => ({ id: m.id, label: m.label, maxChars: m.maxChars }))])
+  );
+  window.lpTtsGetConfig = loadTtsCfg;
+  window.lpTtsSaveConfig = saveTtsCfg;
+  window.lpTtsGetQuotaInfo = getTtsQuotaInfo;
+  window.lpTtsRecordUsage = recordTtsUsage;
+  window.lpTtsResetUsage = resetTtsUsage;
+  window.lpTtsResolveApiKey = resolveTtsApiKey;
+  window.lpTtsSanitizeTags = sanitizeTtsTags;
+
+  async function hydrateTtsFromIdb() {
+    const savedCfg = await idbGetTts(TTS_STORE_KEY);
+    if (savedCfg && Array.isArray(savedCfg.providers)) {
+      _memTtsCfg = mergeTtsDefaults(savedCfg);
+    }
+    const savedUsage = await idbGetTts(TTS_USAGE_KEY);
+    if (savedUsage && savedUsage.records) {
+      _memTtsUsage = savedUsage;
+    }
+    renderTtsPanel();
+  }
+
+  function renderTtsPanel() {
+    const box = document.getElementById("lpTtsProvList");
+    if (!box) return;
+    const cfg = loadTtsCfg();
+    box.innerHTML = "";
+    cfg.providers.forEach((p, idx) => {
+      const adapter = TTS_ADAPTERS[p.id];
+      if (!adapter) return;
+      const mMeta = getModelMeta(p.id, p.model);
+      const q = getTtsQuotaInfo(p.id, p.model);
+      const resolvedKey = resolveTtsApiKey(p.id);
+      const keySourceLabel = resolvedKey
+        ? (p.apiKey && p.apiKey.trim()
+            ? "Key custom aktif"
+            : `Pakai key ${adapter.reuseKeyFrom.toUpperCase()} aktif`)
+        : "Belum ada API key";
+      const charBarCls = q.charPctLeft <= 15 ? "is-low" : (q.charPctLeft <= 40 ? "is-warn" : "");
+      const reqBarCls = q.reqPctLeft <= 15 ? "is-low" : (q.reqPctLeft <= 40 ? "is-warn" : "");
+      const isGuideOpen = !!openGuides[p.id];
+      const guide = (mMeta && mMeta.guide) || { title: adapter.name, summary: "", bullets: [] };
+
+      const div = document.createElement("div");
+      div.className = "lp-tts-prov" + (p.enabled ? " is-enabled" : "") + (expandedTtsId === p.id ? " is-expanded" : "");
+      div.innerHTML = `
+        <div class="lp-tts-prov-top">
+          <label class="lp-tts-prov-name">
+            <input type="checkbox" data-act="toggle" ${p.enabled ? "checked" : ""} />
+            <span class="lp-tts-prio-badge">#${idx + 1}</span>
+            <span>${esc(adapter.name)}</span>
+            <span class="lp-tts-pill ${resolvedKey ? "is-ok" : "is-warn"}">${esc(keySourceLabel)}</span>
+          </label>
+          <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs" data-act="guide" title="Panduan & aturan model">? Guide</button>
+            <button type="button" class="btn btn-xs" data-act="up" ${idx === 0 ? "disabled" : ""} title="Naikkan prioritas">↑</button>
+            <button type="button" class="btn btn-xs" data-act="down" ${idx === cfg.providers.length - 1 ? "disabled" : ""} title="Turunkan prioritas">↓</button>
+            <button type="button" class="btn btn-xs" data-act="edit">${expandedTtsId === p.id ? "Tutup" : "Atur"}</button>
+          </div>
+        </div>
+
+        <div class="lp-tts-quota-grid">
+          <div class="lp-tts-quota-item">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <span>Karakter (${q.periodLabel}): <strong>${fmtNum(q.charsUsed)}</strong> / ${q.charLimit > 0 ? fmtNum(q.charLimit) : "∞"}</span>
+              <span>${q.charLimit > 0 ? q.charPctLeft + "% sisa" : "∞"}</span>
+            </div>
+            <div class="lp-tts-qbar"><div class="lp-tts-qfill ${charBarCls}" style="width:${q.charLimit > 0 ? q.charPctLeft : 100}%"></div></div>
+          </div>
+          <div class="lp-tts-quota-item">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <span>Request (${q.periodLabel}): <strong>${fmtNum(q.reqsUsed)}</strong> / ${q.reqLimit > 0 ? fmtNum(q.reqLimit) : "∞"}</span>
+              <span>Maks <strong>${fmtNum(q.maxChars)}</strong> kar/req</span>
+            </div>
+            <div class="lp-tts-qbar"><div class="lp-tts-qfill ${reqBarCls}" style="width:${q.reqLimit > 0 ? q.reqPctLeft : 100}%"></div></div>
+          </div>
+        </div>
+
+        <div class="lp-tts-guide-box ${isGuideOpen ? "is-open" : ""}">
+          <h5>📖 ${esc(guide.title)}</h5>
+          <div>${esc(guide.summary)}</div>
+          <ul>
+            ${(guide.bullets || []).map(b => `<li>${b}</li>`).join("")}
+          </ul>
+          <div style="margin-top:6px;opacity:.82;font-size:10.5px;">
+            Format: <code>${esc(adapter.format)}</code> · Style Prompt: <strong>${adapter.supportsStyle ? "Ya" : "Tidak"}</strong> · Tag Ekspresi: <strong>${adapter.supportsTags ? esc(adapter.tagSyntax) : "Tidak (otomatis dibersihkan)"}</strong> · Rate Limit: ${esc(q.maxChars ? (mMeta.rateLimit || adapter.rateLimit) : adapter.rateLimit)}
+          </div>
+        </div>
+
+        <div class="lp-tts-prov-details">
+          <div class="lp-tts-spec-chips">
+            <span class="lp-tts-spec-chip">Max/req: <strong>${fmtNum(q.maxChars)} kar</strong></span>
+            <span class="lp-tts-spec-chip">Format: <strong>${esc(adapter.format)}</strong></span>
+            <span class="lp-tts-spec-chip">Style: <strong>${adapter.supportsStyle ? "Ya" : "Tidak"}</strong></span>
+            <span class="lp-tts-spec-chip">Tags: <strong>${adapter.supportsTags ? "Ya" : "Tidak"}</strong></span>
+            <span class="lp-tts-spec-chip">Periode: <strong>${q.period === "monthly" ? "Bulanan" : "Harian"}</strong></span>
+          </div>
+
+          <div class="lp-tts-field">
+            <label>Model (${esc(adapter.shortName)})</label>
+            <select data-field="model">
+              ${adapter.models.map(m => `<option value="${esc(m.id)}" ${p.model === m.id ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="lp-tts-row2">
+            <div class="lp-tts-field">
+              <label>Default Karakter / Suara</label>
+              <select data-field="voice">
+                ${adapter.voices.map(v => `<option value="${esc(v.id)}" ${p.voice === v.id ? "selected" : ""}>${esc(v.label)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="lp-tts-field">
+              <label>Default Aksen</label>
+              <select data-field="accent">
+                ${adapter.accents.map(a => `<option value="${esc(a.id)}" ${p.accent === a.id ? "selected" : ""}>${esc(a.label)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="lp-tts-row2">
+            <div class="lp-tts-field">
+              <label>Batas Karakter / ${q.period === "monthly" ? "Bulan" : "Hari"} (0=∞)</label>
+              <input type="number" min="0" data-field="charLimit" value="${Number(p.charLimit) || 0}" />
+            </div>
+            <div class="lp-tts-field">
+              <label>Batas Request / ${q.period === "monthly" ? "Bulan" : "Hari"} (0=∞)</label>
+              <input type="number" min="0" data-field="reqLimit" value="${Number(p.reqLimit) || 0}" />
+            </div>
+          </div>
+
+          <div class="lp-tts-field">
+            ${adapter.reuseKeyFrom ? `
+              <label class="lp-tts-check-row">
+                <input type="checkbox" data-act="reuseKey" ${p.reuseKey ? "checked" : ""} />
+                <span>Pakai API Key yang sama dari <strong>${esc(adapter.reuseKeyFrom.toUpperCase())}</strong> (AI Endpoint Teks di atas)</span>
+              </label>
+            ` : ""}
+            <label>${adapter.reuseKeyFrom ? "Custom API Key (opsional — isi jika ingin pakai project/key berbeda)" : "API Key (wajib untuk provider ini)"}</label>
+            <input type="password" data-field="apiKey" value="${esc(p.apiKey || "")}" placeholder="${adapter.reuseKeyFrom ? "Kosongkan bila memakai key yang sama" : "Hanya tersimpan lokal di browser ini"}" autocomplete="off" />
+          </div>
+
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs" data-act="resetQuota">Reset Kuota Model Ini</button>
+            <button type="button" class="btn btn-xs" data-act="guide">Tutup / Buka ? Guide</button>
+            <span style="font-size:10.5px;opacity:.72;">Endpoint: <code>${esc(adapter.endpoint)}</code></span>
+          </div>
+        </div>
+      `;
+
+      div.querySelector('[data-act="toggle"]').addEventListener("change", (e) => {
+        const c = loadTtsCfg();
+        c.providers[idx].enabled = e.target.checked;
+        saveTtsCfg(c);
+        renderTtsPanel();
+      });
+      div.querySelector('[data-act="edit"]').addEventListener("click", () => {
+        expandedTtsId = (expandedTtsId === p.id) ? "" : p.id;
+        renderTtsPanel();
+      });
+      div.querySelectorAll('[data-act="guide"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          openGuides[p.id] = !openGuides[p.id];
+          renderTtsPanel();
+        });
+      });
+      div.querySelector('[data-act="up"]').addEventListener("click", () => {
+        if (idx === 0) return;
+        const c = loadTtsCfg();
+        const tmp = c.providers[idx - 1];
+        c.providers[idx - 1] = c.providers[idx];
+        c.providers[idx] = tmp;
+        saveTtsCfg(c);
+        renderTtsPanel();
+      });
+      div.querySelector('[data-act="down"]').addEventListener("click", () => {
+        const c = loadTtsCfg();
+        if (idx >= c.providers.length - 1) return;
+        const tmp = c.providers[idx + 1];
+        c.providers[idx + 1] = c.providers[idx];
+        c.providers[idx] = tmp;
+        saveTtsCfg(c);
+        renderTtsPanel();
+      });
+      const reuseCb = div.querySelector('[data-act="reuseKey"]');
+      if (reuseCb) {
+        reuseCb.addEventListener("change", (e) => {
+          const c = loadTtsCfg();
+          c.providers[idx].reuseKey = e.target.checked;
+          saveTtsCfg(c);
+          renderTtsPanel();
+        });
+      }
+      div.querySelectorAll('select[data-field], input[data-field]').forEach(el => {
+        el.addEventListener("change", () => {
+          const c = loadTtsCfg();
+          const k = el.dataset.field;
+          if (k === "charLimit" || k === "reqLimit") {
+            c.providers[idx][k] = Math.max(0, parseInt(el.value || "0", 10) || 0);
+          } else {
+            c.providers[idx][k] = el.value.trim();
+          }
+          if (k === "model") {
+            const newMeta = getModelMeta(p.id, c.providers[idx].model);
+            if (newMeta) {
+              c.providers[idx].charLimit = newMeta.charLimit;
+              c.providers[idx].reqLimit = newMeta.reqLimit;
+            }
+          }
+          saveTtsCfg(c);
+          renderTtsPanel();
+        });
+      });
+      div.querySelector('[data-act="resetQuota"]').addEventListener("click", () => {
+        resetTtsUsage(p.id, p.model);
+      });
+
+      box.appendChild(div);
+    });
+  }
+
+  function injectTtsSettingsCard() {
+    const mount = document.getElementById("lpAiSettingsMount") || document.getElementById("stabAi");
+    if (!mount) return;
+    const existing = document.getElementById("lpTtsSettingsCard");
+    if (existing) {
+      if (existing.parentElement !== mount) mount.appendChild(existing);
+      return;
+    }
+    const card = document.createElement("div");
+    card.id = "lpTtsSettingsCard";
+    card.className = "lp-tts-card";
+    card.innerHTML = `
+      <div class="lp-tts-card-head">
+        <div class="lp-tts-title">🎙️ AI TTS & Voices — Multi-Provider & Tracker Kuota</div>
+        <span style="font-size:11px;opacity:.78;">Urutan prioritas atas → bawah</span>
+      </div>
+      <div class="lp-tts-prov-list" id="lpTtsProvList"></div>
+      <div class="lp-ai-note">
+        Konfigurasi dan hitungan kuota karakter/request tersimpan aman di <strong>LexiPageAiDB</strong> (IndexedDB lokal) — API Key <strong>tidak ikut</strong> masuk ke <code>StateDB</code> atau backup <code>.json/.zip</code>. Klik <strong>? Guide</strong> di tiap slot untuk aturan tag ekspresi dan batas per model.
+      </div>
+    `;
+    mount.appendChild(card);
+    renderTtsPanel();
+  }
+
+  window.lpTtsRefreshPanel = function () {
+    injectTtsSettingsCard();
+    renderTtsPanel();
+  };
+
+  function initTts() {
+    injectTtsSettingsCard();
+    hydrateTtsFromIdb();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTts, { once: true });
+  } else {
+    initTts();
+  }
+})();
+</script>
+
+
+<style id="lpTtsPrepStyle">
+  .lp-tts-prep-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99985;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .lp-tts-prep-backdrop.is-open { display: flex; }
+  .lp-tts-prep-modal {
+    width: min(820px, 100%);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: var(--bg-panel, #1e1e2e);
+    color: var(--text, #f1f5f9);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+  .lp-tts-prep-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .lp-tts-prep-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lp-tts-prep-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lp-tts-prep-grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 8px;
+  }
+  .lp-tts-prep-grid4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+  }
+  .lp-tts-prep-box {
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: rgba(15, 23, 42, 0.26);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lp-tts-prep-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.92;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lp-tts-prep-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.82;
+    margin-bottom: 3px;
+  }
+  .lp-tts-prep-field select,
+  .lp-tts-prep-field input,
+  .lp-tts-prep-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    font-size: 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    background: var(--bg-panel, rgba(15, 23, 42, 0.6));
+    color: inherit;
+    font-family: inherit;
+  }
+  .lp-tts-prep-field textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.5;
+  }
+  .lp-tts-prep-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 7px;
+  }
+  .lp-tts-metric-card {
+    border-radius: 8px;
+    padding: 7px 9px;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    background: rgba(15, 23, 42, 0.34);
+    font-size: 11px;
+  }
+  .lp-tts-metric-val {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .lp-tts-limit-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .lp-tts-limit-pill.is-green {
+    background: rgba(16, 185, 129, 0.18);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+  .lp-tts-limit-pill.is-yellow {
+    background: rgba(245, 158, 11, 0.18);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.42);
+  }
+  .lp-tts-limit-pill.is-red {
+    background: rgba(239, 68, 68, 0.18);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+  }
+  .lp-tts-prep-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .lp-tts-prep-status {
+    font-size: 11.5px;
+    opacity: 0.9;
+    white-space: pre-wrap;
+    line-height: 1.45;
+  }
+  .lp-tts-prep-status.is-ok { color: #34d399; }
+  .lp-tts-prep-status.is-err { color: #f87171; }
+  .lp-tts-prep-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    flex-wrap: wrap;
+  }
+</style>
+
+
+<script id="lpTtsPrepScript">
+(function () {
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString("id-ID");
+  }
+
+  // -------------------------------------------------------------------------
+  // 1) Markdown, Link, Image, Code & Hidden HTML Stripper
+  // -------------------------------------------------------------------------
+  function stripMarkdownForTts(raw, opts) {
+    opts = opts || {};
+    const keepPauseTags = !!opts.keepPauseTags;
+    const preserveNewlines = opts.preserveNewlines !== false;
+    let t = String(raw || "");
+
+    // Protect optional TTS pause/expression tags before stripping HTML/brackets
+    const keptTokens = [];
+    if (keepPauseTags) {
+      t = t.replace(/<(?:short pause|long pause|pause|break\b[^>]*\/?)>|\[(?:calm|excited|whisper|laugh|sigh|sad|happy|cheerful|soft|pause|short pause|long pause)\]/gi, (m) => {
+        const key = `__LPTTS_TAG_${keptTokens.length}__`;
+        keptTokens.push(m);
+        return key;
+      });
+    }
+
+    // Remove script/style/comments/hidden HTML blocks
+    t = t.replace(/<!--[\s\S]*?-->/g, " ");
+    t = t.replace(/<(script|style|noscript|svg|iframe)[^>]*>[\s\S]*?<\/\1>/gi, " ");
+    // Remove fenced code blocks ```...```
+    t = t.replace(/```[\s\S]*?```/g, " ");
+    // Remove inline code `...`
+    t = t.replace(/`[^`\n]*`/g, " ");
+    // Remove Markdown images ![alt](url)
+    t = t.replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
+    // Convert Markdown links [text](url) -> text
+    t = t.replace(/\[([^\]]+)\]\((?:https?:\/\/|mailto:|\/|#)[^)]*\)/gi, "$1");
+    // Remove reference-style link definitions [id]: https://...
+    t = t.replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, "");
+    // Remove bare URLs
+    t = t.replace(/\bhttps?:\/\/[^\s<>()]+/gi, " ");
+    t = t.replace(/\bwww\.[^\s<>()]+/gi, " ");
+    // Remove remaining HTML tags
+    t = t.replace(/<\/?[a-zA-Z][^>]*>/g, " ");
+    // Remove common LexiPage inline reader UI button noise
+    t = t.replace(/[🔊🌐⟳↓📖✨]/g, " ");
+    // Remove horizontal rules
+    t = t.replace(/^\s*(?:[-*_]\s*){3,}$/gm, "");
+    // Remove Markdown heading hashes, blockquote markers, list bullets
+    t = t.replace(/^\s{0,3}#{1,6}\s+/gm, "");
+    t = t.replace(/^\s{0,3}>\s?/gm, "");
+    t = t.replace(/^\s*[-*+]\s+/gm, "");
+    t = t.replace(/^\s*\d+\.\s+/gm, "");
+    // Strip emphasis markers (**, __, *, _, ~~)
+    t = t.replace(/\*\*([^*]+)\*\*/g, "$1");
+    t = t.replace(/__([^_]+)__/g, "$1");
+    t = t.replace(/~~([^~]+)~~/g, "$1");
+    t = t.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?;:]|$)/g, "$1$2");
+    t = t.replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?;:]|$)/g, "$1$2");
+    // Remove leftover stray markdown chars (#, *, _, >, `)
+    t = t.replace(/[*_`#>~]+/g, " ");
+
+    // Normalize whitespace while keeping paragraph breaks if desired
+    if (preserveNewlines) {
+      t = t.replace(/\r\n?/g, "\n");
+      t = t.split("\n").map(line => line.replace(/[ \t]{2,}/g, " ").trim()).join("\n");
+      t = t.replace(/\n{3,}/g, "\n\n").trim();
+    } else {
+      t = t.replace(/\s+/g, " ").trim();
+    }
+
+    // Restore protected tags
+    keptTokens.forEach((orig, i) => {
+      t = t.replace(`__LPTTS_TAG_${i}__`, orig);
+    });
+
+    return t;
+  }
+
+  // -------------------------------------------------------------------------
+  // 2) Smart Chunk Splitter (by paragraph/sentence respecting maxChars)
+  // -------------------------------------------------------------------------
+  function chunkTextForTts(text, maxChars) {
+    const clean = String(text || "").trim();
+    const limit = Math.max(50, Number(maxChars) || 1500);
+    if (!clean) return [];
+    if (clean.length <= limit) return [clean];
+
+    const paras = clean.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+    const chunks = [];
+    let cur = "";
+
+    function pushUnit(unit) {
+      if (!unit) return;
+      if (!cur) {
+        if (unit.length <= limit) {
+          cur = unit;
+        } else {
+          // Split long unit by sentence, then by word
+          const sents = unit.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [unit];
+          sents.forEach(s => {
+            const st = s.trim();
+            if (!st) return;
+            if ((cur ? cur + " " + st : st).length <= limit) {
+              cur = cur ? cur + " " + st : st;
+            } else {
+              if (cur) { chunks.push(cur); cur = ""; }
+              if (st.length <= limit) {
+                cur = st;
+              } else {
+                const words = st.split(/\s+/);
+                words.forEach(w => {
+                  if ((cur ? cur + " " + w : w).length <= limit) {
+                    cur = cur ? cur + " " + w : w;
+                  } else {
+                    if (cur) chunks.push(cur);
+                    cur = w;
+                  }
+                });
+              }
+            }
+          });
+        }
+      } else if ((cur + "\n\n" + unit).length <= limit) {
+        cur = cur + "\n\n" + unit;
+      } else {
+        chunks.push(cur);
+        cur = "";
+        pushUnit(unit);
+      }
+    }
+
+    paras.forEach(pushUnit);
+    if (cur) chunks.push(cur);
+    return chunks;
+  }
+
+  // -------------------------------------------------------------------------
+  // 3) Dynamic Limit & Metrics Calculator
+  // -------------------------------------------------------------------------
+  function estimateTtsMetrics(rawOrCleanText, providerId, modelId, alreadyClean) {
+    const adapter = (window.lpTtsAdapters && window.lpTtsAdapters[providerId]) || null;
+    const cfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+    const pCfg = (cfg.providers || []).find(x => x.id === providerId) || {};
+    const mid = modelId || pCfg.model || (adapter && adapter.models && adapter.models[0] ? adapter.models[0].id : "");
+    const q = typeof window.lpTtsGetQuotaInfo === "function"
+      ? window.lpTtsGetQuotaInfo(providerId, mid)
+      : { maxChars: (adapter && adapter.maxChars) || 1000, charLimit: 0, reqLimit: 0, charsLeft: Infinity, reqsLeft: Infinity, charPctLeft: 100, reqPctLeft: 100, periodLabel: "Hari ini", limitHit: false };
+
+    let text = alreadyClean ? String(rawOrCleanText || "") : stripMarkdownForTts(rawOrCleanText, { keepPauseTags: true });
+    if (typeof window.lpTtsSanitizeTags === "function" && providerId) {
+      text = window.lpTtsSanitizeTags(text, providerId);
+    }
+    const chars = text.length;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const maxChars = Math.max(50, Number(q.maxChars) || 1000);
+    const chunks = chunkTextForTts(text, maxChars);
+    const chunkCount = chunks.length;
+
+    const overCharQuota = q.charLimit > 0 && chars > q.charsLeft;
+    const overReqQuota = q.reqLimit > 0 && chunkCount > q.reqsLeft;
+    const willHitLimit = q.limitHit || overCharQuota || overReqQuota;
+
+    const charUsePctOfLeft = (q.charLimit > 0 && q.charsLeft > 0) ? (chars / q.charsLeft) * 100 : 0;
+    const reqUsePctOfLeft = (q.reqLimit > 0 && q.reqsLeft > 0) ? (chunkCount / q.reqsLeft) * 100 : 0;
+
+    let status = "green";
+    let statusLabel = "Aman";
+    if (chars === 0) {
+      status = "green";
+      statusLabel = "Belum ada teks";
+    } else if (willHitLimit) {
+      status = "red";
+      statusLabel = q.limitHit ? "Limit habis (429)" : "Melebihi sisa kuota";
+    } else if (charUsePctOfLeft >= 75 || reqUsePctOfLeft >= 75 || q.charPctLeft <= 25 || q.reqPctLeft <= 25) {
+      status = "yellow";
+      statusLabel = "Hampir habis";
+    } else if (chunkCount > 1) {
+      status = "green";
+      statusLabel = `Aman (${chunkCount} chunk)`;
+    }
+
+    return {
+      providerId,
+      modelId: mid,
+      cleanText: text,
+      chars,
+      words,
+      maxChars,
+      chunkCount,
+      chunks,
+      quota: q,
+      status,
+      statusLabel,
+      willHitLimit
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // 4) Auto-Prompt "Siap TTS" Builder
+  // -------------------------------------------------------------------------
+  function buildPrepPrompt(cleanText, providerId, modelId) {
+    const adapter = (window.lpTtsAdapters && window.lpTtsAdapters[providerId]) || null;
+    const name = adapter ? adapter.name : providerId;
+    const supportsTags = !!(adapter && adapter.supportsTags);
+    const tagSyntax = adapter ? adapter.tagSyntax : "none";
+
+    let tagRule = "Jangan menambahkan tag ekspresi seperti [calm], [excited], <short pause>, atau SSML karena provider ini tidak mendukungnya (akan terbaca sebagai teks biasa). Gunakan hanya tanda baca alami (koma, titik, tanda tanya, elipsis ...).";
+    if (supportsTags && tagSyntax === "natural_prompt") {
+      tagRule = "Tambahkan jeda atau nuansa secara ringan bila memang perlu (mis. <short pause> antar bagian penting atau [calm] untuk narasi tenang), jangan berlebihan.";
+    } else if (supportsTags && tagSyntax === "bracket_direction") {
+      tagRule = "Model ini mendukung tag vokal singkat dalam kurung siku (mis. [cheerful], [soft], [laugh]) — pakai secukupnya saja. Hindari tag XML seperti <short pause>.";
+    } else if (supportsTags && tagSyntax === "ssml_basic") {
+      tagRule = "Boleh tambahkan jeda SSML ringan seperti <break time=\"350ms\"/> di transisi paragraf penting jika membantu ritme audiobook.";
+    }
+
+    const sys = [
+      "You are an expert audiobook text normalizer.",
+      "Prepare the user's text so it sounds natural, clear, and effortless when read aloud by a Text-to-Speech (TTS) engine.",
+      "Rules:",
+      "1. Preserve the original language and meaning completely. Do NOT summarize or omit facts.",
+      "2. Remove any leftover Markdown symbols, URLs, citations, code fragments, or hidden markup.",
+      "3. Expand awkward abbreviations, symbols, currencies, dates, and numbers into natural spoken forms (e.g., e.g. -> for example, % -> percent, $20 -> twenty dollars).",
+      "4. Fix awkward punctuation or run-on sentences so breathing pauses feel natural; keep dialogue clearly separated.",
+      "5. " + tagRule,
+      "6. Output ONLY the cleaned TTS-ready text, with no introduction, notes, or markdown code fences."
+    ].join("\n");
+
+    const prompt = [
+      `Target TTS Engine: ${name} (${modelId || "default"})`,
+      `Rapikan teks berikut agar 100% siap dibaca TTS:`,
+      "",
+      cleanText
+    ].join("\n");
+
+    return { sys, prompt, combined: `${sys}\n\n---\n\n${prompt}` };
+  }
+
+  // -------------------------------------------------------------------------
+  // 5) Reader Paragraph Extractor & Range Picker Helper
+  // -------------------------------------------------------------------------
+  function getActivePassageParagraphs() {
+    const nodes = Array.from(document.querySelectorAll("#readerBody p, #readerBody h1, #readerBody h2, #readerBody h3, #readerBody blockquote, #readerBody li, .reader-content p"));
+    const seen = new Set();
+    const out = [];
+    nodes.forEach(el => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      // Skip hidden or tiny UI-only elements
+      if (el.closest(".modal, .lp-ai-modal-backdrop, .lp-tts-prep-backdrop")) return;
+      const raw = (el.innerText || el.textContent || "").trim();
+      const cleaned = stripMarkdownForTts(raw, { keepPauseTags: false, preserveNewlines: false });
+      if (cleaned && cleaned.length >= 3) {
+        out.push(cleaned);
+      }
+    });
+    return out;
+  }
+
+  function sliceTextByRange(paragraphs, startIdx, endIdx, startWordOrSent, endWordOrSent) {
+    if (!paragraphs.length) return "";
+    const s = Math.max(0, Math.min(paragraphs.length - 1, Number(startIdx) || 0));
+    const e = Math.max(s, Math.min(paragraphs.length - 1, Number(endIdx) ?? paragraphs.length - 1));
+    let text = paragraphs.slice(s, e + 1).join("\n\n");
+
+    const startNeedle = String(startWordOrSent || "").trim();
+    if (startNeedle) {
+      const i = text.toLowerCase().indexOf(startNeedle.toLowerCase());
+      if (i >= 0) text = text.slice(i);
+    }
+    const endNeedle = String(endWordOrSent || "").trim();
+    if (endNeedle) {
+      const i = text.toLowerCase().indexOf(endNeedle.toLowerCase());
+      if (i >= 0) text = text.slice(0, i + endNeedle.length);
+    }
+    return text.trim();
+  }
+
+  // -------------------------------------------------------------------------
+  // 6) Modal UI for Sesi 2 (Range Picker, Stripper, Limit Indicator, Auto-Prompt)
+  // -------------------------------------------------------------------------
+  let lastPreparedText = "";
+  let cachedParagraphs = [];
+
+  function ensurePrepModal() {
+    let backdrop = document.getElementById("lpTtsPrepBackdrop");
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement("div");
+    backdrop.id = "lpTtsPrepBackdrop";
+    backdrop.className = "lp-tts-prep-backdrop";
+    backdrop.innerHTML = `
+      <div class="lp-tts-prep-modal" role="dialog" aria-modal="true" aria-label="Siap TTS & Range Picker">
+        <div class="lp-tts-prep-head">
+          <div class="lp-tts-prep-title">🧹 Siap TTS — Pembersih Teks, Range Picker & Auto-Prompt</div>
+          <button type="button" class="btn btn-xs" id="lpTtsPrepClose">Tutup</button>
+        </div>
+
+        <div class="lp-tts-prep-body">
+          <!-- Provider & Model Selector (Dynamic Limit) -->
+          <div class="lp-tts-prep-box">
+            <div class="lp-tts-prep-box-title">
+              <span>1. Target Provider & Model TTS (Ubah untuk cek limit dinamis)</span>
+              <span class="lp-tts-limit-pill is-green" id="lpTtsPrepLimitPill">Aman</span>
+            </div>
+            <div class="lp-tts-prep-grid2">
+              <div class="lp-tts-prep-field">
+                <label>Provider TTS</label>
+                <select id="lpTtsPrepProvider"></select>
+              </div>
+              <div class="lp-tts-prep-field">
+                <label>Model TTS</label>
+                <select id="lpTtsPrepModel"></select>
+              </div>
+            </div>
+            <div class="lp-tts-prep-metrics">
+              <div class="lp-tts-metric-card">
+                <div>Karakter Bersih</div>
+                <div class="lp-tts-metric-val" id="lpTtsMetChars">0</div>
+              </div>
+              <div class="lp-tts-metric-card">
+                <div>Jumlah Kata</div>
+                <div class="lp-tts-metric-val" id="lpTtsMetWords">0</div>
+              </div>
+              <div class="lp-tts-metric-card">
+                <div>Est. Chunk (<span id="lpTtsMetMax">0</span>/req)</div>
+                <div class="lp-tts-metric-val" id="lpTtsMetChunks">0</div>
+              </div>
+              <div class="lp-tts-metric-card">
+                <div id="lpTtsMetQuotaTitle">Sisa Kuota</div>
+                <div class="lp-tts-metric-val" id="lpTtsMetQuotaLeft">∞</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passage Range Picker -->
+          <div class="lp-tts-prep-box">
+            <div class="lp-tts-prep-box-title">
+              <span>2. Pilih Rentang Passage (Paragraf → Opsional Kalimat/Kata)</span>
+              <button type="button" class="btn btn-xs" id="lpTtsPrepReloadParas">↻ Ambil Ulang dari Reader</button>
+            </div>
+            <div id="lpTtsPrepParaInfo" style="font-size:11px;opacity:.78;"></div>
+            <div class="lp-tts-prep-grid4">
+              <div class="lp-tts-prep-field">
+                <label>Dari Paragraf</label>
+                <select id="lpTtsPrepStartP"></select>
+              </div>
+              <div class="lp-tts-prep-field">
+                <label>Sampai Paragraf</label>
+                <select id="lpTtsPrepEndP"></select>
+              </div>
+              <div class="lp-tts-prep-field">
+                <label>Mulai dari kalimat/kata (opsional)</label>
+                <input type="text" id="lpTtsPrepStartTxt" placeholder="cth: However, ..." />
+              </div>
+              <div class="lp-tts-prep-field">
+                <label>Sampai kalimat/kata (opsional)</label>
+                <input type="text" id="lpTtsPrepEndTxt" placeholder="cth: ...the end." />
+              </div>
+            </div>
+            <div class="lp-tts-prep-actions">
+              <button type="button" class="btn btn-xs btn-primary" id="lpTtsPrepApplyRange">Terapkan Rentang ke Teks Asli</button>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;cursor:pointer;">
+                <input type="checkbox" id="lpTtsPrepKeepTags" checked />
+                <span>Pertahankan tag jeda/ekspresi yang didukung model</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Source & Clean Preview -->
+          <div class="lp-tts-prep-grid2">
+            <div class="lp-tts-prep-field">
+              <label>Teks Asli (bisa tempel teks Markdown / kode / link di sini)</label>
+              <textarea id="lpTtsPrepRaw" placeholder="Paste teks passage / Markdown / artikel di sini, atau klik Terapkan Rentang..."></textarea>
+            </div>
+            <div class="lp-tts-prep-field">
+              <label>Hasil Bersih / Preview Siap TTS (bisa diedit sebelum generate)</label>
+              <textarea id="lpTtsPrepClean" placeholder="Teks bersih tanpa Markdown, link, atau kode akan muncul di sini..."></textarea>
+            </div>
+          </div>
+
+          <!-- Auto-Prompt 2 Jalur -->
+          <div class="lp-tts-prep-box">
+            <div class="lp-tts-prep-box-title">
+              <span>3. Auto-Prompt "Siap TTS" (Rapikan Singkatan, Angka, Dialog & Jeda)</span>
+            </div>
+            <div class="lp-tts-prep-actions">
+              <button type="button" class="btn btn-xs" id="lpTtsPrepStripOnly">🧹 Bersihkan Markdown/Link/Kode</button>
+              <button type="button" class="btn btn-xs" id="lpTtsPrepCopyPrompt">📋 Salin Prompt (AI Eksternal)</button>
+              <button type="button" class="btn btn-xs btn-primary" id="lpTtsPrepAutoAi">✨ Rapikan Otomatis (via AI Teks LexiPage)</button>
+            </div>
+            <div class="lp-tts-prep-status" id="lpTtsPrepStatus"></div>
+          </div>
+        </div>
+
+        <div class="lp-tts-prep-foot">
+          <span style="font-size:11px;opacity:.75;">Teks bersih dari kotak preview otomatis siap dipakai di Modal AI TTS Generator (Sesi 3).</span>
+          <div class="lp-tts-prep-actions">
+            <button type="button" class="btn btn-xs" id="lpTtsPrepCopyClean">Salin Teks Bersih</button>
+            <button type="button" class="btn btn-xs btn-primary" id="lpTtsPrepSaveReady">Simpan Hasil Bersih</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    // Populate selectors & wire events
+    const provSel = backdrop.querySelector("#lpTtsPrepProvider");
+    const modelSel = backdrop.querySelector("#lpTtsPrepModel");
+    const rawTa = backdrop.querySelector("#lpTtsPrepRaw");
+    const cleanTa = backdrop.querySelector("#lpTtsPrepClean");
+    const keepTagsCb = backdrop.querySelector("#lpTtsPrepKeepTags");
+    const statusEl = backdrop.querySelector("#lpTtsPrepStatus");
+
+    function populateModels(pid, keepModel) {
+      const adapter = window.lpTtsAdapters && window.lpTtsAdapters[pid];
+      modelSel.innerHTML = "";
+      if (!adapter) return;
+      adapter.models.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.label;
+        if (keepModel && m.id === keepModel) opt.selected = true;
+        modelSel.appendChild(opt);
+      });
+    }
+
+    function populateProviders() {
+      const cfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+      const prevPid = provSel.value;
+      provSel.innerHTML = "";
+      (cfg.providers || []).forEach(p => {
+        const adapter = window.lpTtsAdapters && window.lpTtsAdapters[p.id];
+        if (!adapter) return;
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${adapter.name}${p.enabled ? " (Aktif)" : ""}`;
+        provSel.appendChild(opt);
+      });
+      if (prevPid && Array.from(provSel.options).some(o => o.value === prevPid)) {
+        provSel.value = prevPid;
+      }
+      const selectedCfg = (cfg.providers || []).find(p => p.id === provSel.value);
+      populateModels(provSel.value, selectedCfg ? selectedCfg.model : "");
+    }
+
+    function updateMetricsFromClean() {
+      const pid = provSel.value;
+      const mid = modelSel.value;
+      const m = estimateTtsMetrics(cleanTa.value, pid, mid, true);
+      backdrop.querySelector("#lpTtsMetChars").textContent = fmtNum(m.chars);
+      backdrop.querySelector("#lpTtsMetWords").textContent = fmtNum(m.words);
+      backdrop.querySelector("#lpTtsMetMax").textContent = fmtNum(m.maxChars);
+      backdrop.querySelector("#lpTtsMetChunks").textContent = fmtNum(m.chunkCount);
+      backdrop.querySelector("#lpTtsMetQuotaTitle").textContent = `Sisa Kuota (${m.quota.periodLabel})`;
+      backdrop.querySelector("#lpTtsMetQuotaLeft").textContent = m.quota.charLimit > 0 ? fmtNum(m.quota.charsLeft) : "∞";
+
+      const pill = backdrop.querySelector("#lpTtsPrepLimitPill");
+      pill.className = "lp-tts-limit-pill " + (m.status === "red" ? "is-red" : (m.status === "yellow" ? "is-yellow" : "is-green"));
+      pill.textContent = m.statusLabel;
+    }
+
+    function runStripToClean() {
+      const pid = provSel.value;
+      let stripped = stripMarkdownForTts(rawTa.value, { keepPauseTags: keepTagsCb.checked });
+      if (typeof window.lpTtsSanitizeTags === "function") {
+        stripped = window.lpTtsSanitizeTags(stripped, pid);
+      }
+      cleanTa.value = stripped;
+      lastPreparedText = stripped;
+      updateMetricsFromClean();
+    }
+
+    function loadParagraphSelectors() {
+      cachedParagraphs = getActivePassageParagraphs();
+      const sSel = backdrop.querySelector("#lpTtsPrepStartP");
+      const eSel = backdrop.querySelector("#lpTtsPrepEndP");
+      const info = backdrop.querySelector("#lpTtsPrepParaInfo");
+      sSel.innerHTML = "";
+      eSel.innerHTML = "";
+      if (!cachedParagraphs.length) {
+        info.textContent = "Belum ada paragraf reader aktif yang terdeteksi — kamu bisa langsung paste teks di kotak Teks Asli di bawah.";
+        const o1 = document.createElement("option");
+        o1.value = "0";
+        o1.textContent = "— Tidak ada passage aktif —";
+        sSel.appendChild(o1);
+        eSel.appendChild(o1.cloneNode(true));
+        return;
+      }
+      info.textContent = `Terdeteksi ${cachedParagraphs.length} paragraf dari passage aktif.`;
+      cachedParagraphs.forEach((p, idx) => {
+        const preview = p.slice(0, 52) + (p.length > 52 ? "…" : "");
+        const o1 = document.createElement("option");
+        o1.value = String(idx);
+        o1.textContent = `P${idx + 1}: ${preview}`;
+        sSel.appendChild(o1);
+        eSel.appendChild(o1.cloneNode(true));
+      });
+      sSel.value = "0";
+      eSel.value = String(cachedParagraphs.length - 1);
+    }
+
+    function setStatus(msg, cls) {
+      statusEl.className = "lp-tts-prep-status" + (cls ? " " + cls : "");
+      statusEl.textContent = msg || "";
+    }
+
+    backdrop.querySelector("#lpTtsPrepClose").addEventListener("click", () => {
+      backdrop.classList.remove("is-open");
+    });
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("is-open");
+    });
+    provSel.addEventListener("change", () => {
+      const cfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+      const selectedCfg = (cfg.providers || []).find(p => p.id === provSel.value);
+      populateModels(provSel.value, selectedCfg ? selectedCfg.model : "");
+      updateMetricsFromClean();
+    });
+    modelSel.addEventListener("change", updateMetricsFromClean);
+    keepTagsCb.addEventListener("change", runStripToClean);
+    rawTa.addEventListener("input", runStripToClean);
+    cleanTa.addEventListener("input", () => {
+      lastPreparedText = cleanTa.value;
+      updateMetricsFromClean();
+    });
+
+    backdrop.querySelector("#lpTtsPrepReloadParas").addEventListener("click", () => {
+      loadParagraphSelectors();
+      setStatus("Daftar paragraf diperbarui dari reader.", "is-ok");
+    });
+    backdrop.querySelector("#lpTtsPrepApplyRange").addEventListener("click", () => {
+      if (!cachedParagraphs.length) {
+        setStatus("Tidak ada paragraf reader yang terdeteksi. Silakan paste teks langsung di kotak Teks Asli.", "is-err");
+        return;
+      }
+      const s = backdrop.querySelector("#lpTtsPrepStartP").value;
+      const e = backdrop.querySelector("#lpTtsPrepEndP").value;
+      const st = backdrop.querySelector("#lpTtsPrepStartTxt").value;
+      const en = backdrop.querySelector("#lpTtsPrepEndTxt").value;
+      rawTa.value = sliceTextByRange(cachedParagraphs, s, e, st, en);
+      runStripToClean();
+      setStatus(`Rentang paragraf P${Number(s) + 1}–P${Number(e) + 1} diterapkan & dibersihkan.`, "is-ok");
+    });
+    backdrop.querySelector("#lpTtsPrepStripOnly").addEventListener("click", () => {
+      runStripToClean();
+      setStatus("Markdown, link, gambar, kode, dan tag HTML tersembunyi sudah dibersihkan.", "is-ok");
+    });
+    backdrop.querySelector("#lpTtsPrepCopyPrompt").addEventListener("click", async () => {
+      const baseText = cleanTa.value.trim() || stripMarkdownForTts(rawTa.value, { keepPauseTags: keepTagsCb.checked });
+      if (!baseText) {
+        setStatus("Isi atau ambil teks terlebih dahulu sebelum menyalin prompt.", "is-err");
+        return;
+      }
+      const built = buildPrepPrompt(baseText, provSel.value, modelSel.value);
+      try {
+        await navigator.clipboard.writeText(built.combined);
+        setStatus("Prompt 'Siap TTS' sudah disalin ke clipboard! Tempel ke AI eksternal, lalu masukkan hasilnya ke kotak preview.", "is-ok");
+      } catch (_) {
+        // Fallback copy
+        const tmp = document.createElement("textarea");
+        tmp.value = built.combined;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+        setStatus("Prompt 'Siap TTS' sudah disalin ke clipboard.", "is-ok");
+      }
+    });
+    backdrop.querySelector("#lpTtsPrepAutoAi").addEventListener("click", async () => {
+      if (typeof window.lpAiAskWithFallback !== "function") {
+        setStatus("Modul AI Endpoint (Teks) belum tersedia.", "is-err");
+        return;
+      }
+      const baseText = cleanTa.value.trim() || stripMarkdownForTts(rawTa.value, { keepPauseTags: keepTagsCb.checked });
+      if (!baseText) {
+        setStatus("Isi atau ambil teks terlebih dahulu.", "is-err");
+        return;
+      }
+      const built = buildPrepPrompt(baseText, provSel.value, modelSel.value);
+      setStatus("⏳ Merapikan teks dengan AI Teks LexiPage (auto-fallback aktif)...", "");
+      const res = await window.lpAiAskWithFallback(built.prompt, built.sys, {
+        maxTokens: Math.min(2500, Math.max(700, Math.ceil(baseText.length * 0.6))),
+        temperature: 0.25,
+        timeoutMs: 45000
+      });
+      if (res && res.ok) {
+        let outTxt = stripMarkdownForTts(res.text, { keepPauseTags: true });
+        if (typeof window.lpTtsSanitizeTags === "function") {
+          outTxt = window.lpTtsSanitizeTags(outTxt, provSel.value);
+        }
+        cleanTa.value = outTxt;
+        lastPreparedText = outTxt;
+        updateMetricsFromClean();
+        const fbNote = res.fallbackFrom && res.fallbackFrom.length
+          ? ` (auto-fallback dari: ${res.fallbackFrom.join(", ")})`
+          : "";
+        setStatus(`✅ Selesai dirapikan oleh ${res.providerName} (${res.model}) dalam ${res.ms} ms${fbNote}.`, "is-ok");
+      } else {
+        setStatus(`❌ Gagal merapikan otomatis: ${(res && res.error) || "Error tidak diketahui"}`, "is-err");
+      }
+    });
+    backdrop.querySelector("#lpTtsPrepCopyClean").addEventListener("click", async () => {
+      if (!cleanTa.value.trim()) {
+        setStatus("Kotak preview masih kosong.", "is-err");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(cleanTa.value);
+        setStatus("Teks bersih sudah disalin ke clipboard.", "is-ok");
+      } catch (_) {
+        cleanTa.select();
+        document.execCommand("copy");
+        setStatus("Teks bersih sudah disalin.", "is-ok");
+      }
+    });
+    backdrop.querySelector("#lpTtsPrepSaveReady").addEventListener("click", () => {
+      lastPreparedText = cleanTa.value.trim();
+      setStatus(`Teks siap TTS (${fmtNum(lastPreparedText.length)} karakter) tersimpan di memori sesi untuk Sesi 3.`, "is-ok");
+    });
+
+    backdrop._syncOpen = function (initialText) {
+      populateProviders();
+      loadParagraphSelectors();
+      if (typeof initialText === "string" && initialText.trim()) {
+        rawTa.value = initialText;
+        runStripToClean();
+      } else if (!rawTa.value.trim() && cachedParagraphs.length) {
+        rawTa.value = cachedParagraphs.join("\n\n");
+        runStripToClean();
+      } else {
+        updateMetricsFromClean();
+      }
+      setStatus("", "");
+    };
+
+    return backdrop;
+  }
+
+  function openPrepModal(initialText) {
+    const backdrop = ensurePrepModal();
+    backdrop._syncOpen(initialText);
+    backdrop.classList.add("is-open");
+  }
+
+  // Expose Sesi 2 API globally for Sesi 3 & Sesi 4
+  window.lpTtsStripMarkdown = stripMarkdownForTts;
+  window.lpTtsChunkText = chunkTextForTts;
+  window.lpTtsEstimateMetrics = estimateTtsMetrics;
+  window.lpTtsBuildPrepPrompt = buildPrepPrompt;
+  window.lpTtsGetActiveParagraphs = getActivePassageParagraphs;
+  window.lpTtsOpenPrepModal = openPrepModal;
+  window.lpTtsGetPreparedText = function () { return lastPreparedText; };
+
+  // Add a compact test button inside the AI TTS & Voices card header (does not touch reader/player yet)
+  function injectPrepTestButton() {
+    const head = document.querySelector("#lpTtsSettingsCard .lp-tts-card-head");
+    if (!head || document.getElementById("lpTtsOpenPrepBtn")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "lpTtsOpenPrepBtn";
+    btn.className = "btn btn-xs btn-primary";
+    btn.textContent = "🧹 Siap TTS (Prep)";
+    btn.title = "Buka pembersih Markdown, selector rentang passage & auto-prompt TTS";
+    btn.addEventListener("click", () => openPrepModal());
+    head.appendChild(btn);
+  }
+
+  // Hook safely into lpTtsRefreshPanel
+  const origRefresh = window.lpTtsRefreshPanel;
+  window.lpTtsRefreshPanel = function () {
+    if (typeof origRefresh === "function") origRefresh();
+    injectPrepTestButton();
+  };
+
+  function initPrep() {
+    injectPrepTestButton();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPrep, { once: true });
+  } else {
+    initPrep();
+  }
+})();
+</script>
+
+
+<style id="lpTtsGenStyle">
+  .lp-tts-gen-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .lp-tts-gen-backdrop.is-open { display: flex; }
+  .lp-tts-gen-modal {
+    width: min(760px, 100%);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid rgba(16, 185, 129, 0.36);
+    background: var(--bg-panel, #1e1e2e);
+    color: var(--text, #f1f5f9);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.52);
+    overflow: hidden;
+  }
+  .lp-tts-gen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .lp-tts-gen-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lp-tts-gen-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .lp-tts-gen-step {
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: rgba(15, 23, 42, 0.26);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lp-tts-gen-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .lp-tts-gen-grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+  }
+  .lp-tts-gen-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.82;
+    margin-bottom: 3px;
+  }
+  .lp-tts-gen-field select,
+  .lp-tts-gen-field input[type="text"],
+  .lp-tts-gen-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px;
+    font-size: 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    background: var(--bg-panel, rgba(15, 23, 42, 0.6));
+    color: inherit;
+    font-family: inherit;
+  }
+  .lp-tts-gen-field textarea {
+    resize: vertical;
+    min-height: 92px;
+    line-height: 1.5;
+  }
+  .lp-tts-gen-field input[type="range"] {
+    width: 100%;
+    accent-color: #10b981;
+  }
+  .lp-tts-gen-progress-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .lp-tts-gen-progress-wrap.is-active { display: flex; }
+  .lp-tts-gen-pbar {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .lp-tts-gen-pfill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    transition: width 0.2s ease;
+  }
+  .lp-tts-gen-pmeta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    opacity: 0.92;
+  }
+  .lp-tts-gen-log {
+    font-size: 11px;
+    opacity: 0.85;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    max-height: 90px;
+    overflow-y: auto;
+  }
+  .lp-tts-gen-result {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .lp-tts-gen-result.is-ready { display: flex; }
+  .lp-tts-gen-result audio {
+    width: 100%;
+    height: 36px;
+  }
+  .lp-tts-gen-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    flex-wrap: wrap;
+  }
+</style>
+
+
+<script id="lpTtsGenScript">
+(function () {
+  function fmtNum(n) { return Number(n || 0).toLocaleString("id-ID"); }
+  function fmtSec(s) {
+    s = Math.max(0, Math.round(s || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m > 0 ? `${m}m ${String(r).padStart(2, "0")}d` : `${r}d`;
+  }
+  function fmtBytes(b) {
+    if (!b) return "0 KB";
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+    return (b / (1024 * 1024)).toFixed(2) + " MB";
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+  function parseWavHeader(bytes) {
+    if (bytes.length < 44) return null;
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const riff = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+    const wave = String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]);
+    if (riff !== "RIFF" || wave !== "WAVE") return null;
+    const numChannels = view.getUint16(22, true);
+    const sampleRate = view.getUint32(24, true);
+    const bitsPerSample = view.getUint16(34, true);
+    // Find 'data' chunk
+    let offset = 12;
+    while (offset + 8 <= bytes.length) {
+      const id = String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
+      const sz = view.getUint32(offset + 4, true);
+      if (id === "data") {
+        return {
+          sampleRate,
+          numChannels,
+          bitsPerSample,
+          pcm: bytes.subarray(offset + 8, Math.min(bytes.length, offset + 8 + sz))
+        };
+      }
+      offset += 8 + sz;
+    }
+    return null;
+  }
+  function buildWavFromPcmChunks(pcmChunks, sampleRate, numChannels, bitsPerSample, pauseMs) {
+    const bytesPerSample = bitsPerSample / 8;
+    const pauseSamples = Math.max(0, Math.round((sampleRate * (pauseMs || 0)) / 1000));
+    const pauseBytes = pauseSamples * numChannels * bytesPerSample;
+    let totalData = 0;
+    pcmChunks.forEach((c, i) => {
+      totalData += c.byteLength;
+      if (i < pcmChunks.length - 1) totalData += pauseBytes;
+    });
+    const out = new Uint8Array(44 + totalData);
+    const v = new DataView(out.buffer);
+    const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) out[off + i] = str.charCodeAt(i); };
+    writeStr(0, "RIFF");
+    v.setUint32(4, 36 + totalData, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); // PCM
+    v.setUint16(22, numChannels, true);
+    v.setUint32(24, sampleRate, true);
+    v.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
+    v.setUint16(32, numChannels * bytesPerSample, true);
+    v.setUint16(34, bitsPerSample, true);
+    writeStr(36, "data");
+    v.setUint32(40, totalData, true);
+    let pos = 44;
+    pcmChunks.forEach((c, i) => {
+      out.set(c, pos);
+      pos += c.byteLength;
+      if (i < pcmChunks.length - 1) pos += pauseBytes; // already zero-filled = silence
+    });
+    return new Blob([out], { type: "audio/wav" });
+  }
+
+  // -------------------------------------------------------------------------
+  // Provider Synthesis Calls (Single Chunk)
+  // -------------------------------------------------------------------------
+  async function synthChunk(providerId, modelId, text, opts, signal) {
+    const apiKey = typeof window.lpTtsResolveApiKey === "function" ? window.lpTtsResolveApiKey(providerId) : "";
+    if (!apiKey) {
+      return { ok: false, noKey: true, error: `API key ${providerId} belum diisi` };
+    }
+    const voice = opts.voice || "";
+    const stylePrompt = (opts.stylePrompt || "").trim();
+    const accent = opts.accent || "";
+    const cleanChunk = typeof window.lpTtsSanitizeTags === "function" ? window.lpTtsSanitizeTags(text, providerId) : text;
+
+    try {
+      if (providerId === "gemini_tts") {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const directive = [];
+        if (accent && accent !== "neutral") directive.push(`Accent: ${accent}.`);
+        if (stylePrompt) directive.push(stylePrompt);
+        const finalText = directive.length ? `${directive.join(" ")}\n\nRead aloud:\n${cleanChunk}` : cleanChunk;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: finalText }] }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName: voice || "Aoede" }
+                }
+              }
+            }
+          }),
+          signal
+        });
+        if (!resp.ok) {
+          const errTxt = (await resp.text().catch(() => "")).slice(0, 160);
+          return { ok: false, is429: resp.status === 429, status: resp.status, error: resp.status === 429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt}` };
+        }
+        const data = await resp.json();
+        const inline = data?.candidates?.[0]?.content?.parts?.find(p => p && p.inlineData && p.inlineData.data)?.inlineData;
+        if (!inline || !inline.data) return { ok: false, error: "Respon audio Gemini kosong" };
+        const pcmBytes = base64ToBytes(inline.data);
+        return { ok: true, kind: "pcm", sampleRate: 24000, numChannels: 1, bitsPerSample: 16, bytes: pcmBytes };
+      }
+
+      if (providerId === "groq_tts") {
+        const finalText = stylePrompt && /^\[.+\]$/.test(stylePrompt) ? `${stylePrompt} ${cleanChunk}` : cleanChunk;
+        const resp = await fetch("https://api.groq.com/openai/v1/audio/speech", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + apiKey
+          },
+          body: JSON.stringify({
+            model: modelId || "canopylabs/orpheus-v1-english",
+            input: finalText,
+            voice: voice || "autumn",
+            response_format: "wav"
+          }),
+          signal
+        });
+        if (!resp.ok) {
+          const errTxt = (await resp.text().catch(() => "")).slice(0, 160);
+          return { ok: false, is429: resp.status === 429, status: resp.status, error: resp.status === 429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt}` };
+        }
+        const arr = new Uint8Array(await resp.arrayBuffer());
+        const wav = parseWavHeader(arr);
+        if (wav) {
+          return { ok: true, kind: "pcm", sampleRate: wav.sampleRate, numChannels: wav.numChannels, bitsPerSample: wav.bitsPerSample, bytes: wav.pcm };
+        }
+        return { ok: true, kind: "raw", mime: "audio/wav", bytes: arr };
+      }
+
+      if (providerId === "deepgram_tts") {
+        const chosenModel = voice && voice.startsWith("aura-") ? voice : (modelId || "aura-2-thalia-en");
+        const url = `https://api.deepgram.com/v1/speak?model=${encodeURIComponent(chosenModel)}&encoding=mp3`;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Token " + apiKey
+          },
+          body: JSON.stringify({ text: cleanChunk }),
+          signal
+        });
+        if (!resp.ok) {
+          const errTxt = (await resp.text().catch(() => "")).slice(0, 160);
+          return { ok: false, is429: resp.status === 429, status: resp.status, error: resp.status === 429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt}` };
+        }
+        const arr = new Uint8Array(await resp.arrayBuffer());
+        return { ok: true, kind: "mp3", mime: "audio/mpeg", bytes: arr };
+      }
+
+      if (providerId === "speechify_tts") {
+        const resp = await fetch("https://api.sws.speechify.com/v1/audio/speech", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + apiKey
+          },
+          body: JSON.stringify({
+            input: cleanChunk,
+            voice_id: voice || "henry",
+            audio_format: "mp3",
+            model: modelId || "simba-3.5"
+          }),
+          signal
+        });
+        if (!resp.ok) {
+          const errTxt = (await resp.text().catch(() => "")).slice(0, 160);
+          return { ok: false, is429: resp.status === 429, status: resp.status, error: resp.status === 429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt}` };
+        }
+        const ct = resp.headers.get("content-type") || "";
+        if (ct.includes("application/json")) {
+          const data = await resp.json();
+          if (data && data.audio_data) {
+            return { ok: true, kind: "mp3", mime: "audio/mpeg", bytes: base64ToBytes(data.audio_data) };
+          }
+          return { ok: false, error: "Respon JSON Speechify tidak memuat audio_data" };
+        }
+        const arr = new Uint8Array(await resp.arrayBuffer());
+        return { ok: true, kind: "mp3", mime: "audio/mpeg", bytes: arr };
+      }
+
+      return { ok: false, error: `Provider tidak dikenal: ${providerId}` };
+    } catch (e) {
+      if (e && e.name === "AbortError") return { ok: false, aborted: true, error: "Dibatalkan oleh pengguna" };
+      return { ok: false, error: String((e && e.message) || e) };
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // High-level Generator Engine (Multi-Chunk + Auto-Fallback + Progress/ETA)
+  // -------------------------------------------------------------------------
+  async function generateAudio(rawText, opts) {
+    opts = opts || {};
+    const onProgress = typeof opts.onProgress === "function" ? opts.onProgress : () => {};
+    const signal = opts.signal;
+    const cfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+
+    const candidates = opts.autoFallback
+      ? (cfg.providers || []).filter(p => p.enabled)
+      : [(cfg.providers || []).find(p => p.id === opts.providerId)].filter(Boolean);
+
+    if (!candidates.length) {
+      return { ok: false, error: "Belum ada provider TTS yang aktif. Buka Settings → AI Endpoint → AI TTS & Voices." };
+    }
+
+    const baseText = opts.alreadyClean
+      ? String(rawText || "").trim()
+      : (typeof window.lpTtsStripMarkdown === "function" ? window.lpTtsStripMarkdown(rawText, { keepPauseTags: true }) : String(rawText || "").trim());
+
+    if (!baseText) return { ok: false, error: "Teks kosong — tidak ada yang bisa diubah menjadi audio." };
+
+    const errors = [];
+    for (let pi = 0; pi < candidates.length; pi++) {
+      const pCfg = candidates[pi];
+      const pid = pCfg.id;
+      const mid = (!opts.autoFallback && opts.modelId) ? opts.modelId : pCfg.model;
+      const adapter = window.lpTtsAdapters && window.lpTtsAdapters[pid];
+      if (!adapter) continue;
+
+      const apiKey = typeof window.lpTtsResolveApiKey === "function" ? window.lpTtsResolveApiKey(pid) : "";
+      if (!apiKey) {
+        errors.push(`${adapter.name}: belum ada API key`);
+        continue;
+      }
+
+      const maxChars = (adapter.models.find(m => m.id === mid) || adapter).maxChars || 1000;
+      const chunks = typeof window.lpTtsChunkText === "function"
+        ? window.lpTtsChunkText(baseText, maxChars)
+        : [baseText];
+
+      const voice = (!opts.autoFallback && opts.voice) ? opts.voice : pCfg.voice;
+      const accent = (!opts.autoFallback && opts.accent) ? opts.accent : pCfg.accent;
+      const stylePrompt = opts.stylePrompt || "";
+      const pauseMs = Number(opts.pauseMs) || 300;
+
+      const results = [];
+      let failed = false;
+      const tStart = Date.now();
+
+      for (let ci = 0; ci < chunks.length; ci++) {
+        if (signal && signal.aborted) {
+          return { ok: false, aborted: true, error: "Proses dibatalkan." };
+        }
+        const elapsed = (Date.now() - tStart) / 1000;
+        const avgPerChunk = ci > 0 ? elapsed / ci : 0;
+        const eta = ci > 0 ? avgPerChunk * (chunks.length - ci) : null;
+        onProgress({
+          providerName: adapter.name,
+          modelId: mid,
+          chunkIdx: ci + 1,
+          chunkTotal: chunks.length,
+          pct: Math.round((ci / chunks.length) * 100),
+          elapsedSec: elapsed,
+          etaSec: eta,
+          message: `Membuat audio chunk ${ci + 1}/${chunks.length} via ${adapter.name}...`
+        });
+
+        const res = await synthChunk(pid, mid, chunks[ci], { voice, accent, stylePrompt }, signal);
+        if (res.aborted) return { ok: false, aborted: true, error: "Proses dibatalkan." };
+        if (!res.ok) {
+          if (res.is429 && typeof window.lpTtsRecordUsage === "function") {
+            window.lpTtsRecordUsage(pid, mid, 0, true);
+          }
+          errors.push(`${adapter.name} (${mid}) chunk ${ci + 1}: ${res.error}`);
+          failed = true;
+          break;
+        }
+        if (typeof window.lpTtsRecordUsage === "function") {
+          window.lpTtsRecordUsage(pid, mid, chunks[ci].length, false);
+        }
+        results.push(res);
+      }
+
+      if (failed || !results.length) continue;
+
+      onProgress({
+        providerName: adapter.name,
+        modelId: mid,
+        chunkIdx: chunks.length,
+        chunkTotal: chunks.length,
+        pct: 100,
+        elapsedSec: (Date.now() - tStart) / 1000,
+        etaSec: 0,
+        message: "Menggabungkan potongan audio..."
+      });
+
+      let blob;
+      let ext = "wav";
+      if (results[0].kind === "pcm") {
+        blob = buildWavFromPcmChunks(
+          results.map(r => r.bytes),
+          results[0].sampleRate || 24000,
+          results[0].numChannels || 1,
+          results[0].bitsPerSample || 16,
+          pauseMs
+        );
+        ext = "wav";
+      } else if (results[0].kind === "mp3") {
+        blob = new Blob(results.map(r => r.bytes), { type: "audio/mpeg" });
+        ext = "mp3";
+      } else {
+        blob = new Blob(results.map(r => r.bytes), { type: results[0].mime || "audio/wav" });
+        ext = "wav";
+      }
+
+      return {
+        ok: true,
+        blob,
+        mime: blob.type,
+        ext,
+        providerId: pid,
+        providerName: adapter.name,
+        modelId: mid,
+        voice,
+        accent,
+        chars: baseText.length,
+        chunks: chunks.length,
+        elapsedSec: (Date.now() - tStart) / 1000,
+        fallbackFrom: errors.slice()
+      };
+    }
+
+    return {
+      ok: false,
+      error: "Semua provider TTS gagal:\n• " + errors.join("\n• ")
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // Top-Down Personalization Generator Modal UI
+  // -------------------------------------------------------------------------
+  let lastResultBlob = null;
+  let lastResultMeta = null;
+  let lastObjectUrl = "";
+  let activeAbort = null;
+  let activeOnReady = null;
+
+  function ensureGenModal() {
+    let backdrop = document.getElementById("lpTtsGenBackdrop");
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement("div");
+    backdrop.id = "lpTtsGenBackdrop";
+    backdrop.className = "lp-tts-gen-backdrop";
+    backdrop.innerHTML = `
+      <div class="lp-tts-gen-modal" role="dialog" aria-modal="true" aria-label="AI TTS Generator">
+        <div class="lp-tts-gen-head">
+          <div class="lp-tts-gen-title">🎙️ AI TTS Generator — Top-Down Settings</div>
+          <button type="button" class="btn btn-xs" id="lpTtsGenClose">Tutup</button>
+        </div>
+
+        <div class="lp-tts-gen-body">
+          <!-- 1. Sumber Teks -->
+          <div class="lp-tts-gen-step">
+            <div class="lp-tts-gen-step-head">
+              <span>1. Sumber Teks</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-xs" id="lpTtsGenFromReader">↻ Dari Passage Aktif</button>
+                <button type="button" class="btn btn-xs" id="lpTtsGenOpenPrep">🧹 Rapikan via Prep (Sesi 2)</button>
+                <span class="lp-tts-limit-pill is-green" id="lpTtsGenLimitPill">Aman</span>
+              </div>
+            </div>
+            <div class="lp-tts-gen-field">
+              <textarea id="lpTtsGenText" placeholder="Teks bersih siap dibaca TTS..."></textarea>
+            </div>
+            <div id="lpTtsGenStats" style="font-size:11px;opacity:.82;">0 karakter · 0 kata · 0 chunk</div>
+          </div>
+
+          <!-- 2. Provider & Model -->
+          <div class="lp-tts-gen-step">
+            <div class="lp-tts-gen-step-head">
+              <span>2. Provider & Model</span>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:11.5px;cursor:pointer;">
+                <input type="checkbox" id="lpTtsGenAutoFb" />
+                <span>Mode Auto-Fallback (ikuti urutan prioritas aktif di Settings)</span>
+              </label>
+            </div>
+            <div class="lp-tts-gen-grid2">
+              <div class="lp-tts-gen-field">
+                <label>Provider</label>
+                <select id="lpTtsGenProvider"></select>
+              </div>
+              <div class="lp-tts-gen-field">
+                <label>Model</label>
+                <select id="lpTtsGenModel"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Karakter / Suara -->
+          <div class="lp-tts-gen-step">
+            <div class="lp-tts-gen-step-head"><span>3. Karakter / Suara</span></div>
+            <div class="lp-tts-gen-field">
+              <select id="lpTtsGenVoice"></select>
+            </div>
+          </div>
+
+          <!-- 4. Aksen, Gaya/Tone, Speed & Jeda -->
+          <div class="lp-tts-gen-step">
+            <div class="lp-tts-gen-step-head"><span>4. Aksen, Gaya / Tone & Kontrol Playback</span></div>
+            <div class="lp-tts-gen-grid2">
+              <div class="lp-tts-gen-field">
+                <label>Aksen</label>
+                <select id="lpTtsGenAccent"></select>
+              </div>
+              <div class="lp-tts-gen-field">
+                <label>Preset Gaya / Tone</label>
+                <select id="lpTtsGenStylePreset"></select>
+              </div>
+            </div>
+            <div class="lp-tts-gen-field">
+              <label>Instruksi Gaya Custom (opsional — aktif untuk model yang mendukung style)</label>
+              <input type="text" id="lpTtsGenStyleCustom" placeholder="cth: Read warmly like a documentary narrator with calm pacing." />
+            </div>
+            <div class="lp-tts-gen-grid2">
+              <div class="lp-tts-gen-field">
+                <label>Kecepatan Preview Playback: <strong id="lpTtsGenSpeedVal">1.00×</strong></label>
+                <input type="range" id="lpTtsGenSpeed" min="0.75" max="1.35" step="0.05" value="1.00" />
+              </div>
+              <div class="lp-tts-gen-field">
+                <label>Jeda Antar Chunk/Paragraf (WAV): <strong id="lpTtsGenPauseVal">350 ms</strong></label>
+                <input type="range" id="lpTtsGenPause" min="0" max="1000" step="50" value="350" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress & ETA -->
+          <div class="lp-tts-gen-progress-wrap" id="lpTtsGenProgressWrap">
+            <div class="lp-tts-gen-pbar"><div class="lp-tts-gen-pfill" id="lpTtsGenPfill"></div></div>
+            <div class="lp-tts-gen-pmeta">
+              <span id="lpTtsGenPmsg">Menyiapkan...</span>
+              <span id="lpTtsGenPeta">Berjalan: 0d · ETA: —</span>
+            </div>
+            <div class="lp-tts-gen-log" id="lpTtsGenLog"></div>
+          </div>
+
+          <!-- Audio Result Preview -->
+          <div class="lp-tts-gen-result" id="lpTtsGenResult">
+            <div style="font-size:12px;font-weight:700;" id="lpTtsGenResultTitle">✅ Audio siap diputar!</div>
+            <audio id="lpTtsGenAudio" controls></audio>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-xs btn-primary" id="lpTtsGenDownload">⬇ Unduh Audio</button>
+              <button type="button" class="btn btn-xs" id="lpTtsGenUseResult" style="display:none;">➕ Pasang ke Target</button>
+              <span id="lpTtsGenResultMeta" style="font-size:11px;opacity:.82;"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-tts-gen-foot">
+          <span style="font-size:11px;opacity:.75;">Audio & kuota otomatis dicatat ke LexiPageAiDB lokal.</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-xs" id="lpTtsGenCancel" style="display:none;">⏹ Batalkan</button>
+            <button type="button" class="btn btn-xs btn-primary" id="lpTtsGenStart">🎙️ Generate Audio</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const textTa = backdrop.querySelector("#lpTtsGenText");
+    const autoFbCb = backdrop.querySelector("#lpTtsGenAutoFb");
+    const provSel = backdrop.querySelector("#lpTtsGenProvider");
+    const modelSel = backdrop.querySelector("#lpTtsGenModel");
+    const voiceSel = backdrop.querySelector("#lpTtsGenVoice");
+    const accentSel = backdrop.querySelector("#lpTtsGenAccent");
+    const stylePresetSel = backdrop.querySelector("#lpTtsGenStylePreset");
+    const styleCustomInp = backdrop.querySelector("#lpTtsGenStyleCustom");
+    const speedInp = backdrop.querySelector("#lpTtsGenSpeed");
+    const pauseInp = backdrop.querySelector("#lpTtsGenPause");
+    const pWrap = backdrop.querySelector("#lpTtsGenProgressWrap");
+    const pFill = backdrop.querySelector("#lpTtsGenPfill");
+    const pMsg = backdrop.querySelector("#lpTtsGenPmsg");
+    const pEta = backdrop.querySelector("#lpTtsGenPeta");
+    const pLog = backdrop.querySelector("#lpTtsGenLog");
+    const resBox = backdrop.querySelector("#lpTtsGenResult");
+    const audioEl = backdrop.querySelector("#lpTtsGenAudio");
+    const startBtn = backdrop.querySelector("#lpTtsGenStart");
+    const cancelBtn = backdrop.querySelector("#lpTtsGenCancel");
+    const useBtn = backdrop.querySelector("#lpTtsGenUseResult");
+
+    function populateProviderChildren(pid, cfgItem) {
+      const adapter = window.lpTtsAdapters && window.lpTtsAdapters[pid];
+      modelSel.innerHTML = "";
+      voiceSel.innerHTML = "";
+      accentSel.innerHTML = "";
+      stylePresetSel.innerHTML = "";
+      if (!adapter) return;
+
+      adapter.models.forEach(m => {
+        const o = document.createElement("option");
+        o.value = m.id;
+        o.textContent = m.label;
+        if (cfgItem && cfgItem.model === m.id) o.selected = true;
+        modelSel.appendChild(o);
+      });
+      adapter.voices.forEach(v => {
+        const o = document.createElement("option");
+        o.value = v.id;
+        o.textContent = v.label;
+        if (cfgItem && cfgItem.voice === v.id) o.selected = true;
+        voiceSel.appendChild(o);
+      });
+      adapter.accents.forEach(a => {
+        const o = document.createElement("option");
+        o.value = a.id;
+        o.textContent = a.label;
+        if (cfgItem && cfgItem.accent === a.id) o.selected = true;
+        accentSel.appendChild(o);
+      });
+      (adapter.stylePresets || []).forEach(s => {
+        const o = document.createElement("option");
+        o.value = s.prompt;
+        o.textContent = s.label;
+        stylePresetSel.appendChild(o);
+      });
+      styleCustomInp.disabled = !adapter.supportsStyle && adapter.tagSyntax !== "bracket_direction";
+    }
+
+    function populateProviders() {
+      const cfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+      const prev = provSel.value;
+      provSel.innerHTML = "";
+      (cfg.providers || []).forEach(p => {
+        const adapter = window.lpTtsAdapters && window.lpTtsAdapters[p.id];
+        if (!adapter) return;
+        const o = document.createElement("option");
+        o.value = p.id;
+        o.textContent = `${adapter.name}${p.enabled ? " (Aktif)" : ""}`;
+        provSel.appendChild(o);
+      });
+      if (prev && Array.from(provSel.options).some(o => o.value === prev)) provSel.value = prev;
+      const cfgItem = (cfg.providers || []).find(p => p.id === provSel.value);
+      populateProviderChildren(provSel.value, cfgItem);
+    }
+
+    function updateStats() {
+      const pid = provSel.value;
+      const mid = modelSel.value;
+      if (typeof window.lpTtsEstimateMetrics === "function") {
+        const m = window.lpTtsEstimateMetrics(textTa.value, pid, mid, false);
+        backdrop.querySelector("#lpTtsGenStats").textContent =
+          `${fmtNum(m.chars)} karakter bersih · ${fmtNum(m.words)} kata · ${fmtNum(m.chunkCount)} chunk (maks ${fmtNum(m.maxChars)}/req) · Sisa kuota: ${m.quota.charLimit > 0 ? fmtNum(m.quota.charsLeft) : "∞"}`;
+        const pill = backdrop.querySelector("#lpTtsGenLimitPill");
+        pill.className = "lp-tts-limit-pill " + (m.status === "red" ? "is-red" : (m.status === "yellow" ? "is-yellow" : "is-green"));
+        pill.textContent = m.statusLabel;
+      }
+    }
+
+    backdrop.querySelector("#lpTtsGenClose").addEventListener("click", () => {
+      if (activeAbort) activeAbort.abort();
+      backdrop.classList.remove("is-open");
+    });
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) {
+        if (activeAbort) activeAbort.abort();
+        backdrop.classList.remove("is-open");
+      }
+    });
+    provSel.addEventListener("change", () => {
+      const cfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+      populateProviderChildren(provSel.value, (cfg.providers || []).find(p => p.id === provSel.value));
+      updateStats();
+    });
+    modelSel.addEventListener("change", updateStats);
+    textTa.addEventListener("input", updateStats);
+    autoFbCb.addEventListener("change", () => {
+      const dis = autoFbCb.checked;
+      provSel.disabled = dis;
+      modelSel.disabled = dis;
+    });
+    speedInp.addEventListener("input", () => {
+      const v = Number(speedInp.value || 1);
+      backdrop.querySelector("#lpTtsGenSpeedVal").textContent = v.toFixed(2) + "×";
+      if (audioEl) audioEl.playbackRate = v;
+    });
+    pauseInp.addEventListener("input", () => {
+      backdrop.querySelector("#lpTtsGenPauseVal").textContent = pauseInp.value + " ms";
+    });
+    stylePresetSel.addEventListener("change", () => {
+      if (stylePresetSel.value && !styleCustomInp.value.trim()) {
+        styleCustomInp.value = stylePresetSel.value;
+      }
+    });
+    backdrop.querySelector("#lpTtsGenFromReader").addEventListener("click", () => {
+      if (typeof window.lpTtsGetActiveParagraphs === "function") {
+        const paras = window.lpTtsGetActiveParagraphs();
+        if (paras.length) {
+          textTa.value = paras.join("\n\n");
+          updateStats();
+        }
+      }
+    });
+    backdrop.querySelector("#lpTtsGenOpenPrep").addEventListener("click", () => {
+      if (typeof window.lpTtsOpenPrepModal === "function") {
+        window.lpTtsOpenPrepModal(textTa.value);
+      }
+    });
+    cancelBtn.addEventListener("click", () => {
+      if (activeAbort) activeAbort.abort();
+    });
+    backdrop.querySelector("#lpTtsGenDownload").addEventListener("click", () => {
+      if (!lastResultBlob || !lastResultMeta) return;
+      const a = document.createElement("a");
+      const url = URL.createObjectURL(lastResultBlob);
+      a.href = url;
+      a.download = `lexipage-tts-${lastResultMeta.providerId}-${Date.now()}.${lastResultMeta.ext || "wav"}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
+    useBtn.addEventListener("click", () => {
+      if (typeof activeOnReady === "function" && lastResultBlob && lastResultMeta) {
+        activeOnReady(lastResultBlob, lastResultMeta);
+        backdrop.classList.remove("is-open");
+      }
+    });
+
+    startBtn.addEventListener("click", async () => {
+      const txt = textTa.value.trim();
+      if (!txt) {
+        pWrap.classList.add("is-active");
+        pFill.style.width = "0%";
+        pMsg.textContent = "Teks masih kosong.";
+        pEta.textContent = "";
+        return;
+      }
+      activeAbort = new AbortController();
+      startBtn.disabled = true;
+      cancelBtn.style.display = "inline-flex";
+      pWrap.classList.add("is-active");
+      resBox.classList.remove("is-ready");
+      pLog.textContent = "";
+      pFill.style.width = "0%";
+      pMsg.textContent = "Memulai...";
+      pEta.textContent = "Berjalan: 0d · ETA: menghitung...";
+
+      const stylePrompt = (styleCustomInp.value || stylePresetSel.value || "").trim();
+      const res = await generateAudio(txt, {
+        autoFallback: autoFbCb.checked,
+        providerId: provSel.value,
+        modelId: modelSel.value,
+        voice: voiceSel.value,
+        accent: accentSel.value,
+        stylePrompt,
+        pauseMs: Number(pauseInp.value) || 350,
+        signal: activeAbort.signal,
+        onProgress: (info) => {
+          pFill.style.width = Math.min(100, info.pct) + "%";
+          pMsg.textContent = info.message;
+          pEta.textContent = `Berjalan: ${fmtSec(info.elapsedSec)} · ETA: ${info.etaSec === null ? "menghitung..." : fmtSec(info.etaSec)}`;
+        }
+      });
+
+      startBtn.disabled = false;
+      cancelBtn.style.display = "none";
+      activeAbort = null;
+
+      if (!res.ok) {
+        pMsg.textContent = res.aborted ? "⏹ Dibatalkan." : "❌ Gagal membuat audio.";
+        pLog.textContent = res.error || "";
+        return;
+      }
+
+      pFill.style.width = "100%";
+      pMsg.textContent = `✅ Selesai dalam ${fmtSec(res.elapsedSec)} (${res.chunks} chunk)`;
+      pEta.textContent = `Provider: ${res.providerName} (${res.modelId})`;
+      if (res.fallbackFrom && res.fallbackFrom.length) {
+        pLog.textContent = "Auto-fallback dari:\n• " + res.fallbackFrom.join("\n• ");
+      }
+
+      lastResultBlob = res.blob;
+      lastResultMeta = res;
+      if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+      lastObjectUrl = URL.createObjectURL(res.blob);
+      audioEl.src = lastObjectUrl;
+      audioEl.playbackRate = Number(speedInp.value || 1);
+      backdrop.querySelector("#lpTtsGenResultTitle").textContent = `✅ Audio siap (${res.providerName} · ${res.ext.toUpperCase()})`;
+      backdrop.querySelector("#lpTtsGenResultMeta").textContent = `${fmtBytes(res.blob.size)} · ${fmtNum(res.chars)} kar · ${res.chunks} chunk`;
+      useBtn.style.display = typeof activeOnReady === "function" ? "inline-flex" : "none";
+      resBox.classList.add("is-ready");
+      updateStats();
+    });
+
+    backdrop._syncOpen = function (opts) {
+      opts = opts || {};
+      activeOnReady = typeof opts.onReady === "function" ? opts.onReady : null;
+      useBtn.textContent = opts.useLabel || "➕ Pasang ke Target";
+      populateProviders();
+      if (typeof opts.text === "string" && opts.text.trim()) {
+        textTa.value = opts.text;
+      } else if (typeof window.lpTtsGetPreparedText === "function" && window.lpTtsGetPreparedText()) {
+        textTa.value = window.lpTtsGetPreparedText();
+      } else if (!textTa.value.trim() && typeof window.lpTtsGetActiveParagraphs === "function") {
+        const paras = window.lpTtsGetActiveParagraphs();
+        if (paras.length) textTa.value = paras.join("\n\n");
+      }
+      autoFbCb.checked = !!opts.autoFallback;
+      provSel.disabled = autoFbCb.checked;
+      modelSel.disabled = autoFbCb.checked;
+      useBtn.style.display = (activeOnReady && lastResultBlob) ? "inline-flex" : "none";
+      updateStats();
+    };
+
+    return backdrop;
+  }
+
+  function openGeneratorModal(opts) {
+    const backdrop = ensureGenModal();
+    backdrop._syncOpen(opts);
+    backdrop.classList.add("is-open");
+  }
+
+  window.lpTtsGenerateAudio = generateAudio;
+  window.lpTtsOpenGeneratorModal = openGeneratorModal;
+
+  // Add quick access buttons in Settings card & Prep modal footer
+  function injectGenButtons() {
+    const head = document.querySelector("#lpTtsSettingsCard .lp-tts-card-head");
+    if (head && !document.getElementById("lpTtsOpenGenBtn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "lpTtsOpenGenBtn";
+      btn.className = "btn btn-xs btn-primary";
+      btn.textContent = "🎙️ Generate Audio";
+      btn.title = "Buka Modal AI TTS Generator";
+      btn.addEventListener("click", () => openGeneratorModal());
+      head.appendChild(btn);
+    }
+    const prepFoot = document.querySelector("#lpTtsPrepBackdrop .lp-tts-prep-foot .lp-tts-prep-actions");
+    if (prepFoot && !document.getElementById("lpTtsPrepSendToGenBtn")) {
+      const btn2 = document.createElement("button");
+      btn2.type = "button";
+      btn2.id = "lpTtsPrepSendToGenBtn";
+      btn2.className = "btn btn-xs btn-primary";
+      btn2.textContent = "🎙️ Lanjut Generate Audio →";
+      btn2.addEventListener("click", () => {
+        const cleanVal = document.getElementById("lpTtsPrepClean")?.value || "";
+        const prep = document.getElementById("lpTtsPrepBackdrop");
+        if (prep) prep.classList.remove("is-open");
+        openGeneratorModal({ text: cleanVal });
+      });
+      prepFoot.appendChild(btn2);
+    }
+  }
+
+  const prevRefresh = window.lpTtsRefreshPanel;
+  window.lpTtsRefreshPanel = function () {
+    if (typeof prevRefresh === "function") prevRefresh();
+    injectGenButtons();
+  };
+
+  const prevOpenPrep = window.lpTtsOpenPrepModal;
+  if (typeof prevOpenPrep === "function") {
+    window.lpTtsOpenPrepModal = function (t) {
+      prevOpenPrep(t);
+      injectGenButtons();
+    };
+  }
+
+  function initGen() {
+    injectGenButtons();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGen, { once: true });
+  } else {
+    initGen();
+  }
+})();
+</script>
+
+
+<script id="lpTtsWiringScript">
+(function () {
+  function sanitizeFilename(s) {
+    return String(s || "ai-tts")
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40) || "ai-tts";
+  }
+
+  function attachBlobToFileInput(inputEl, blob, filename) {
+    if (!inputEl || !blob) return false;
+    try {
+      const file = new File([blob], filename, { type: blob.type || "audio/wav" });
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      inputEl.files = dt.files;
+      inputEl.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    } catch (e) {
+      console.warn("LexiPage AI TTS attach failed:", e);
+      return false;
+    }
+  }
+
+  function getImportDraftText() {
+    // Support common editor/textarea selectors in Import modal without touching existing code
+    const modal = document.getElementById("modalImport");
+    if (modal) {
+      const ta = modal.querySelector("textarea#importText, textarea#importBody, textarea#importContent, textarea[data-role='import-body'], textarea");
+      if (ta && ta.value && ta.value.trim()) return ta.value.trim();
+    }
+    return "";
+  }
+
+  function wireAllTtsTriggers() {
+    // 1) Passage Reader Top Strip (#readerAudioTopStrip)
+    const strip = document.getElementById("readerAudioTopStrip");
+    if (strip) {
+      if (!document.getElementById("btnTopPrepTts")) {
+        const bPrep = document.createElement("button");
+        bPrep.type = "button";
+        bPrep.id = "btnTopPrepTts";
+        bPrep.className = "btn-audio-tab";
+        bPrep.textContent = "🧹 Siap TTS";
+        bPrep.title = "Bersihkan Markdown, pilih rentang paragraf & siapkan teks untuk TTS";
+        bPrep.addEventListener("click", () => {
+          if (typeof window.lpTtsOpenPrepModal === "function") {
+            window.lpTtsOpenPrepModal();
+          }
+        });
+        strip.appendChild(bPrep);
+      }
+      if (!document.getElementById("btnTopAiTts")) {
+        const bGen = document.createElement("button");
+        bGen.type = "button";
+        bGen.id = "btnTopAiTts";
+        bGen.className = "btn-audio-tab";
+        bGen.textContent = "🎙️ AI TTS";
+        bGen.title = "Generate audio alami dari passage aktif & simpan ke Multi-Audio";
+        bGen.addEventListener("click", () => {
+          if (typeof window.lpTtsOpenGeneratorModal !== "function") return;
+          window.lpTtsOpenGeneratorModal({
+            useLabel: "➕ Simpan ke Multi-Audio Passage",
+            onReady: (blob, meta) => {
+              const maInput = document.getElementById("maFileInput");
+              const fname = `ai-tts-${sanitizeFilename(meta.providerId)}-${Date.now()}.${meta.ext || "wav"}`;
+              if (attachBlobToFileInput(maInput, blob, fname)) return;
+              // Fallback: download if file input is unavailable
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = fname;
+              a.click();
+            }
+          });
+        });
+        strip.appendChild(bGen);
+      }
+    }
+
+    // 2) Import Modal — Single Audio (next to #importAudioFile)
+    const impSingleInp = document.getElementById("importAudioFile");
+    if (impSingleInp && !document.getElementById("btnImportSingleAiTts")) {
+      const container = impSingleInp.closest(".img-actions");
+      if (container) {
+        const bSingle = document.createElement("button");
+        bSingle.type = "button";
+        bSingle.id = "btnImportSingleAiTts";
+        bSingle.className = "btn btn-xs btn-primary";
+        bSingle.textContent = "🎙️ AI TTS";
+        bSingle.title = "Generate audio tunggal langsung dari teks di form Import";
+        bSingle.addEventListener("click", () => {
+          if (typeof window.lpTtsOpenGeneratorModal !== "function") return;
+          const draft = getImportDraftText();
+          window.lpTtsOpenGeneratorModal({
+            text: draft,
+            useLabel: "➕ Pasang sebagai Audio Utama",
+            onReady: (blob, meta) => {
+              const fname = `import-ai-tts-${sanitizeFilename(meta.providerId)}.${meta.ext || "wav"}`;
+              attachBlobToFileInput(impSingleInp, blob, fname);
+            }
+          });
+        });
+        container.appendChild(bSingle);
+      }
+    }
+
+    // 3) Import Modal — Multi-Audio (inside #importMultiAudioWrap .imp-ma-head)
+    const impMaInp = document.getElementById("importMultiAudioFile");
+    const impMaHead = document.querySelector("#importMultiAudioWrap .imp-ma-head");
+    if (impMaInp && impMaHead && !document.getElementById("btnImportMultiAiTts")) {
+      let btnWrap = impMaHead.querySelector(".lp-imp-ma-btns");
+      if (!btnWrap) {
+        const existingLbl = impMaHead.querySelector("label");
+        if (existingLbl) {
+          btnWrap = document.createElement("span");
+          btnWrap.className = "lp-imp-ma-btns";
+          btnWrap.style.cssText = "display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap;";
+          impMaHead.insertBefore(btnWrap, existingLbl);
+          btnWrap.appendChild(existingLbl);
+        }
+      }
+      const bMa = document.createElement("button");
+      bMa.type = "button";
+      bMa.id = "btnImportMultiAiTts";
+      bMa.className = "btn btn-xs";
+      bMa.textContent = "🎙️ AI TTS";
+      bMa.title = "Generate part audio AI TTS untuk tab Import ini";
+      bMa.addEventListener("click", () => {
+        if (typeof window.lpTtsOpenGeneratorModal !== "function") return;
+        const draft = getImportDraftText();
+        window.lpTtsOpenGeneratorModal({
+          text: draft,
+          useLabel: "➕ Tambahkan ke Multi-Audio Tab",
+          onReady: (blob, meta) => {
+            const fname = `part-ai-tts-${sanitizeFilename(meta.providerId)}-${Date.now()}.${meta.ext || "wav"}`;
+            attachBlobToFileInput(impMaInp, blob, fname);
+          }
+        });
+      });
+      (btnWrap || impMaHead).appendChild(bMa);
+    }
+
+    // 4) Multi-Audio Manager Modal (#modalMultiAudio)
+    const maInput = document.getElementById("maFileInput");
+    if (maInput && !document.getElementById("btnMaAiTts")) {
+      const row = maInput.closest("div");
+      if (row) {
+        const bMgr = document.createElement("button");
+        bMgr.type = "button";
+        bMgr.id = "btnMaAiTts";
+        bMgr.className = "btn btn-sm btn-primary";
+        bMgr.textContent = "🎙️ Buat Part via AI TTS";
+        bMgr.title = "Generate part audio alami langsung masuk ke Multi-Audio Manager";
+        bMgr.addEventListener("click", () => {
+          if (typeof window.lpTtsOpenGeneratorModal !== "function") return;
+          const labelInp = document.getElementById("maNewTitle");
+          const rawLabel = labelInp && labelInp.value ? labelInp.value.trim() : "";
+          window.lpTtsOpenGeneratorModal({
+            useLabel: "➕ Tambahkan ke Daftar Part Audio",
+            onReady: (blob, meta) => {
+              const fname = `${sanitizeFilename(rawLabel || ("ai-part-" + meta.providerId))}-${Date.now()}.${meta.ext || "wav"}`;
+              attachBlobToFileInput(maInput, blob, fname);
+              if (labelInp) labelInp.value = "";
+            }
+          });
+        });
+        row.insertBefore(bMgr, row.querySelector("span"));
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireAllTtsTriggers, { once: true });
+  } else {
+    wireAllTtsTriggers();
   }
 })();
 </script>
