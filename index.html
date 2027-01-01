@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.04</title>
+  <title>LexiPage — Interactive English Reader v4.07</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15025,6 +15025,11 @@
               <button class="btn btn-xs" id="btnAutoFillNotes" type="button" title="Auto-fill explanation notes (morphology, word family, usage &amp; synonyms)">Auto-Fill Explanation</button>
             </span>
           </div>
+          <div class="lp-note-scope-bar" id="inspNoteScopeBar">
+            <button type="button" class="lp-note-scope-btn is-active" id="inspNoteScopeGeneral" data-note-scope="general" title="Catatan umum untuk semua passage &amp; kalimat konteks">🌐 General</button>
+            <button type="button" class="lp-note-scope-btn" id="inspNoteScopeContext" data-note-scope="context" title="Catatan khusus untuk kalimat konteks yang sedang aktif">📍 Konteks ini</button>
+            <span id="inspNoteScopeHint" style="font-size:10.5px;color:var(--text-muted);margin-left:auto;">Berlaku untuk semua konteks</span>
+          </div>
           <div id="inspNotePreview" class="insp-note-md" style="display:none;" title="Klik untuk mengedit Additional Notes"></div>
           <textarea class="textarea" id="inspNote" placeholder="Example usage, grammar tips, nuance... (supports **bold**, *italic*, - list)" style="min-height:54px;overflow-y:hidden;resize:vertical;"></textarea>
           <div class="aiq-bar">
@@ -16538,9 +16543,31 @@
               </ol>
             </div>
 
-            <div style="font-size:0.78rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
-              <span>🔒 <strong>Privasi &amp; Penyimpanan:</strong> Daftar prioritas, konfigurasi model, dan API Key disimpan secara lokal di perangkat ini (<strong>IndexedDB</strong> + cermin <code>localStorage</code>, sehingga tetap tersimpan meski <code>localStorage</code> penuh) dan <strong>tidak ikut masuk</strong> ke file backup.</span>
-              <span>⚠️ <strong>Catatan Mixed Content (HTTPS → HTTP):</strong> Saat dibuka via Cloudflare Pages / GitHub Pages (HTTPS), <code>http://localhost</code> tetap diizinkan browser, tetapi IP LAN seperti <code>http://192.168.x.x</code> dapat diblokir oleh kebijakan keamanan browser.</span>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;">
+              <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
+                <strong style="color:#059669;">✅ Do's &amp; Cara Hemat Limit API</strong>
+                <ul style="margin:6px 0 0 16px;padding:0;">
+                  <li>Gunakan panjang <strong>Singkat</strong> atau <strong>Medium</strong> untuk pemakaian harian.</li>
+                  <li>Utamakan <strong>Auto-Fill Kamus Offline</strong> untuk arti kata biasa — hemat kuota AI hanya untuk nuansa konteks &amp; grammar sulit.</li>
+                  <li>Untuk <strong>Quiz</strong>, pakai tombol <strong>⚡ AI per tipe soal</strong> daripada <em>Starter Pack penuh</em> agar hemat token &amp; tidak terpotong.</li>
+                  <li>Centang <strong>2+ provider</strong> agar otomatis pindah saat kena <code>HTTP 429</code>.</li>
+                </ul>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
+                <strong style="color:#dc2626;">❌ Don'ts &amp; Cara Cek Limit Resmi</strong>
+                <ul style="margin:6px 0 0 16px;padding:0;">
+                  <li><strong>Jangan</strong> bagikan screenshot berisi API Key atau file <code>index.html</code> yang berisi key pribadi.</li>
+                  <li><strong>Jangan</strong> klik tombol <em>Test Koneksi</em> berulang kali (setiap tes memakan 1 request).</li>
+                  <li><strong>Cek limit resmi:</strong> <em>Gemini</em> → Google AI Studio (Usage/Rate limits) · <em>Groq</em> → console.groq.com/settings/limits · <em>OpenRouter</em> → openrouter.ai/activity · <em>Mistral</em> → console.mistral.ai.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="border:1px solid rgba(245,158,11,0.45);border-radius:10px;padding:10px;background:rgba(245,158,11,0.08);font-size:0.78rem;line-height:1.55;">
+              🔒 <strong>Penyimpanan &amp; Keamanan API Key:</strong> API Key <strong>sengaja tidak ikut masuk</strong> ke file backup (<code>.json</code> / <code>.zip</code>) demi keselamatan agar tidak terbaca orang lain jika backup dibagikan. Key disimpan lokal di <strong>IndexedDB browser</strong> (<code>LexiPageAiDB</code>) + cermin <code>localStorage</code> — jadi <strong>aman saat refresh halaman / hapus Cache UI PWA</strong>, tetapi <strong>akan hilang</strong> jika kamu melakukan <em>Clear Site Data</em>, memakai mode <em>Incognito</em>, atau pindah perangkat/URL baru. <strong>Disarankan catat API Key di aplikasi catatan pribadi</strong> agar mudah dimasukkan ulang bila tereset.
+            </div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">
+              ⚠️ <strong>Catatan Mixed Content (HTTPS → HTTP):</strong> Saat dibuka via Cloudflare Pages / GitHub Pages (HTTPS), <code>http://localhost</code> tetap diizinkan browser, tetapi IP LAN seperti <code>http://192.168.x.x</code> dapat diblokir browser.
             </div>
           </div>
         </div>
@@ -16936,6 +16963,35 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.07 — Link GitHub Repo, Sinkronisasi Versi About &amp; Pembaruan Guide / Tutorial (2027-01-02)</summary>
+            <ul>
+              <li><strong>About Page &amp; GitHub Repo:</strong> menambahkan tombol <strong>⭐ Give it a star in GitHub repo</strong> menuju <code>github.com/Fahrisal17/Lexipageapp</code> pada halaman About (statis &amp; dinamis) serta menyinkronkan versi <code>v4.07</code> di seluruh judul, About, dan fallback <code>window.__lpLatestVersion</code>.</li>
+              <li><strong>Pembaruan Guide (Pembelajar Bahasa &amp; Pecinta Buku):</strong> ringkasan <code>v3.89–v4.07</code> dalam Bahasa Indonesia &amp; English mencakup AI Tools, <em>Comprehension Test</em> di Para Tools, Quick Quiz multi-paragraf, <code>✓ Simplify</code> hijau, Multi-Notes, optimasi passage 19k+ kata, keamanan API Key, serta tombol <strong>⚡ AI per tipe</strong> Quiz.</li>
+              <li><strong>Tutorial Lengkap (26 Panduan ID &amp; EN):</strong> menambahkan panduan <strong>#24</strong> (Quick Quiz &amp; Comprehension Test), <strong>#25</strong> (Multiple Additional Notes, kutipan <code>&gt;</code> &amp; auto-preview), dan <strong>#26</strong> (passage panjang, keamanan API Key &amp; solusi JSON Quiz terpotong).</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v4.06 — Performa Passage Panjang, Comprehension Test Para Tools, Multi-Notes &amp; Multi-Paragraf Quiz (2027-01-02)</summary>
+            <ul>
+              <li><strong>Optimasi Lag Passage Panjang (19k+ kata):</strong> menerapkan CSS <code>content-visibility: auto</code> pada blok paragraf sehingga paragraf di luar layar tidak ikut dirender berat, tanpa mengubah database, tools, maupun posisi terakhir PWA.</li>
+              <li><strong>Comprehension Test di Para Tools:</strong> tombol baru <strong>📝 Test</strong> di tiap paragraf (berubah hijau <strong>✓ Test x/y</strong> saat soal tersimpan/dikerjakan) yang membuka <em>Quick Quiz</em> langsung tanpa menghabiskan kuota AI bila sudah tersimpan.</li>
+              <li><strong>Multiple Additional Notes (General vs Konteks):</strong> pemilih <strong>🌐 General</strong> (berlaku lintas semua passage &amp; konteks) dan <strong>📍 Konteks ini</strong> (khusus kalimat konteks aktif) di atas kolom <em>Additional Notes</em>.</li>
+              <li><strong>Quick Quiz Multi-Paragraf &amp; Penjelasan Adaptif:</strong> di pop-up <em>Pilih Kata / Paragraf</em> sekarang tersedia centang untuk menggabungkan beberapa paragraf sekaligus, dan panjang penjelasan setelah submit mengikuti opsi <em>Singkat / Medium / Detail</em> untuk hemat token.</li>
+              <li><strong>Penyimpanan Quick Quiz di Passage:</strong> soal dan skor tersimpan di <code>passage.quickQuizCache</code> sehingga otomatis ikut terbackup (<code>.json/.zip</code>) dan <em>Travel Pack</em>.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v4.05 — Fix Pop-Up Z-Index, Anti-Duplikat Notes, Simplify Tersimpan &amp; Hijau, Anti-Terpotong Quiz, Quote &amp; Panduan API (2027-01-02)</summary>
+            <ul>
+              <li><strong>Fix Pop-Up Ganti Provider &amp; Pilih Kata (<code>z-index</code>):</strong> dinaikkan di atas <code>#lpAiModal</code> agar tidak lagi tertutup di belakang jendela AI Tools.</li>
+              <li><strong>Anti-Duplikat <em>Masukkan ke Additional Notes</em>:</strong> menekan tombol dua kali tidak akan lagi menyisipkan isi yang sama; tombol otomatis berubah menjadi <strong>✅ Sudah Masuk ke Notes</strong>.</li>
+              <li><strong><code>✓ Simplify</code> Hijau &amp; Ikut Backup:</strong> hasil <em>Simplify</em> per paragraf kini tersimpan di <code>passage.simplifiedCache</code> sehingga otomatis ikut terbackup (<code>.json/.zip</code>) &amp; <em>Travel Pack</em>, dan tombolnya otomatis menyala hijau.</li>
+              <li><strong>Quiz AI Lebih Aman &amp; Peringatan Limit:</strong> menaikkan batas output <em>Starter Pack</em> (<code>16000</code>) &amp; per tipe (<code>8192</code>), deteksi otomatis JSON terpotong, serta banner estimasi pemakaian token dibanding <em>Explain / Simplify / Quick Quiz</em>.</li>
+              <li><strong>Blockquote &amp; Auto-Preview Additional Notes:</strong> mendukung format kutipan (<code>&gt;</code>) dan otomatis kembali ke mode <em>Preview</em> saat berpindah tab Inspector.</li>
+              <li><strong>Panduan API Lengkap, DeepSeek &amp; About:</strong> menambah <em>Do's &amp; Don'ts</em>, cara cek limit, tips hemat kuota, peringatan keamanan penyimpanan API Key di <em>Settings → AI Endpoint</em>, menambah <em>DeepSeek &amp; AI Lokal</em> di panduan Batch AI, serta memperbarui tombol <em>Send me your review in Instagram</em> di halaman About.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.04 — Quick Quiz Interaktif &amp; Gamified + AI API di Menu Quiz (Starter Pack &amp; Tambah Soal) (2027-01-01)</summary>
             <ul>
               <li><strong>Quick Quiz Interaktif di AI Tools:</strong> menampilkan teks bacaan (<em>passage</em>) yang bisa dibuka-tutup langsung di atas soal pilihan ganda yang bisa diklik. Kunci jawaban dan pembahasan disembunyikan sampai kamu menekan <strong>✅ Submit Jawaban</strong>, lalu menampilkan skor, persentase, highlight benar/salah, dan tombol <strong>🔄 Ulangi Kuis</strong>.</li>
@@ -17510,7 +17566,7 @@
             </div>
           </details>
 <div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (23 Panduan Pemula–Mahir — Offline &amp; Online)</strong>
+  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (26 Panduan Pemula–Mahir — Offline &amp; Online)</strong>
   <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">Klik tiap bagian di bawah untuk mempelajari <strong>apa fungsinya</strong>, <strong>cara pakai</strong>, dan <strong>kenapa penting untuk belajar Bahasa Inggris</strong>.</div>
 </div>
 <details class="tut-acc" open><summary>1. Mulai &amp; Import Teks Bahasa Inggris</summary><div class="tut-acc-body"><div class="tut-meta-grid"><span class="tut-what-badge"><strong>Apa itu:</strong> Tempat memasukkan artikel, buku, transkrip podcast, atau catatan ke ruang baca interaktif.</span></div><ol><li>Klik <strong>+ Import</strong> di bar atas.</li><li>Tempel teks biasa / <strong>Markdown</strong> (<code>#</code>, <code>##</code>) atau unggah file <code>.txt</code>, <code>.md</code>, <code>.html</code>.</li><li>Beri judul, pilih <strong>Folder</strong>, dan pecah bacaan panjang ke beberapa <strong>Subtabs / Bab</strong>.</li></ol><span class="tut-why-badge">🎯 Kenapa penting: Membaca materi yang kamu suka (<em>Comprehensible Input</em>) membangun kosakata jauh lebih cepat daripada menghafal daftar kata kering.</span><span class="tut-tip-badge">💡 Tip: Gunakan <code>#</code>/<code>##</code> agar tab <strong>📑 Navigasi</strong> otomatis jadi Daftar Isi interaktif.</span></div></details>
@@ -17602,7 +17658,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.04</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.07</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -17644,7 +17700,8 @@
           </div>
           <p style="font-size:0.95rem;margin-bottom:4px;"><strong>Made by Muhammad Fahrisal (@fahrisal17)</strong></p>
           <div class="lp-about-links">
-            <a class="lp-about-link" href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer">📸 Instagram @FAHRISAL17</a>
+            <a class="lp-about-link" href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer">📸 Send me your review in Instagram</a>
+            <a class="lp-about-link" href="https://github.com/Fahrisal17/Lexipageapp" target="_blank" rel="noopener noreferrer">⭐ Give it a star in GitHub repo</a>
             <a class="lp-about-link" href="https://www.linkedin.com/in/muhammad-fahrisal-954a87149/" target="_blank" rel="noopener noreferrer">💼 LinkedIn Muhammad Fahrisal</a>
             <a class="lp-about-link lp-coffee-btn" href="https://lynk.id/fahrisal/s/d56dkv1ozpg3" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a>
           </div>
@@ -18125,7 +18182,7 @@
           <summary style="cursor:pointer;font-weight:700;color:var(--accent);">📘 Panduan Cepat Batch AI Explanation (Offline &amp; Online)</summary>
           <div style="margin-top:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">
             <div><strong>⚡ Cara 1 — Langsung via AI API (Tanpa Keluar App)</strong><br/>Pilih bahasa → klik <strong>✨ Jalankan via AI API</strong>. Mendukung AI <strong>Offline</strong> lokal (<em>Termux, Ollama, LM Studio</em>) dan <strong>Online</strong> cloud (<em>Gemini, Groq, OpenRouter, Mistral</em>) dengan auto-fallback. Hasil otomatis masuk ke tab <strong>2. Import Response</strong> lengkap dengan nama sumber AI untuk dicek 1 klik sebelum simpan.</div>
-            <div><strong>📋 Cara 2 — Manual Copy-Paste (Saat API Habis)</strong><br/>Klik <strong>Copy Prompt</strong> atau <strong>Download .md</strong> → tempel ke AI favoritmu (ChatGPT/Gemini/Claude) → salin balasannya (atau upload file <code>.json/.md/.txt</code>) di tab <strong>2. Import Response</strong> → klik <strong>Import ke Additional Notes</strong>.</div>
+            <div><strong>📋 Cara 2 — Manual Copy-Paste (Saat API Habis)</strong><br/>Klik <strong>Copy Prompt</strong> atau <strong>Download .md</strong> → tempel ke <strong>ChatGPT / Gemini / Claude / DeepSeek / AI Lokalmu</strong> (Termux, Ollama, LM Studio) → salin balasannya (atau upload file <code>.json/.md/.txt</code>) di tab <strong>2. Import Response</strong> → klik <strong>Import ke Additional Notes</strong>.</div>
           </div>
         </details>
 
@@ -21591,8 +21648,12 @@
         $("inspMeaning").value = entry.meaning || "";
         $("inspDictSource").textContent = entry.dictSource ? ("Source: " + entry.dictSource) : "";
         requestAnimationFrame(autoSizeMeaning);
-        $("inspNote").value = entry.note || "";
-        syncInspNoteDisplay();
+        if (typeof window.__lpSetNoteScopeEntry === "function") {
+          window.__lpSetNoteScopeEntry(entry, entry.context || opts.sentence || "");
+        } else {
+          $("inspNote").value = entry.note || "";
+          syncInspNoteDisplay();
+        }
         $("inspContext").textContent = entry.context || opts.sentence || "-";
         $("inspCefr").value = entry.cefr || auto.cefr;
         $("inspCommonality").value = String(entry.commonality || auto.commonality);
@@ -21661,6 +21722,9 @@
           if (/^#{1,4}\s+/.test(line)) {
             closeLists();
             out.push(`<h4>${fmtInline(line.replace(/^#{1,4}\s+/, ""))}</h4>`);
+          } else if (/^>\s*/.test(line)) {
+            closeLists();
+            out.push(`<blockquote style="margin:6px 0;padding:5px 10px;border-left:3px solid var(--accent);background:var(--bg-subtle);border-radius:0 6px 6px 0;opacity:.92;">${fmtInline(line.replace(/^>\s*/, ""))}</blockquote>`);
           } else if (/^[-*•]\s+/.test(line)) {
             if (inOl) { out.push("</ol>"); inOl = false; }
             if (!inUl) { out.push("<ul>"); inUl = true; }
@@ -21678,7 +21742,7 @@
         return out.join("");
       }
       function hasNoteMarkdown(txt) {
-        return /\*\*[^*]+\*\*|(^|[^*])\*[^*\n]+\*|`[^`]+`|^#{1,4}\s+|^[-*•]\s+/m.test(String(txt || ""));
+        return /\*\*[^*]+\*\*|(^|[^*])\*[^*\n]+\*|`[^`]+`|^#{1,4}\s+|^[-*•]\s+|^>\s*/m.test(String(txt || ""));
       }
       function syncInspNoteDisplay(forceMode) {
         const ta = $("inspNote");
@@ -21688,7 +21752,7 @@
         const val = ta.value || "";
         if (forceMode === "preview") __inspNotePreviewMode = true;
         else if (forceMode === "edit") __inspNotePreviewMode = false;
-        else __inspNotePreviewMode = !!val.trim() && hasNoteMarkdown(val);
+        else __inspNotePreviewMode = !!val.trim();
         if (__inspNotePreviewMode && val.trim()) {
           pv.innerHTML = renderMarkdownSafe(val);
           pv.style.display = "block";
@@ -21807,6 +21871,77 @@
         updateStatusButtonsUI(entry.status);
         $("saveIndicator").textContent = "Saved ✓";
       }
+
+
+      // v4.06: Multiple Additional Notes helper (General vs Context-Specific)
+      let __lpNoteScope = "general";
+      let __lpActiveCtxKey = "";
+      function __lpMakeCtxKey(ctxStr) {
+        const clean = String(ctxStr || "").replace(/\s+/g, " ").trim().toLowerCase();
+        return clean ? clean.slice(0, 120) : "";
+      }
+      function __lpRefreshScopeButtons(entry) {
+        const bGen = $("inspNoteScopeGeneral");
+        const bCtx = $("inspNoteScopeContext");
+        const hint = $("inspNoteScopeHint");
+        if (!bGen || !bCtx) return;
+        const hasGen = Boolean(entry && entry.note && entry.note.trim());
+        const hasCtx = Boolean(entry && __lpActiveCtxKey && entry.contextNotes && entry.contextNotes[__lpActiveCtxKey] && entry.contextNotes[__lpActiveCtxKey].trim());
+        bGen.classList.toggle("is-active", __lpNoteScope === "general");
+        bCtx.classList.toggle("is-active", __lpNoteScope === "context");
+        bGen.innerHTML = hasGen ? '🌐 General <span class="lp-note-scope-dot"></span>' : '🌐 General';
+        bCtx.innerHTML = hasCtx ? '📍 Konteks ini <span class="lp-note-scope-dot"></span>' : '📍 Konteks ini';
+        bCtx.disabled = !__lpActiveCtxKey;
+        bCtx.style.opacity = __lpActiveCtxKey ? "1" : "0.45";
+        if (hint) {
+          hint.textContent = __lpNoteScope === "context"
+            ? (__lpActiveCtxKey ? "Hanya untuk kalimat konteks ini" : "Belum ada konteks aktif")
+            : "Berlaku untuk semua konteks";
+        }
+      }
+      function __lpLoadScopedNoteIntoTa() {
+        const entry = (typeof selectedKey === "string" && selectedKey && state.vocab) ? state.vocab[selectedKey] : null;
+        const ta = $("inspNote");
+        if (!ta) return;
+        if (__lpNoteScope === "context" && __lpActiveCtxKey && entry) {
+          ta.value = (entry.contextNotes && entry.contextNotes[__lpActiveCtxKey]) || "";
+        } else {
+          ta.value = (entry && entry.note) || "";
+        }
+        __lpRefreshScopeButtons(entry);
+        if (typeof syncInspNoteDisplay === "function") syncInspNoteDisplay();
+      }
+      window.__lpSetNoteScopeEntry = function(entry, ctxStr) {
+        __lpActiveCtxKey = __lpMakeCtxKey(ctxStr);
+        if (__lpNoteScope === "context" && !__lpActiveCtxKey) __lpNoteScope = "general";
+        __lpLoadScopedNoteIntoTa();
+      };
+      window.__lpSaveScopedNote = function(val) {
+        if (__lpNoteScope === "context" && __lpActiveCtxKey) {
+          const entry = ensureCurrentCard();
+          if (!entry) return;
+          entry.contextNotes = entry.contextNotes || {};
+          if (String(val || "").trim()) entry.contextNotes[__lpActiveCtxKey] = val;
+          else delete entry.contextNotes[__lpActiveCtxKey];
+          saveState();
+          renderInspectorBadges(entry);
+          __lpRefreshScopeButtons(entry);
+          $("saveIndicator").textContent = "Saved ✓";
+        } else {
+          saveCurrentWordField({ note: val });
+          const entry = (typeof selectedKey === "string" && selectedKey && state.vocab) ? state.vocab[selectedKey] : null;
+          __lpRefreshScopeButtons(entry);
+        }
+      };
+      $("inspNoteScopeGeneral")?.addEventListener("click", () => {
+        __lpNoteScope = "general";
+        __lpLoadScopedNoteIntoTa();
+      });
+      $("inspNoteScopeContext")?.addEventListener("click", () => {
+        if (!__lpActiveCtxKey) return;
+        __lpNoteScope = "context";
+        __lpLoadScopedNoteIntoTa();
+      });
 
       function setStatusForCurrent(newStatus) {
         if (!selectedKey) return;
@@ -27306,11 +27441,13 @@
               </ul>
             </div>
             <div class="guide-callout-v346" style="margin-top:12px;">
-              <h4>⚡ Fitur Terbaru v3.89–v4.02 (Ringkasan Offline vs. Online)</h4>
+              <h4>⚡ Fitur Terbaru v3.89–v4.07 (Ringkasan Pembelajar Bahasa &amp; Pecinta Buku)</h4>
               <ul style="margin:0 0 0 18px;padding:0;line-height:1.6;">
                 <li><strong>📴 Fitur Offline (Tanpa Internet):</strong> <em>Riwayat Bookmark</em> lintas subtab (<code>🕓</code>), <em>Reading Sessions Heatmap</em> tahunan di Dashboard, pencarian teks lintas semua subtab, pengacakan Flashcard <em>Fisher-Yates</em> anti-clustering, pembersih PDF/EPUB pintar (<code>v3.89</code>–<code>v3.90</code>), serta <strong>AI Endpoint Lokal</strong> via <em>Termux</em>, <em>Ollama</em>, atau <em>LM Studio</em> (unlimited &amp; privat).</li>
                 <li><strong>🌐 Fitur Online (Butuh Koneksi):</strong> <strong>Multi-Provider AI Endpoint</strong> (<em>Gemini API</em>, <em>Groq</em>, <em>OpenRouter :free</em>, <em>Mistral</em>) dengan <strong>Auto-Fallback</strong> otomatis saat limit <code>HTTP 429</code>, estimasi kuota harian, dan retry otomatis gambar artikel via proxy <code>wsrv.nl</code>.</li>
-                <li><strong>🛠 Pengaturan &amp; Update PWA:</strong> Kelola urutan prioritas AI (<code>↑</code>/<code>↓</code>) langsung di tab baru <strong>Settings → AI Endpoint</strong> (tersimpan aman di IndexedDB). Untuk update deploy di <strong>Cloudflare Pages / GitHub Pages</strong>, gunakan tombol <strong>🔄 Muat Ulang Versi Terbaru</strong> di posisi paling atas tab <strong>Settings → Backup &amp; Data</strong>.</li>
+                <li><strong>🎓 Untuk Pembelajar Bahasa (v4.03–v4.07):</strong> gunakan <strong>AI Tools</strong> (<em>Explain in Context</em>, <em>Grammar</em>, <em>Simplify</em>, <em>Quick Quiz</em> interaktif multi-paragraf), tombol <strong>📝 Test</strong> (<em>Comprehension Test</em>) &amp; <strong>✓ Simplify</strong> hijau di tiap paragraf, serta <strong>Multiple Additional Notes</strong> (<em>🌐 General</em> vs <em>📍 Konteks ini</em>) lengkap dengan kutipan <code>&gt;</code> &amp; auto-preview.</li>
+                <li><strong>📚 Untuk Pecinta Buku (v4.05–v4.07):</strong> passage panjang (<strong>19.000+ kata</strong>) kini lebih ringan berkat <code>content-visibility: auto</code> tanpa mengubah database atau posisi terakhir PWA. Hasil <em>Simplify</em> dan <em>Quick Quiz</em> ikut terbackup &amp; <em>Travel Pack</em>.</li>
+                <li><strong>🛠 Pengaturan, Keamanan API &amp; Update PWA:</strong> kelola urutan prioritas AI (<code>↑</code>/<code>↓</code>) dan baca <em>Do's &amp; Don'ts</em> + cara cek limit resmi di <strong>Settings → AI Endpoint</strong>. API Key <strong>tidak ikut backup</strong> demi keselamatan (disarankan dicatat di aplikasi catatan pribadi). Di <strong>Quiz</strong>, pakai tombol <strong>⚡ AI per tipe</strong> bila <em>Starter Pack</em> terlalu panjang. Setelah update di <strong>Cloudflare Pages / GitHub Pages</strong>, klik <strong>🔄 Muat Ulang Versi Terbaru</strong> di bagian atas <strong>Settings → Backup &amp; Data</strong>.</li>
               </ul>
             </div>
           </div>
@@ -27525,11 +27662,13 @@
               </ul>
             </div>
             <div class="guide-callout-v346" style="margin-top:12px;">
-              <h4>⚡ Latest Features v3.89–v4.02 (Offline vs. Online Overview)</h4>
+              <h4>⚡ Latest Features v3.89–v4.07 (Language Learners &amp; Book Lovers)</h4>
               <ul style="margin:0 0 0 18px;padding:0;line-height:1.6;">
                 <li><strong>📴 Offline Features (No Internet Needed):</strong> cross-subtab <em>Bookmark History</em> (<code>🕓</code>), full-year <em>Reading Sessions Heatmap</em> in Dashboard, cross-subtab passage search, anti-clustering <em>Fisher-Yates</em> flashcard shuffling, smart PDF/EPUB cleaners (<code>v3.89</code>–<code>v3.90</code>), plus <strong>Local AI Endpoints</strong> via <em>Termux</em>, <em>Ollama</em>, or <em>LM Studio</em> (unlimited &amp; private).</li>
                 <li><strong>🌐 Online Features (Internet Needed):</strong> <strong>Multi-Provider AI Endpoint</strong> (<em>Gemini API</em>, <em>Groq</em>, <em>OpenRouter :free</em>, <em>Mistral</em>) with automatic <strong>Auto-Fallback</strong> on <code>HTTP 429</code> limits, daily quota estimates, and automatic article image retry via <code>wsrv.nl</code> proxy.</li>
-                <li><strong>🛠 Settings &amp; PWA Updates:</strong> Reorder AI providers (<code>↑</code>/<code>↓</code>) inside the dedicated <strong>Settings → AI Endpoint</strong> tab (persisted safely in IndexedDB). After updating on <strong>Cloudflare Pages / GitHub Pages</strong>, click the top <strong>🔄 Reload Latest Version</strong> button in <strong>Settings → Backup &amp; Data</strong>.</li>
+                <li><strong>🎓 For Language Learners (v4.03–v4.07):</strong> use <strong>AI Tools</strong> (<em>Explain in Context</em>, <em>Grammar</em>, <em>Simplify</em>, interactive multi-paragraph <em>Quick Quiz</em>), green <strong>✓ Simplify</strong> &amp; <strong>📝 Test</strong> (<em>Comprehension Test</em>) buttons on every paragraph, plus <strong>Multiple Additional Notes</strong> (<em>🌐 General</em> vs <em>📍 This Context</em>) with <code>&gt;</code> blockquotes &amp; auto-preview.</li>
+                <li><strong>📚 For Book Lovers (v4.05–v4.07):</strong> long passages (<strong>19,000+ words</strong>) scroll smoothly via <code>content-visibility: auto</code> without affecting your database or PWA resume position. Saved <em>Simplify</em> and <em>Quick Quiz</em> results are included in backups &amp; <em>Travel Pack</em>.</li>
+                <li><strong>🛠 Settings, API Safety &amp; PWA Updates:</strong> reorder AI providers (<code>↑</code>/<code>↓</code>) and check <em>Do's &amp; Don'ts</em> plus official quota links in <strong>Settings → AI Endpoint</strong>. API Keys are <strong>excluded from backups</strong> for safety (save them in a separate notes app). For long passages in <strong>Quiz</strong>, prefer per-type <strong>⚡ AI</strong> buttons if <em>Starter Pack</em> gets truncated. After updating on <strong>Cloudflare Pages / GitHub Pages</strong>, click the top <strong>🔄 Reload Latest Version</strong> button in <strong>Settings → Backup &amp; Data</strong>.</li>
               </ul>
             </div>
           </div>
@@ -27605,14 +27744,15 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v3.69")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.07")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
                 </div>
               </div>
               <div class="lp-about-links">
-                <a class="lp-about-link" href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+                <a class="lp-about-link" href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer">📸 Send me your review in Instagram</a>
+                <a class="lp-about-link" href="https://github.com/Fahrisal17/Lexipageapp" target="_blank" rel="noopener noreferrer">⭐ Give it a star in GitHub repo</a>
                 <a class="lp-about-link" href="https://www.linkedin.com/in/muhammad-fahrisal-954a87149/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
                 <a class="lp-about-link lp-coffee-btn" href="https://lynk.id/fahrisal/s/d56dkv1ozpg3" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a>
               </div>
@@ -28195,7 +28335,23 @@
         const curSt = getWordStatus(selectedKey);
         saveCurrentWordField({ meaning: $("inspMeaning").value, status: curSt === 0 ? 1 : curSt });
       });
-      $("inspNote").addEventListener("input", () => { autoSizeNote(); saveCurrentWordField({ note: $("inspNote").value }); });
+      $("inspNote").addEventListener("input", () => {
+        autoSizeNote();
+        if (typeof window.__lpSaveScopedNote === "function") {
+          window.__lpSaveScopedNote($("inspNote").value);
+        } else {
+          saveCurrentWordField({ note: $("inspNote").value });
+        }
+      });
+      $("inspNote").addEventListener("blur", () => {
+        setTimeout(() => {
+          const ae = document.activeElement;
+          if (ae && (ae.id === "inspNote" || ae.id === "btnToggleNotePreview")) return;
+          if (typeof syncInspNoteDisplay === "function" && $("inspNote")?.value?.trim()) {
+            syncInspNoteDisplay("preview");
+          }
+        }, 120);
+      });
       $("inspCefr").addEventListener("change", () => saveCurrentWordField({ cefr: $("inspCefr").value, autoMeta: false }));
       $("inspCommonality").addEventListener("change", () => saveCurrentWordField({ commonality: Number($("inspCommonality").value), autoMeta: false }));
       $("btnResetAutoMeta").addEventListener("click", () => {
@@ -33228,6 +33384,9 @@
 
       // ---- 1. UNIFIED INSPECTOR TABS (Word & Notes | Tools | Navigasi) ----
       function switchInspTab(tabName) {
+        if (typeof syncInspNoteDisplay === "function" && $("inspNote")?.value?.trim() && tabName !== "word") {
+          syncInspNoteDisplay("preview");
+        }
         V3.activeInspTab = tabName;
         document.querySelectorAll("#inspMainTabs .insp-main-tab").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.inspTab === tabName);
@@ -33712,7 +33871,11 @@
           const bSimp = document.createElement("button");
           bSimp.type = "button";
           bSimp.className = "para-tool-btn";
-          bSimp.textContent = "✨ Simplify";
+          const _curSimpObj = (typeof getActiveText === "function" ? getActiveText() : null);
+          const _simpKey = raw.trim().slice(0, 400);
+          const _hasSavedSimp = Boolean((_curSimpObj && _curSimpObj.simplifiedCache && _curSimpObj.simplifiedCache[_simpKey]) || (window.__lpParaSimpCache && window.__lpParaSimpCache[_simpKey]));
+          bSimp.textContent = _hasSavedSimp ? "✓ Simplify" : "✨ Simplify";
+          if (_hasSavedSimp) { bSimp.style.background = "rgba(16,185,129,0.2)"; bSimp.style.borderColor = "#10b981"; bSimp.style.color = "#10b981"; }
           bSimp.title = "Sederhanakan paragraf ini ke level B1/B2 via AI Endpoint (inline + badge sumber AI)";
           bSimp.addEventListener("click", async ev => {
             ev.stopPropagation();
@@ -33729,9 +33892,10 @@
             box.querySelector("button").addEventListener("click", () => box.remove());
             nextBox.insertAdjacentElement("afterend", box);
             window.__lpParaSimpCache = window.__lpParaSimpCache || {};
+            const _pObjS = (typeof getActiveText === "function" ? getActiveText() : null);
             const cacheKey = raw.trim().slice(0, 400);
-            if (window.__lpParaSimpCache[cacheKey]) {
-              const cached = window.__lpParaSimpCache[cacheKey];
+            const cached = (_pObjS && _pObjS.simplifiedCache && _pObjS.simplifiedCache[cacheKey]) || window.__lpParaSimpCache[cacheKey];
+            if (cached) {
               box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${cached.src})`;
               box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(cached.text) : escapeHtml(cached.text);
               return;
@@ -33747,7 +33911,17 @@
             );
             if (res && res.ok) {
               const srcLbl = `🤖 ${res.providerName} · ${res.model} · ${res.ms} ms`;
-              window.__lpParaSimpCache[cacheKey] = { text: res.text, src: srcLbl };
+              const _entryS = { text: res.text, src: srcLbl, savedAt: Date.now() };
+              window.__lpParaSimpCache[cacheKey] = _entryS;
+              if (_pObjS) {
+                _pObjS.simplifiedCache = _pObjS.simplifiedCache || {};
+                _pObjS.simplifiedCache[cacheKey] = _entryS;
+                if (typeof saveState === "function") saveState();
+              }
+              bSimp.textContent = "✓ Simplify";
+              bSimp.style.background = "rgba(16,185,129,0.2)";
+              bSimp.style.borderColor = "#10b981";
+              bSimp.style.color = "#10b981";
               box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${srcLbl})`;
               box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(res.text) : escapeHtml(res.text);
             } else {
@@ -33759,6 +33933,35 @@
           row.appendChild(bAudio);
           row.appendChild(bTrans);
           row.appendChild(bSimp);
+          const bComp = document.createElement("button");
+          bComp.type = "button";
+          bComp.className = "para-tool-btn";
+          const _qKeyC = raw.trim().slice(0, 400);
+          const _pObjC = (typeof getActiveText === "function" ? getActiveText() : null);
+          const _savedQz = (_pObjC && _pObjC.quickQuizCache && _pObjC.quickQuizCache[_qKeyC]) || null;
+          const _setCompBadge = (rec) => {
+            if (rec && rec.raw) {
+              const sc = (rec.lastScore != null && rec.total) ? ` ${rec.lastScore}/${rec.total}` : "";
+              bComp.textContent = `✓ Test${sc}`;
+              bComp.style.background = "rgba(16,185,129,0.2)";
+              bComp.style.borderColor = "#10b981";
+              bComp.style.color = "#10b981";
+              bComp.title = "Comprehension Test sudah tersimpan — klik untuk buka tanpa pakai kuota AI";
+            } else {
+              bComp.textContent = "📝 Test";
+              bComp.title = "Buat Comprehension Test untuk paragraf ini";
+            }
+          };
+          _setCompBadge(_savedQz);
+          bComp.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (typeof window.lpOpenQuickQuizForText === "function") {
+              window.lpOpenQuickQuizForText(raw.trim(), _qKeyC, (updatedRec) => _setCompBadge(updatedRec));
+            } else if (typeof window.lpOpenAiModal === "function") {
+              window.lpOpenAiModal("quiz");
+            }
+          });
+          row.appendChild(bComp);
           p.appendChild(row);
         });
       }
@@ -36885,7 +37088,11 @@
           const bSimp = document.createElement("button");
           bSimp.type = "button";
           bSimp.className = "para-tool-btn";
-          bSimp.textContent = "✨ Simplify";
+          const _curSimpObj = (typeof getActiveText === "function" ? getActiveText() : null);
+          const _simpKey = raw.trim().slice(0, 400);
+          const _hasSavedSimp = Boolean((_curSimpObj && _curSimpObj.simplifiedCache && _curSimpObj.simplifiedCache[_simpKey]) || (window.__lpParaSimpCache && window.__lpParaSimpCache[_simpKey]));
+          bSimp.textContent = _hasSavedSimp ? "✓ Simplify" : "✨ Simplify";
+          if (_hasSavedSimp) { bSimp.style.background = "rgba(16,185,129,0.2)"; bSimp.style.borderColor = "#10b981"; bSimp.style.color = "#10b981"; }
           bSimp.title = "Sederhanakan paragraf ini ke level B1/B2 via AI Endpoint (inline + badge sumber AI)";
           bSimp.addEventListener("click", async ev => {
             ev.stopPropagation();
@@ -36902,9 +37109,10 @@
             box.querySelector("button").addEventListener("click", () => box.remove());
             nextBox.insertAdjacentElement("afterend", box);
             window.__lpParaSimpCache = window.__lpParaSimpCache || {};
+            const _pObjS = (typeof getActiveText === "function" ? getActiveText() : null);
             const cacheKey = raw.trim().slice(0, 400);
-            if (window.__lpParaSimpCache[cacheKey]) {
-              const cached = window.__lpParaSimpCache[cacheKey];
+            const cached = (_pObjS && _pObjS.simplifiedCache && _pObjS.simplifiedCache[cacheKey]) || window.__lpParaSimpCache[cacheKey];
+            if (cached) {
               box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${cached.src})`;
               box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(cached.text) : escapeHtml(cached.text);
               return;
@@ -36920,7 +37128,17 @@
             );
             if (res && res.ok) {
               const srcLbl = `🤖 ${res.providerName} · ${res.model} · ${res.ms} ms`;
-              window.__lpParaSimpCache[cacheKey] = { text: res.text, src: srcLbl };
+              const _entryS = { text: res.text, src: srcLbl, savedAt: Date.now() };
+              window.__lpParaSimpCache[cacheKey] = _entryS;
+              if (_pObjS) {
+                _pObjS.simplifiedCache = _pObjS.simplifiedCache || {};
+                _pObjS.simplifiedCache[cacheKey] = _entryS;
+                if (typeof saveState === "function") saveState();
+              }
+              bSimp.textContent = "✓ Simplify";
+              bSimp.style.background = "rgba(16,185,129,0.2)";
+              bSimp.style.borderColor = "#10b981";
+              bSimp.style.color = "#10b981";
               box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${srcLbl})`;
               box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(res.text) : escapeHtml(res.text);
             } else {
@@ -36932,6 +37150,35 @@
           row.appendChild(bAudio);
           row.appendChild(bTrans);
           row.appendChild(bSimp);
+          const bComp = document.createElement("button");
+          bComp.type = "button";
+          bComp.className = "para-tool-btn";
+          const _qKeyC = raw.trim().slice(0, 400);
+          const _pObjC = (typeof getActiveText === "function" ? getActiveText() : null);
+          const _savedQz = (_pObjC && _pObjC.quickQuizCache && _pObjC.quickQuizCache[_qKeyC]) || null;
+          const _setCompBadge = (rec) => {
+            if (rec && rec.raw) {
+              const sc = (rec.lastScore != null && rec.total) ? ` ${rec.lastScore}/${rec.total}` : "";
+              bComp.textContent = `✓ Test${sc}`;
+              bComp.style.background = "rgba(16,185,129,0.2)";
+              bComp.style.borderColor = "#10b981";
+              bComp.style.color = "#10b981";
+              bComp.title = "Comprehension Test sudah tersimpan — klik untuk buka tanpa pakai kuota AI";
+            } else {
+              bComp.textContent = "📝 Test";
+              bComp.title = "Buat Comprehension Test untuk paragraf ini";
+            }
+          };
+          _setCompBadge(_savedQz);
+          bComp.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (typeof window.lpOpenQuickQuizForText === "function") {
+              window.lpOpenQuickQuizForText(raw.trim(), _qKeyC, (updatedRec) => _setCompBadge(updatedRec));
+            } else if (typeof window.lpOpenAiModal === "function") {
+              window.lpOpenAiModal("quiz");
+            }
+          });
+          row.appendChild(bComp);
           p.appendChild(row);
         });
       };
@@ -37249,7 +37496,11 @@
           const bSimp = document.createElement("button");
           bSimp.type = "button";
           bSimp.className = "para-tool-btn";
-          bSimp.textContent = "✨ Simplify";
+          const _curSimpObj = (typeof getActiveText === "function" ? getActiveText() : null);
+          const _simpKey = raw.trim().slice(0, 400);
+          const _hasSavedSimp = Boolean((_curSimpObj && _curSimpObj.simplifiedCache && _curSimpObj.simplifiedCache[_simpKey]) || (window.__lpParaSimpCache && window.__lpParaSimpCache[_simpKey]));
+          bSimp.textContent = _hasSavedSimp ? "✓ Simplify" : "✨ Simplify";
+          if (_hasSavedSimp) { bSimp.style.background = "rgba(16,185,129,0.2)"; bSimp.style.borderColor = "#10b981"; bSimp.style.color = "#10b981"; }
           bSimp.title = "Sederhanakan paragraf ini ke level B1/B2 via AI Endpoint (inline + badge sumber AI)";
           bSimp.addEventListener("click", async ev => {
             ev.stopPropagation();
@@ -37266,9 +37517,10 @@
             box.querySelector("button").addEventListener("click", () => box.remove());
             nextBox.insertAdjacentElement("afterend", box);
             window.__lpParaSimpCache = window.__lpParaSimpCache || {};
+            const _pObjS = (typeof getActiveText === "function" ? getActiveText() : null);
             const cacheKey = raw.trim().slice(0, 400);
-            if (window.__lpParaSimpCache[cacheKey]) {
-              const cached = window.__lpParaSimpCache[cacheKey];
+            const cached = (_pObjS && _pObjS.simplifiedCache && _pObjS.simplifiedCache[cacheKey]) || window.__lpParaSimpCache[cacheKey];
+            if (cached) {
               box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${cached.src})`;
               box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(cached.text) : escapeHtml(cached.text);
               return;
@@ -37284,7 +37536,17 @@
             );
             if (res && res.ok) {
               const srcLbl = `🤖 ${res.providerName} · ${res.model} · ${res.ms} ms`;
-              window.__lpParaSimpCache[cacheKey] = { text: res.text, src: srcLbl };
+              const _entryS = { text: res.text, src: srcLbl, savedAt: Date.now() };
+              window.__lpParaSimpCache[cacheKey] = _entryS;
+              if (_pObjS) {
+                _pObjS.simplifiedCache = _pObjS.simplifiedCache || {};
+                _pObjS.simplifiedCache[cacheKey] = _entryS;
+                if (typeof saveState === "function") saveState();
+              }
+              bSimp.textContent = "✓ Simplify";
+              bSimp.style.background = "rgba(16,185,129,0.2)";
+              bSimp.style.borderColor = "#10b981";
+              bSimp.style.color = "#10b981";
               box.querySelector(".pt-head-lbl").textContent = `✨ Simplified (${srcLbl})`;
               box.querySelector(".para-trans-text").innerHTML = typeof renderMarkdownSafe === "function" ? renderMarkdownSafe(res.text) : escapeHtml(res.text);
             } else {
@@ -37296,6 +37558,35 @@
           row.appendChild(bAudio);
           row.appendChild(bTrans);
           row.appendChild(bSimp);
+          const bComp = document.createElement("button");
+          bComp.type = "button";
+          bComp.className = "para-tool-btn";
+          const _qKeyC = raw.trim().slice(0, 400);
+          const _pObjC = (typeof getActiveText === "function" ? getActiveText() : null);
+          const _savedQz = (_pObjC && _pObjC.quickQuizCache && _pObjC.quickQuizCache[_qKeyC]) || null;
+          const _setCompBadge = (rec) => {
+            if (rec && rec.raw) {
+              const sc = (rec.lastScore != null && rec.total) ? ` ${rec.lastScore}/${rec.total}` : "";
+              bComp.textContent = `✓ Test${sc}`;
+              bComp.style.background = "rgba(16,185,129,0.2)";
+              bComp.style.borderColor = "#10b981";
+              bComp.style.color = "#10b981";
+              bComp.title = "Comprehension Test sudah tersimpan — klik untuk buka tanpa pakai kuota AI";
+            } else {
+              bComp.textContent = "📝 Test";
+              bComp.title = "Buat Comprehension Test untuk paragraf ini";
+            }
+          };
+          _setCompBadge(_savedQz);
+          bComp.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (typeof window.lpOpenQuickQuizForText === "function") {
+              window.lpOpenQuickQuizForText(raw.trim(), _qKeyC, (updatedRec) => _setCompBadge(updatedRec));
+            } else if (typeof window.lpOpenAiModal === "function") {
+              window.lpOpenAiModal("quiz");
+            }
+          });
+          row.appendChild(bComp);
           p.appendChild(row);
         });
       };
@@ -39429,8 +39720,11 @@
 <details class="tut-acc"><summary>16. Tablet Display Settings &amp; Instant Presets</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Controls for reading font size, UI scale (80%–130%), density, and Inspector width.</span><p>Tune the layout in <strong>Settings</strong> for desktop or tablet, then save reusable <strong>Presets</strong> for one-click switching.</p><span class="tut-why-badge">🎯 Why it helps: Comfortable typography lets you read longer sessions with far less eye strain.</span></div></details><details class="tut-acc"><summary>17. Import .EPUB Books Automatically into Subtabs</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Upload <code>.epub</code> e-books directly in <strong>+ Import</strong>. LexiPage automatically splits chapters into <strong>Markdown Subtabs</strong> inside the <strong>Books</strong> folder.</span><span class="tut-why-badge">🎯 Why it helps: Reading full English books chapter by chapter with word &amp; WPM tracking accelerates real fluency.</span></div></details><details class="tut-acc"><summary>18. Reading Session Tracker (Strava of Reading) &amp; Quick Shortcuts</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Track reading time, start/end words via the full-essay visual picker, WPM, 30-day heatmap, and peak reading hours in <strong>Dashboard → ⏱ Reading Stats</strong> (with folder filter).</span><span class="tut-tip-badge">⌨ Shortcuts: <code>Alt+1</code> Overview · <code>Alt+R</code> Ranks · <code>Alt+T</code> Reading Stats · <code>Alt+A</code> Activity &amp; SRS · <code>Alt+B</code> Badges · <code>Alt+D</code> Backup &amp; Data.</span></div></details><details class="tut-acc"><summary>19. Offline Dictionary Packs (IndexedDB) &amp; C1–C2 Words (amalgamation, abate)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is &amp; What IndexedDB is:</strong> <strong>IndexedDB</strong> is a permanent "filing cabinet" built into your browser storage—unlike temporary RAM. Because LexiPage stores dictionary packs inside IndexedDB instead of inside the HTML file, you only <strong>import 1 time per device</strong>, the HTML stays light (~1.3 MB) on tablets, and word lookups take &lt;5 ms offline.</span><span class="tut-how-badge"><strong>Pack Sizes &amp; How to Use:</strong> Compact packs (5k–10k words, ~1–3 MB) cover A1–B2. <strong>Full packs (50,000–120,000 words, ~15–40 MB)</strong> cover most <strong>C1–C2</strong> words like <em>amalgamation</em> and <em>to abate</em>. Open <strong>Settings → Backup &amp; Data → Offline Dictionary Packs</strong>, click <strong>Import Dictionary Pack (.json / .jsonl / .zip)</strong>, or test with <strong>Sample C2 Pack (.json)</strong>. Then just click any word in the Reader (or use <strong>Word/Passage</strong>)—offline definitions appear automatically in <strong>Word &amp; Notes</strong> with an <strong>Offline · IndexedDB</strong> badge. Every online <strong>Auto-Fill / Translate</strong> also auto-caches to IndexedDB forever!</span><span class="tut-why-badge">🎯 Why it matters: You can read heavy C1–C2 books on flights or offline without waiting for internet, and your personal vocabulary cards are never overwritten—offline dictionaries complement your cards and online APIs.</span><span class="tut-tip-badge"><strong>✅ Do's:</strong> Keep LexiPage in the same folder/URL · Import 1× per browser/device · Use Full Backup (<code>.zip</code>) before clearing browser data · Use the chunked importer patiently on large 50k–120k packs.<br/><strong>⛔ Don'ts:</strong> Do not use Incognito/Private mode (IndexedDB wipes when closed) · Do not embed 30–80 MB dictionaries directly inside the HTML · Do not clear Site Data/Cookies unless backed up.</span></div></details><details class="tut-acc"><summary>20. Known Words Growth Chart, Batch Fill Settings, Custom UI Colors &amp; Cloud Hosting</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Known Words Growth Chart:</strong> Located at the top of <strong>Dashboard → Overview</strong> right above <em>7-Day Review &amp; Learning Activity</em>. Switch between <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, and <code>All</code>, click <strong>⤢ Expand</strong> for a taller view, and watch the Y-axis baseline auto-adjust as your vocabulary grows.</span><span class="tut-how-badge"><strong>Batch Fill Settings &amp; Custom Colors:</strong> Clicking <strong>Batch Fill (0)</strong> now opens a settings modal first (choose scope, status 0/1–4, max words, Offline IndexedDB priority, and Online fallback). Customize reader colors for <em>Headline</em>, <em>Subheadline</em>, <em>Blockquote</em>, <em>Bold</em>, <em>Code</em>, and <em>Italic</em> with live preview &amp; savable presets in <strong>Settings → Reading</strong>.</span><span class="tut-tip-badge">🚀 <strong>Deploy on Cloudflare Pages / GitHub Pages:</strong> Name this file <code>index.html</code> inside your deploy folder/repo alongside <code>manifest.json</code>, <code>sw.js</code>, and the 3 PNG icons. Served over <code>https://</code>, IndexedDB, AudioDB, DecompressionStream (<code>.jsonl.gz</code>), and all presets work reliably across desktop, tablet, and phone.</span></div></details>
 <details class="tut-acc"><summary>21. Bookmark History, Cross-Subtab Search, Smart Flashcards &amp; Reading Heatmap (Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Bookmark History:</strong> Click the <strong>🕓</strong> history button next to the Bookmark button to revisit previous reading spots with exact subtab name, paragraph number, scroll %, and timestamp — jumping switches subtabs automatically.</span><span class="tut-how-badge"><strong>Cross-Subtab &amp; Smart Review:</strong> Passage search now scans every subtab in multi-chapter books. Flashcard Studio uses Fisher-Yates shuffling with anti-clustering so cards from the same sentence/level don't pile up, and prioritizes sentences from the active passage.</span><span class="tut-why-badge">📊 <strong>Reading Sessions Heatmap:</strong> Open <strong>Dashboard → Reading Stats</strong> for a full-year M–S / Jan–Dec heatmap counting strictly saved reading sessions. All of these work 100% <strong>offline</strong>.</span></div></details>
 <details class="tut-acc"><summary>22. Multi-Provider AI Endpoint, Auto-Fallback &amp; AI Tutor (Offline &amp; Online)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Where to Configure:</strong> Open <strong>Settings → AI Endpoint</strong> to check and rank multiple OpenAI-compatible providers using the <strong>↑ / ↓</strong> priority buttons (saved reliably in <strong>IndexedDB</strong> even when <code>localStorage</code> is full).</span><span class="tut-how-badge"><strong>Offline vs. Online Providers:</strong><br/>• <strong>Offline (Local, Unlimited):</strong> <em>Termux</em> (<code>localhost:8080</code>), <em>Ollama</em> (<code>localhost:11434</code>), <em>LM Studio</em> (<code>localhost:1234</code> + CORS). No API Key needed.<br/>• <strong>Online (Cloud API):</strong> <em>Gemini API</em> (Google AI Studio), <em>Groq</em>, <em>OpenRouter (:free)</em>, <em>Mistral</em>. If provider #1 hits <code>HTTP 429</code> or is offline, LexiPage automatically falls back to the next enabled provider.</span><span class="tut-tip-badge">✨ <strong>AI Tutor Modal:</strong> Supports 5 modes — Context Explanation, Grammar Breakdown, Flashcard Draft, Simplify (B1/B2), and Comprehension Quiz — complete with a live source badge and daily quota estimate.</span></div></details>
-<details class="tut-acc"><summary>23. Cloudflare Pages &amp; GitHub Pages Updates + Top PWA Refresh (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Safe Updating:</strong> Replace <code>index.html</code> inside your <strong>existing</strong> Cloudflare Pages project or GitHub Pages repository (do not create a new URL, or browser storage will separate).</span><span class="tut-how-badge"><strong>Refresh UI Cache Only:</strong> After deploying, open <strong>Settings → Backup &amp; Data</strong> and click the <strong>topmost button</strong> (<em>🔄 Reload Latest Version — Clear UI Cache Only</em>). Your passages, vocab, audio, bookmarks, and AI settings in IndexedDB stay untouched.</span><span class="tut-tip-badge">🌐 <strong>Online Image Fallback:</strong> Remote article images blocked by hotlink/CORS automatically retry via the <code>wsrv.nl</code> proxy while connected online.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s</strong><ul><li>Read material you enjoy (<em>i+1</em>) consistently, even 10 minutes a day.</li><li>Put <strong>.epub</strong> books in a <strong>Books</strong> folder to filter them cleanly in <em>Reading Stats</em>.</li><li>Download a <strong>Full Backup (.zip)</strong> monthly to safeguard both data and cached audio.</li><li>Use <strong>⏱ Track Reading</strong> to build momentum and track your real WPM.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts</strong><ul><li>Don’t import DRM-protected EPUBs (locked store files cannot be parsed in browser).</li><li>Don’t press <strong>Reset All Data</strong> without downloading a fresh backup first.</li><li>Don’t memorize isolated words—always review real <strong>Context Sentences</strong>.</li><li>Don’t leave the session timer running overnight or your WPM average will skew.</li></ul></div></div>` : `<div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (23 Panduan Pemula–Mahir — Offline &amp; Online)</strong>
+<details class="tut-acc"><summary>23. Cloudflare Pages &amp; GitHub Pages Updates + Top PWA Refresh (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Safe Updating:</strong> Replace <code>index.html</code> inside your <strong>existing</strong> Cloudflare Pages project or GitHub Pages repository (do not create a new URL, or browser storage will separate).</span><span class="tut-how-badge"><strong>Refresh UI Cache Only:</strong> After deploying, open <strong>Settings → Backup &amp; Data</strong> and click the <strong>topmost button</strong> (<em>🔄 Reload Latest Version — Clear UI Cache Only</em>). Your passages, vocab, audio, bookmarks, and AI settings in IndexedDB stay untouched.</span><span class="tut-tip-badge">🌐 <strong>Online Image Fallback:</strong> Remote article images blocked by hotlink/CORS automatically retry via the <code>wsrv.nl</code> proxy while connected online.</span></div></details>
+<details class="tut-acc"><summary>24. Interactive Quick Quiz, Multi-Paragraph &amp; Para Tools Comprehension Test</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> A clickable comprehension quiz inside <em>AI Tools</em> and a <strong>📝 Test</strong> button on every paragraph.</span><p>Open <strong>📝 Test</strong> in Para Tools to generate or reopen a saved quiz without spending extra API quota (turns green <strong>✓ Test x/y</strong>). Use <em>Pick Word / Paragraph</em> to check 2+ paragraphs for a combined quiz. Explanation length automatically adapts to <em>Short / Medium / Detail</em> to save tokens.</p><span class="tut-why-badge">🎯 Why it matters: Active testing boosts reading retention while keeping API usage low.</span></div></details>
+<details class="tut-acc"><summary>25. Multiple Additional Notes (General vs Context), Blockquotes &amp; Auto-Preview</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Separate <strong>🌐 General</strong> notes (all passages) from <strong>📍 Context-specific</strong> notes per sentence.</span><p>Switch scope pills above <em>Additional Notes</em>. Notes support Markdown headings, bold, lists, and <code>&gt;</code> blockquotes, and automatically return to <em>Preview</em> when you switch Inspector tabs or finish editing. Inserting from AI Tools includes duplicate protection.</p><span class="tut-why-badge">🎯 Why it matters: Keeps vocabulary notes organized when the same word has different nuances across books.</span></div></details>
+<details class="tut-acc"><summary>26. Long Passages (19k+ Words), API Key Safety &amp; Quiz Truncation Recovery</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Safe performance optimizations and quota protection tips for heavy readers.</span><p>Off-screen paragraphs use CSS <code>content-visibility: auto</code> so long chapters stay responsive without altering your database or PWA resume state. API Keys stay strictly in browser storage (never in backups) — save a copy in your own notes app. If a Quiz <em>Starter Pack</em> JSON truncates, use the per-type <strong>⚡ AI</strong> buttons (anti-duplicate) to continue cleanly, and use <strong>DeepSeek / Local AI</strong> via Batch AI Explanation when cloud quotas run out.</p><span class="tut-why-badge">🎯 Why it matters: Smooth reading, protected API keys, and reliable progress across devices.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s</strong><ul><li>Read material you enjoy (<em>i+1</em>) consistently, even 10 minutes a day.</li><li>Put <strong>.epub</strong> books in a <strong>Books</strong> folder to filter them cleanly in <em>Reading Stats</em>.</li><li>Download a <strong>Full Backup (.zip)</strong> monthly to safeguard both data and cached audio.</li><li>Use <strong>⏱ Track Reading</strong> to build momentum and track your real WPM.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts</strong><ul><li>Don’t import DRM-protected EPUBs (locked store files cannot be parsed in browser).</li><li>Don’t press <strong>Reset All Data</strong> without downloading a fresh backup first.</li><li>Don’t memorize isolated words—always review real <strong>Context Sentences</strong>.</li><li>Don’t leave the session timer running overnight or your WPM average will skew.</li></ul></div></div>` : `<div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+  <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (26 Panduan Pemula–Mahir — Offline &amp; Online)</strong>
   <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">Klik tiap bagian di bawah untuk mempelajari <strong>apa fungsinya</strong>, <strong>cara pakai</strong>, dan <strong>kenapa penting untuk belajar Bahasa Inggris</strong>.</div>
 </div>
 <details class="tut-acc" open><summary>1. Mulai &amp; Import Teks Bahasa Inggris</summary><div class="tut-acc-body"><div class="tut-meta-grid"><span class="tut-what-badge"><strong>Apa itu:</strong> Tempat memasukkan artikel, buku, transkrip podcast, atau catatan ke ruang baca interaktif.</span></div><ol><li>Klik <strong>+ Import</strong> di bar atas.</li><li>Tempel teks biasa / <strong>Markdown</strong> (<code>#</code>, <code>##</code>) atau unggah file <code>.txt</code>, <code>.md</code>, <code>.html</code>.</li><li>Beri judul, pilih <strong>Folder</strong>, dan pecah bacaan panjang ke beberapa <strong>Subtabs / Bab</strong>.</li></ol><span class="tut-why-badge">🎯 Kenapa penting: Membaca materi yang kamu suka (<em>Comprehensible Input</em>) membangun kosakata jauh lebih cepat daripada menghafal daftar kata kering.</span><span class="tut-tip-badge">💡 Tip: Gunakan <code>#</code>/<code>##</code> agar tab <strong>📑 Navigasi</strong> otomatis jadi Daftar Isi interaktif.</span></div></details>
@@ -39451,7 +39745,10 @@
 <details class="tut-acc"><summary>16. Pengaturan Tampilan Tablet &amp; Preset Instan</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Kontrol ukuran font bacaan, skala antarmuka (80%–130%), kepadatan layout, dan lebar panel kanan.</span><p>Di <strong>Settings</strong>, atur tampilan paling nyaman untuk laptop maupun tablet, lalu simpan sebagai <strong>Preset</strong> agar bisa berganti tampilan dalam satu klik.</p><span class="tut-why-badge">🎯 Kenapa penting: Kenyamanan mata saat membaca panjang membuat sesi belajar lebih lama dan tidak cepat lelah.</span></div></details><details class="tut-acc"><summary>17. Import File Buku .EPUB Otomatis jadi Subtab</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Unggah e-book <code>.epub</code> langsung dari menu <strong>+ Import</strong>. LexiPage otomatis memecah tiap bab menjadi <strong>Subtab Markdown</strong> di folder <strong>Books</strong>.</span><span class="tut-why-badge">🎯 Kenapa penting: Membaca buku Inggris asli bab demi bab dengan tracking kata &amp; WPM adalah jalur tercepat menuju kefasihan.</span></div></details><details class="tut-acc"><summary>18. Reading Session Tracker (Strava of Reading) &amp; Shortcut Cepat</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Lacak waktu membaca, kata awal–akhir (via tampilan full passage interaktif), WPM, serta lihat heatmap 30 hari &amp; jam baca puncak di <strong>Dashboard → ⏱ Reading Stats</strong> (bisa difilter per folder).</span><span class="tut-tip-badge">⌨ Shortcut Cepat: <code>Alt+1</code> Overview · <code>Alt+R</code> Ranks · <code>Alt+T</code> Reading Stats · <code>Alt+A</code> Activity &amp; SRS · <code>Alt+B</code> Badges · <code>Alt+D</code> Backup &amp; Data.</span></div></details><details class="tut-acc"><summary>19. Kamus &amp; Sinonim Offline (IndexedDB) — Termasuk Kata C1–C2 (amalgamation, abate)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu &amp; Apa itu IndexedDB:</strong> <strong>IndexedDB</strong> adalah "lemari arsip permanen" bawaan browser di penyimpanan perangkatmu (bukan memori sementara/RAM). Karena kamus disimpan di IndexedDB—bukan ditanam di dalam file HTML—kamu cukup <strong>import 1 kali saja per perangkat</strong> (tidak perlu import ulang tiap sesi). File HTML tetap ringan (~1,3 MB) di tablet dan pencarian 1 kata cuma butuh &lt;5 ms.</span><span class="tut-how-badge"><strong>Pilihan Pack &amp; Cara Pakai:</strong> Pack Ringkas (5k–10k kata, ~1–3 MB) cocok untuk A1–B2. <strong>Pack Lengkap (50.000–120.000 kata, ~15–40 MB)</strong> mencakup mayoritas kata <strong>C1–C2</strong> seperti <em>amalgamation</em> dan <em>to abate</em>. Buka <strong>Settings → Backup &amp; Data → Offline Dictionary Packs</strong>, klik <strong>Import Dictionary Pack (.json / .jsonl / .zip)</strong> (atau coba tombol <strong>Contoh Pack C2 (.json)</strong>). Setelah terpasang, cukup <strong>klik kata di teks bacaan</strong> atau cari lewat <strong>Word/Passage</strong>—definisi &amp; sinonim langsung tampil otomatis di panel <strong>Word &amp; Notes</strong> dengan badge <strong>Offline · IndexedDB</strong>. Hasil lookup online (<strong>Auto-Fill / Translate</strong>) juga otomatis masuk ke <strong>auto-cache</strong>!</span><span class="tut-why-badge">🎯 Mengapa Penting: Kamu bisa membaca buku berat C1–C2 saat di perjalanan/tanpa Wi-Fi tanpa menunggu internet. Kamus offline tidak pernah menimpa kartu vocab pribadi atau kamus online—ketiganya saling melengkapi.</span><span class="tut-tip-badge"><strong>✅ Do's (Anjuran):</strong> Simpan file HTML di folder yang sama · Import 1× saja di tiap perangkat/browser · Rutin <strong>Download Backup (.zip)</strong> · Tunggu progress bar selesai saat import pack besar 50k–120k kata.<br/><strong>⛔ Don'ts (Hindari):</strong> Jangan pakai mode <em>Incognito/Private</em> (IndexedDB terhapus saat tab ditutup) · Jangan tanam file kamus puluhan MB ke dalam HTML · Jangan klik <em>Clear Site Data</em> sebelum backup.</span></div></details><details class="tut-acc"><summary>20. Grafik Known Words Growth, Pop-Up Batch Fill, Custom Warna UI &amp; Hosting Cloud</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Grafik Known Words Growth:</strong> Tampil di <strong>Dashboard → Overview</strong> tepat di atas <em>7-Day Review &amp; Learning Activity</em>. Pilih rentang <code>1 Week</code>, <code>1 Month</code>, <code>3 Months</code>, atau <code>All</code>, klik <strong>⤢ Expand</strong> untuk memperbesar grafik, dan sumbu Y akan otomatis menyesuaikan baseline &amp; batas atas mengikuti jumlah kata Known kamu.</span><span class="tut-how-badge"><strong>Batch Fill Pop-Up &amp; Custom Warna UI:</strong> Tombol <strong>Batch Fill (0)</strong> sekarang membuka pop-up pengaturan terlebih dulu (cakupan passage, filter status 0 / 1–4, batas maksimum kata, prioritas kamus offline IndexedDB, dan fallback online). Warna <em>Headline</em>, <em>Subheadline</em>, <em>Blockquote</em>, <em>Bold</em>, <em>Code</em>, dan <em>Italic</em> bisa diubah langsung dengan live preview &amp; simpan preset di <strong>Settings → Reading</strong>.</span><span class="tut-tip-badge">🚀 <strong>Deploy di Cloudflare Pages &amp; GitHub Pages:</strong> Simpan file HTML ini sebagai <code>index.html</code> bersama <code>manifest.json</code>, <code>sw.js</code>, dan 3 ikon PNG. Karena berjalan lewat <code>https://</code>, IndexedDB, AudioDB, streaming <code>.jsonl.gz</code>, dan semua preset bekerja stabil di laptop, tablet, maupun HP.</span></div></details>
 <details class="tut-acc"><summary>21. Riwayat Bookmark, Pencarian Lintas Subtab, Flashcard Pintar &amp; Heatmap Bacaan (Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Riwayat Bookmark:</strong> Klik tombol riwayat (<strong>🕓</strong>) di dekat tombol Bookmark untuk melihat posisi baca sebelumnya lengkap dengan nama subtab, nomor paragraf, persen scroll, dan tanggal/jam — saat diklik, subtab langsung berpindah otomatis.</span><span class="tut-how-badge"><strong>Lintas Subtab &amp; Acak Anti-Clustering:</strong> Pencarian di dalam passage kini memindai seluruh subtab buku multi-bab. Flashcard Studio memakai pengacakan <em>Fisher-Yates</em> anti-clustering agar kartu dari kalimat/level sama tidak menumpuk, dan memprioritaskan kalimat dari passage aktif.</span><span class="tut-why-badge">📊 <strong>Reading Sessions Heatmap:</strong> Buka <strong>Dashboard → Reading Stats</strong> untuk melihat heatmap tahunan (Sen–Min / Jan–Des) khusus sesi membaca yang disimpan. Seluruh fitur ini berjalan 100% <strong>offline</strong>.</span></div></details>
 <details class="tut-acc"><summary>22. Multi-Provider AI Endpoint, Auto-Fallback &amp; AI Tutor (Offline &amp; Online)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Tempat Pengaturan:</strong> Buka tab baru <strong>Settings → AI Endpoint</strong> untuk mencentang dan mengatur urutan prioritas provider memakai tombol <strong>↑ / ↓</strong> (tersimpan aman di <strong>IndexedDB</strong> meski <code>localStorage</code> penuh).</span><span class="tut-how-badge"><strong>Pilihan Offline vs Online:</strong><br/>• <strong>Offline (Lokal, Unlimited):</strong> <em>Termux</em> (<code>localhost:8080</code>), <em>Ollama</em> (<code>localhost:11434</code>), <em>LM Studio</em> (<code>localhost:1234</code> + CORS). Tanpa API Key.<br/>• <strong>Online (Cloud API):</strong> <em>Gemini API</em> (Google AI Studio), <em>Groq</em>, <em>OpenRouter (:free)</em>, <em>Mistral</em>. Jika provider #1 limit (<code>HTTP 429</code>) atau offline, sistem otomatis pindah ke provider aktif berikutnya.</span><span class="tut-tip-badge">✨ <strong>Modal AI Tutor:</strong> 5 mode — Penjelasan Konteks, Bedah Grammar, Draf Flashcard, Sederhanakan (B1/B2), dan Kuis Bacaan — lengkap dengan badge sumber, latency, dan estimasi kuota harian.</span></div></details>
-<details class="tut-acc"><summary>23. Update di Cloudflare Pages &amp; GitHub Pages + Tombol Refresh PWA Teratas (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Update Aman:</strong> Timpa file <code>index.html</code> pada project <strong>Cloudflare Pages</strong> atau repo <strong>GitHub Pages</strong> yang <strong>sudah ada</strong> (jangan buat URL baru agar data lokal tidak terpisah).</span><span class="tut-how-badge"><strong>Hapus Cache UI Saja:</strong> Setelah selesai deploy, buka <strong>Settings → Backup &amp; Data</strong> dan klik tombol <strong>paling atas</strong> (<em>🔄 Muat Ulang Versi Terbaru — Hapus Cache UI Saja</em>). Data bacaan, vocab, audio, bookmark, dan setting AI di IndexedDB tetap aman.</span><span class="tut-tip-badge">🌐 <strong>Proxy Gambar Online:</strong> Gambar artikel web yang terblokir hotlink/CORS otomatis dicoba ulang lewat proxy <code>wsrv.nl</code> saat online.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s (Lakukan)</strong><ul><li>Baca materi yang kamu sukai (<em>i+1</em>) secara rutin meski 10 menit/hari.</li><li>Simpan file <strong>.epub</strong> di folder <strong>Books</strong> agar mudah difilter di <em>Reading Stats</em>.</li><li>Unduh <strong>Backup Lengkap (.zip)</strong> sebulan sekali untuk mengamankan audio + data.</li><li>Gunakan <strong>⏱ Track Reading</strong> untuk membangun kebiasaan &amp; memantau WPM asli.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts (Hindari)</strong><ul><li>Jangan import EPUB ber-DRM (file terkunci toko buku tidak bisa dibaca browser).</li><li>Jangan klik <strong>Reset All Data</strong> sebelum mengunduh backup terbaru.</li><li>Jangan menghafal kata tanpa konteks kalimat—selalu cek tab biru <strong>Context Sentences</strong>.</li><li>Jangan lupa hentikan/simpan timer sesi baca saat selesai agar WPM tetap akurat.</li></ul></div></div>`;
+<details class="tut-acc"><summary>23. Update di Cloudflare Pages &amp; GitHub Pages + Tombol Refresh PWA Teratas (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Update Aman:</strong> Timpa file <code>index.html</code> pada project <strong>Cloudflare Pages</strong> atau repo <strong>GitHub Pages</strong> yang <strong>sudah ada</strong> (jangan buat URL baru agar data lokal tidak terpisah).</span><span class="tut-how-badge"><strong>Hapus Cache UI Saja:</strong> Setelah selesai deploy, buka <strong>Settings → Backup &amp; Data</strong> dan klik tombol <strong>paling atas</strong> (<em>🔄 Muat Ulang Versi Terbaru — Hapus Cache UI Saja</em>). Data bacaan, vocab, audio, bookmark, dan setting AI di IndexedDB tetap aman.</span><span class="tut-tip-badge">🌐 <strong>Proxy Gambar Online:</strong> Gambar artikel web yang terblokir hotlink/CORS otomatis dicoba ulang lewat proxy <code>wsrv.nl</code> saat online.</span></div></details>
+<details class="tut-acc"><summary>24. Quick Quiz Interaktif, Multi-Paragraf &amp; Comprehension Test di Para Tools</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Kuis pilihan ganda aktif di dalam <em>AI Tools</em> sekaligus tombol <strong>📝 Test</strong> di tiap paragraf.</span><p>Klik <strong>📝 Test</strong> di Para Tools untuk membuat atau membuka ulang kuis tersimpan tanpa memakan kuota AI lagi (tombol menyala hijau <strong>✓ Test x/y</strong>). Gunakan <em>Pilih Kata / Paragraf</em> untuk mencentang 2+ paragraf sekaligus. Panjang penjelasan setelah submit otomatis mengikuti pilihan <em>Singkat / Medium / Detail</em> agar hemat token.</p><span class="tut-why-badge">🎯 Kenapa penting: Melatih pemahaman secara aktif sekaligus menjaga pemakaian kuota API tetap irit.</span></div></details>
+<details class="tut-acc"><summary>25. Multiple Additional Notes (General vs Konteks), Kutipan &gt; &amp; Auto-Preview</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Pemisahan catatan <strong>🌐 General</strong> (berlaku lintas semua passage) dan <strong>📍 Konteks ini</strong> (khusus kalimat aktif).</span><p>Gunakan tombol scope di atas kolom <em>Additional Notes</em>. Mendukung Markdown lengkap termasuk kutipan <code>&gt;</code>, otomatis kembali ke mode <em>Preview</em> saat berpindah tab Inspector atau selesai mengetik, dan tombol <em>Masukkan ke Additional Notes</em> dari AI Tools sudah anti-duplikat.</p><span class="tut-why-badge">🎯 Kenapa penting: Catatan kosakata tetap rapi walau satu kata punya nuansa berbeda di buku atau artikel lain.</span></div></details>
+<details class="tut-acc"><summary>26. Passage Panjang (19k+ Kata), Keamanan API Key &amp; Solusi Quiz Terpotong</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Optimasi performa bacaan panjang dan panduan aman mengelola kuota API.</span><p>Paragraf di luar layar memakai <code>content-visibility: auto</code> agar bab panjang lebih ringan tanpa memengaruhi database atau posisi terakhir PWA. API Key hanya tersimpan di browser (tidak ikut backup) — sebaiknya catat di aplikasi catatan pribadi. Bila <em>Starter Pack</em> Quiz terpotong di tengah JSON, lanjutkan pakai tombol <strong>⚡ AI per tipe soal</strong> (anti-duplikat) atau gunakan <strong>DeepSeek / AI Lokal</strong> melalui panduan Batch AI.</p><span class="tut-why-badge">🎯 Kenapa penting: Membaca tetap mulus, API Key aman, dan progres tetap utuh.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s (Lakukan)</strong><ul><li>Baca materi yang kamu sukai (<em>i+1</em>) secara rutin meski 10 menit/hari.</li><li>Simpan file <strong>.epub</strong> di folder <strong>Books</strong> agar mudah difilter di <em>Reading Stats</em>.</li><li>Unduh <strong>Backup Lengkap (.zip)</strong> sebulan sekali untuk mengamankan audio + data.</li><li>Gunakan <strong>⏱ Track Reading</strong> untuk membangun kebiasaan &amp; memantau WPM asli.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts (Hindari)</strong><ul><li>Jangan import EPUB ber-DRM (file terkunci toko buku tidak bisa dibaca browser).</li><li>Jangan klik <strong>Reset All Data</strong> sebelum mengunduh backup terbaru.</li><li>Jangan menghafal kata tanpa konteks kalimat—selalu cek tab biru <strong>Context Sentences</strong>.</li><li>Jangan lupa hentikan/simpan timer sesi baca saat selesai agar WPM tetap akurat.</li></ul></div></div>`;
         }
 
         // Switch PS Controller guide between ID and EN
@@ -55386,6 +55683,11 @@ const _v385Esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replac
       <div id="lpQzStarterApiStatus" style="display:none;margin-top:8px;font-size:0.77rem;font-weight:600;color:var(--qz-muted);"></div>
     </div>
 
+    <div style="border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.1);border-radius:10px;padding:8px 11px;font-size:0.77rem;line-height:1.5;margin-bottom:10px;">
+      <strong>⚠️ Estimasi Pemakaian Token / Limit API AI:</strong><br/>
+      • <strong>Starter Pack penuh</strong> (seluruh passage + 7 tipe soal) membutuhkan output sangat panjang — setara <strong>±8–12× Explain in Context</strong>, <strong>±6–10× Simplify paragraf</strong>, atau <strong>±5–8× Quick Quiz</strong>. Rentan terpotong pada model dengan batas output kecil.<br/>
+      • <strong>Tips Hemat &amp; Anti-Terpotong:</strong> gunakan tombol <strong>⚡ AI per tipe soal</strong> di bawah (setara <strong>±2–3× Explain</strong>), atau pakai <em>Copy Starter Pack Prompt</em> ke ChatGPT/Gemini/DeepSeek web untuk hasil JSON utuh.
+    </div>
     <!-- Append per Type -->
     <div class="lp-qz-card-box">
       <h4>2. Tambah Soal Baru per Tipe (Anti-Duplikat · Lengkapi s.d. 10/tipe)</h4>
@@ -57259,14 +57561,19 @@ ${document.getElementById("lpQzChkIncludeText")?.checked !== false ? ("PASSAGE:\
         impSt.textContent = `⏳ Sedang meminta ${label} dari AI API...`;
       }
       try {
+        const isStarter = /starter/i.test(String(label || ""));
         const res = await window.lpAiAskWithFallback(
           prompt,
           "You are an IELTS Reading test generator. Return ONLY valid raw JSON matching the requested schema.",
-          { maxTokens: 4000, timeoutMs: 90000 }
+          { maxTokens: isStarter ? 16000 : 8192, timeoutMs: isStarter ? 120000 : 90000 }
         );
         if (res && res.ok) {
           if (impTa) impTa.value = res.text;
-          const msg = `✅ ${label} selesai via 🤖 ${res.providerName} · ${res.model} · ${res.ms} ms — periksa di bawah lalu klik Import ke Bank Soal.`;
+          const trimmed = String(res.text || "").trim().replace(/```$/, "").trim();
+          const looksTrunc = trimmed && !/[}\]]\s*$/.test(trimmed);
+          const msg = looksTrunc
+            ? `⚠️ ${label} via ${res.providerName} (${res.model}) kemungkinan TERPOTONG di tengah. Coba tombol ⚡ AI per tipe soal di bagian #2 (lebih pendek & aman) atau gunakan Copy Prompt.`
+            : `✅ ${label} selesai via 🤖 ${res.providerName} · ${res.model} · ${res.ms} ms — periksa di bawah lalu klik Import ke Bank Soal.`;
           if (statusEl) { statusEl.style.display = "block"; statusEl.textContent = msg; }
           if (impSt) {
             impSt.style.display = "block";
@@ -59256,7 +59563,62 @@ FORMAT JSON WAJIB:
     flex-wrap: wrap;
   }
   .lp-ai-meta { font-size: 11.5px; opacity: 0.78; }
-</style>
+    /* v4.06: Safe off-screen paragraph rendering optimization for long passages (19k+ words) */
+    #readerBody .reader-block-wrap,
+    #readerBody > p {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 120px;
+    }
+    .lp-note-scope-bar {
+      display: flex;
+      gap: 6px;
+      margin: 4px 0 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lp-note-scope-btn {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all .15s ease;
+    }
+    .lp-note-scope-btn.is-active {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.16);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .lp-note-scope-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .lp-ai-multi-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.1);
+      font-size: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(6px);
+    }
+  </style>
 
 <div class="lp-ai-modal-backdrop" id="lpAiModal" role="dialog" aria-modal="true" aria-labelledby="lpAiModalTitle">
   <div class="lp-ai-modal" style="max-height:90vh;display:flex;flex-direction:column;overflow:hidden;">
@@ -59315,7 +59677,7 @@ FORMAT JSON WAJIB:
     </div>
   </div>
 </div>
-<div class="lp-ai-modal-backdrop" id="lpAiQuickProvModal" style="z-index:10098;">
+<div class="lp-ai-modal-backdrop" id="lpAiQuickProvModal" style="z-index:99994;">
   <div class="lp-ai-modal" style="max-width:560px;max-height:82vh;display:flex;flex-direction:column;">
     <div class="lp-ai-modal-head">
       <div style="font-weight:700;font-size:14px;">⚙️ Pilih &amp; Urutkan Provider AI (Sync)</div>
@@ -59330,7 +59692,7 @@ FORMAT JSON WAJIB:
     </div>
   </div>
 </div>
-<div class="lp-ai-modal-backdrop" id="lpAiPickerModal" style="z-index:10095;">
+<div class="lp-ai-modal-backdrop" id="lpAiPickerModal" style="z-index:99992;">
   <div class="lp-ai-modal" style="max-width:680px;max-height:84vh;display:flex;flex-direction:column;">
     <div class="lp-ai-modal-head">
       <div style="font-weight:700;font-size:14px;">🎯 Pilih Kata / Paragraf dari Passage</div>
@@ -59958,6 +60320,7 @@ FORMAT JSON WAJIB:
   let currentMode = "context";
   let lastRawOutput = "";
   let lastAiSource = null;
+  let lastInsertedSig = "";
   let isEditOutMode = false;
 
   const PROMPTS = {
@@ -59979,7 +60342,15 @@ FORMAT JSON WAJIB:
     },
     quiz: {
       sys: "You create reading comprehension quizzes. Output ONLY a valid JSON array with no extra prose.",
-      build: (t) => `Berdasarkan teks berikut, buat 3 soal pilihan ganda untuk menguji pemahaman bacaan. Balas HANYA dengan JSON array valid format berikut:\n\`\`\`json\n[{"question":"...","options":["A. ...","B. ...","C. ...","D. ..."],"answer":"A","explanation":"..."}]\n\`\`\`\n\nTeks:\n${t}`
+      build: (t) => {
+        const len = document.getElementById("lpAiLenSel")?.value || "medium";
+        const expHint = len === "short"
+          ? "1 kalimat singkat kenapa benar (hemat token)."
+          : (len === "detail"
+            ? "kutipan kalimat bukti dari teks + penjelasan detail kenapa benar & kenapa opsi lain salah."
+            : "1-2 kalimat alasan jelas dengan petunjuk bukti dari teks.");
+        return `Berdasarkan teks berikut, buat 3 soal pilihan ganda untuk menguji pemahaman bacaan. Untuk field "explanation", tulis: ${expHint} Balas HANYA dengan JSON array valid format berikut:\n\`\`\`json\n[{"question":"...","options":["A. ...","B. ...","C. ...","D. ..."],"answer":"A","explanation":"..."}]\n\`\`\`\n\nTeks:\n${t}`;
+      }
     }
   };
 
@@ -60139,6 +60510,9 @@ FORMAT JSON WAJIB:
       scoreBadge.textContent = `${cheer} Skor: ${right}/${items.length} (${pct}%)`;
       subBtn.style.display = "none";
       resetBtn.style.display = "inline-flex";
+      if (typeof window.__lpSaveQuickQuizScore === "function") {
+        window.__lpSaveQuickQuizScore(right, items.length);
+      }
     });
     resetBtn.addEventListener("click", () => renderInteractiveQuiz(container, items, passageText));
 
@@ -60190,6 +60564,45 @@ FORMAT JSON WAJIB:
     modal.classList.add("is-open");
   }
   window.lpOpenAiModal = openAiModal;
+  let activeQuizCacheKey = "";
+  let activeQuizBadgeCb = null;
+  function getActivePassageObjSafe() {
+    try { return typeof getActiveText === "function" ? getActiveText() : null; } catch (_) { return null; }
+  }
+  window.__lpSaveQuickQuizScore = function(right, total) {
+    if (!activeQuizCacheKey) return;
+    const pObj = getActivePassageObjSafe();
+    if (!pObj) return;
+    pObj.quickQuizCache = pObj.quickQuizCache || {};
+    const cur = pObj.quickQuizCache[activeQuizCacheKey] || { raw: lastRawOutput };
+    cur.raw = lastRawOutput || cur.raw;
+    cur.lastScore = right;
+    cur.total = total;
+    cur.testedAt = Date.now();
+    pObj.quickQuizCache[activeQuizCacheKey] = cur;
+    if (typeof saveState === "function") saveState();
+    if (typeof activeQuizBadgeCb === "function") activeQuizBadgeCb(cur);
+  };
+  window.lpOpenQuickQuizForText = function(text, cacheKey, onUpdate) {
+    activeQuizCacheKey = cacheKey || text.trim().slice(0, 400);
+    activeQuizBadgeCb = typeof onUpdate === "function" ? onUpdate : null;
+    const modal = document.getElementById("lpAiModal");
+    if (!modal) return;
+    currentMode = "quiz";
+    modal.querySelectorAll(".lp-ai-tab").forEach(t => t.classList.toggle("is-active", t.dataset.aiMode === "quiz"));
+    const inp = document.getElementById("lpAiInput");
+    if (inp) inp.value = cleanUiNoise(text).slice(0, 1800);
+    const pObj = getActivePassageObjSafe();
+    const saved = pObj && pObj.quickQuizCache && pObj.quickQuizCache[activeQuizCacheKey];
+    if (saved && saved.raw) {
+      lastRawOutput = saved.raw;
+      isEditOutMode = false;
+      syncAiOutputView();
+    }
+    updateLivePromptPreview();
+    updateMeta();
+    modal.classList.add("is-open");
+  };
 
   function openWordPicker() {
     const pk = document.getElementById("lpAiPickerModal");
@@ -60200,14 +60613,51 @@ FORMAT JSON WAJIB:
     if (!paras.length) {
       body.innerHTML = `<div style="opacity:.75;font-size:12.5px;">Tidak ada paragraf aktif di reader.</div>`;
     } else {
+      const multiSel = new Set();
+      const multiBar = document.createElement("div");
+      multiBar.className = "lp-ai-multi-bar";
+      const multiLbl = document.createElement("span");
+      multiLbl.textContent = "Centang 2+ paragraf untuk Quick Quiz gabungan";
+      const multiBtn = document.createElement("button");
+      multiBtn.type = "button";
+      multiBtn.className = "btn btn-xs btn-primary";
+      multiBtn.textContent = "Gunakan 0 paragraf";
+      multiBtn.disabled = true;
+      multiBtn.addEventListener("click", () => {
+        const joined = Array.from(multiSel).sort((a, b) => a.idx - b.idx).map(x => `[Paragraf ${x.idx + 1}] ${x.txt}`).join("\n\n");
+        if (!joined) return;
+        document.getElementById("lpAiInput").value = joined.slice(0, 4500);
+        if (currentMode === "quiz") activeQuizCacheKey = "";
+        updateLivePromptPreview();
+        pk.classList.remove("is-open");
+      });
+      multiBar.appendChild(multiLbl);
+      multiBar.appendChild(multiBtn);
+      body.appendChild(multiBar);
+
       paras.forEach((p, idx) => {
         const cleanP = cleanUiNoise(p.innerText);
         if (!cleanP || cleanP.length < 4) return;
         const card = document.createElement("div");
         card.style.cssText = "border:1px solid rgba(148,163,184,0.22);border-radius:10px;padding:8px 10px;background:rgba(15,23,42,0.3);";
         const head = document.createElement("div");
-        head.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;opacity:.78;";
-        head.innerHTML = `<span>Paragraf ${idx + 1}</span>`;
+        head.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;opacity:.9;";
+        const leftLbl = document.createElement("label");
+        leftLbl.style.cssText = "display:inline-flex;align-items:center;gap:6px;cursor:pointer;";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        const entryP = { idx, txt: cleanP.slice(0, 900) };
+        cb.addEventListener("change", () => {
+          if (cb.checked) multiSel.add(entryP); else multiSel.delete(entryP);
+          multiBtn.disabled = multiSel.size === 0;
+          multiBtn.textContent = `Gunakan ${multiSel.size} paragraf`;
+          multiLbl.textContent = multiSel.size ? `${multiSel.size} paragraf dipilih untuk digabung` : "Centang 2+ paragraf untuk Quick Quiz gabungan";
+        });
+        leftLbl.appendChild(cb);
+        const spanLbl = document.createElement("span");
+        spanLbl.textContent = `Paragraf ${idx + 1}`;
+        leftLbl.appendChild(spanLbl);
+        head.appendChild(leftLbl);
         const useP = document.createElement("button");
         useP.type = "button";
         useP.className = "btn btn-xs";
@@ -60412,6 +60862,7 @@ FORMAT JSON WAJIB:
     });
 
     document.getElementById("lpAiInsertNoteBtn")?.addEventListener("click", () => {
+      const insBtn = document.getElementById("lpAiInsertNoteBtn");
       const md = (isEditOutMode && rawTa ? rawTa.value : lastRawOutput || "").trim();
       if (!md) {
         if (typeof showToast === "function") showToast("Belum ada hasil AI untuk dimasukkan.");
@@ -60426,11 +60877,23 @@ FORMAT JSON WAJIB:
         ? `\n\n*— Sumber AI: ${lastAiSource.providerName} (${lastAiSource.model})*`
         : "";
       const finalMd = md.includes("Sumber AI:") ? md : (md + srcFooter);
+      const sig = `${document.getElementById("inspWord")?.textContent || ""}::${md.slice(0, 120)}`;
       const existing = (noteTa.value || "").trim();
+      // Duplicate guard: never insert the exact same AI explanation twice!
+      if (lastInsertedSig === sig || (md.length >= 25 && existing.includes(md.slice(0, Math.min(80, md.length))))) {
+        if (insBtn) { insBtn.textContent = "✅ Sudah Masuk ke Notes"; insBtn.disabled = true; }
+        if (typeof showToast === "function") showToast("ℹ️ Hasil ini sudah ada di Additional Notes (tidak diduplikasi).");
+        return;
+      }
       noteTa.value = existing ? `${existing}\n\n---\n\n${finalMd}` : finalMd;
       noteTa.dispatchEvent(new Event("input", { bubbles: true }));
       noteTa.dispatchEvent(new Event("change", { bubbles: true }));
       if (typeof syncInspNoteDisplay === "function") syncInspNoteDisplay("preview");
+      lastInsertedSig = sig;
+      if (insBtn) {
+        insBtn.textContent = "✅ Sudah Masuk ke Notes";
+        insBtn.disabled = true;
+      }
       if (typeof showToast === "function") showToast("✅ Hasil AI dimasukkan ke Additional Notes (Markdown)!");
     });
 
@@ -60459,9 +60922,24 @@ FORMAT JSON WAJIB:
         badge.textContent = `🤖 Sumber: ${res.providerName} · ${res.model} · ${res.ms} ms${fbNote}`;
         badge.classList.add("is-show");
         lastAiSource = { providerName: res.providerName, model: res.model, ms: res.ms };
+        lastInsertedSig = "";
+        const insBtnR = document.getElementById("lpAiInsertNoteBtn");
+        if (insBtnR) { insBtnR.textContent = "➕ Masukkan ke Additional Notes"; insBtnR.disabled = false; }
         lastRawOutput = res.text;
         rawTa.value = res.text;
-        syncAiOutputView();
+      if (currentMode === "quiz") {
+        const pObjQ = getActivePassageObjSafe();
+        const kQ = activeQuizCacheKey || (document.getElementById("lpAiInput")?.value || "").trim().slice(0, 400);
+        if (pObjQ && kQ) {
+          activeQuizCacheKey = kQ;
+          pObjQ.quickQuizCache = pObjQ.quickQuizCache || {};
+          const prev = pObjQ.quickQuizCache[kQ] || {};
+          pObjQ.quickQuizCache[kQ] = { raw: res.text, lastScore: prev.lastScore ?? null, total: prev.total ?? null, savedAt: Date.now() };
+          if (typeof saveState === "function") saveState();
+          if (typeof activeQuizBadgeCb === "function") activeQuizBadgeCb(pObjQ.quickQuizCache[kQ]);
+        }
+      }
+      syncAiOutputView();
       } else {
         lastRawOutput = "";
         out.textContent = `❌ ${res.error}`;
