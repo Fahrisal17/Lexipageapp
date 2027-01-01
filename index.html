@@ -59340,6 +59340,7 @@ FORMAT JSON WAJIB:
   }
 
   let expandedId = "termux";
+  const lastTestStatus = {};
   function renderProvidersList() {
     const box = document.getElementById("lpAiProvList");
     if (!box) return;
@@ -59350,12 +59351,18 @@ FORMAT JSON WAJIB:
       const div = document.createElement("div");
       div.className = "lp-ai-prov" + (p.enabled ? " is-enabled" : "") + (expandedId === p.id ? " is-expanded" : "");
       const barCls = q.pctLeft <= 20 ? "is-low" : (q.pctLeft <= 50 ? "is-warn" : "");
+      const stObj = lastTestStatus[p.id] || null;
+      const stPill = stObj && stObj.cls === "is-ok"
+        ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(16,185,129,0.18);color:#10b981;">● Terhubung</span>`
+        : (stObj && stObj.cls === "is-err"
+            ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(239,68,68,0.18);color:#ef4444;">● Gagal</span>`
+            : "");
       div.innerHTML = `
         <div class="lp-ai-prov-top">
           <label class="lp-ai-prov-name">
             <input type="checkbox" data-act="toggle" ${p.enabled ? "checked" : ""} />
             <span class="lp-ai-prio-badge">#${idx + 1}</span>
-            <span>${p.name}</span>
+            <span>${p.name}</span>${stPill}
           </label>
           <div style="display:flex;gap:4px;align-items:center;">
             <button type="button" class="btn btn-xs" data-act="up" ${idx === 0 ? "disabled" : ""} title="Naikkan prioritas">↑</button>
@@ -59391,7 +59398,7 @@ FORMAT JSON WAJIB:
             <button type="button" class="btn btn-xs" data-act="resetQuota">Reset Hitungan Hari Ini</button>
             <span style="font-size:10.5px;opacity:.7;">${p.hint || ""}</span>
           </div>
-          <div class="lp-ai-status" data-role="status"></div>
+          <div class="lp-ai-status${stObj && stObj.cls ? " " + stObj.cls : ""}" data-role="status">${stObj ? stObj.text : ""}</div>
         </div>
       `;
 
@@ -59444,20 +59451,25 @@ FORMAT JSON WAJIB:
         updateMeta();
       });
       div.querySelector('[data-act="test"]').addEventListener("click", async () => {
-        const st = div.querySelector('[data-role="status"]');
-        st.className = "lp-ai-status";
-        st.textContent = "Mengetes koneksi...";
         const c = loadCfg();
         const curP = c.providers[idx];
+        lastTestStatus[curP.id] = { cls: "", text: "⏳ Mengetes koneksi..." };
+        const st = div.querySelector('[data-role="status"]');
+        if (st) { st.className = "lp-ai-status"; st.textContent = lastTestStatus[curP.id].text; }
         const res = await callSingleProvider(curP, "Reply with exactly: OK", "Connectivity test. Reply one word.", { maxTokens: 16, timeoutMs: 20000 });
         if (res.ok) {
-          recordUsage(curP.id, false);
-          st.className = "lp-ai-status is-ok";
-          st.textContent = `✅ Terhubung (${res.ms} ms) — respon: ${res.text.slice(0, 40)}`;
+          lastTestStatus[curP.id] = {
+            cls: "is-ok",
+            text: `✅ Terhubung (${res.ms} ms) — respon: ${res.text.slice(0, 40)}`
+          };
+          recordUsage(curP.id, false); // re-renders list & preserves lastTestStatus
         } else {
+          lastTestStatus[curP.id] = {
+            cls: "is-err",
+            text: `❌ ${res.error}`
+          };
           if (res.is429) recordUsage(curP.id, true);
-          st.className = "lp-ai-status is-err";
-          st.textContent = `❌ ${res.error}`;
+          else renderProvidersList();
         }
       });
 
@@ -59557,6 +59569,7 @@ FORMAT JSON WAJIB:
   window.lpOpenAiModal = openAiModal;
 
   function injectQuickButtons() {
+    // 1) Inside passage toolbar next to Export AI
     const expAi = document.getElementById("btnExportAI");
     if (expAi && !document.getElementById("btnOpenLpAi")) {
       const btn = document.createElement("button");
@@ -59567,6 +59580,30 @@ FORMAT JSON WAJIB:
       btn.textContent = "✨ AI Tutor";
       btn.addEventListener("click", () => openAiModal("context"));
       expAi.insertAdjacentElement("afterend", btn);
+    }
+    // 2) Directly inside Inspector right next to "→ AI Batch (N)" (always visible when selecting a word!)
+    const inspBatchBtn = document.getElementById("btnOpenAiBatchFromInsp");
+    if (inspBatchBtn && !document.getElementById("btnOpenLpAiInsp")) {
+      const btnInsp = document.createElement("button");
+      btnInsp.type = "button";
+      btnInsp.id = "btnOpenLpAiInsp";
+      btnInsp.className = "btn btn-xs btn-primary";
+      btnInsp.title = "Tanya AI: Explain, Grammar, Card, Simplify, Quiz";
+      btnInsp.textContent = "✨ AI Tutor";
+      btnInsp.addEventListener("click", () => openAiModal("context"));
+      inspBatchBtn.insertAdjacentElement("beforebegin", btnInsp);
+    }
+    // 3) Directly in the always-visible reader toolbar next to Plain Text / Immersive
+    const immBtn = document.getElementById("btnImmersiveMode");
+    if (immBtn && !document.getElementById("btnOpenLpAiReader")) {
+      const btnRd = document.createElement("button");
+      btnRd.type = "button";
+      btnRd.id = "btnOpenLpAiReader";
+      btnRd.className = "btn btn-sm btn-primary";
+      btnRd.title = "Buka AI Tutor (Explain, Grammar, Card, Simplify, Quiz)";
+      btnRd.textContent = "✨ AI Tutor";
+      btnRd.addEventListener("click", () => openAiModal("context"));
+      immBtn.insertAdjacentElement("afterend", btnRd);
     }
   }
 
