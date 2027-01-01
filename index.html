@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.07</title>
+  <title>LexiPage — Interactive English Reader v4.08</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -16513,6 +16513,15 @@
               <span style="font-size:0.74rem;color:var(--text-muted);">OpenAI-compatible · Auto-Fallback · Lokal &amp; Privat</span>
             </div>
 
+            <div style="border:1px solid rgba(16,185,129,0.42);border-radius:10px;padding:10px;background:rgba(16,185,129,0.08);">
+              <strong style="color:#10b981;">🎙️ Info Penting AI TTS (Gemini &amp; Groq Orpheus)</strong>
+              <ul style="margin:6px 0 0 16px;padding:0;">
+                <li><strong>Gemini TTS (<code>gemini-3.8-flash-tts</code>):</strong> endpoint REST API saat ini <strong>belum mendukung <code>systemInstruction</code></strong> (memicu <code>HTTP 400: Developer instruction is not enabled</code>). LexiPage otomatis mengirim <strong>murni teks passage</strong> agar tidak error dan tidak membaca instruksi gaya/aksen <em>out loud</em>. Jika nama suara custom (mis. <em>Voice Design</em> dari web Google AI Studio) ditolak API dengan <code>HTTP 400</code>, kosongkan kolom custom dan gunakan suara preset resmi API (<code>Aoede</code>, <code>Kore</code>, <code>Puck</code>, <code>Charon</code>, <code>Fenrir</code>, <code>Leda</code>).</li>
+                <li><strong>Groq Orpheus (<code>canopylabs/orpheus-v1-english</code>):</strong> jika muncul <code>HTTP 400: requires terms acceptance</code>, itu bukan bug LexiPage — cukup buka <code>console.groq.com</code>, pilih model tersebut, dan klik <strong>Accept Terms</strong> satu kali saja. Ingat juga slot Groq Teks (<code>/chat/completions</code>) terpisah dari Groq TTS (<code>/audio/speech</code>, maks 200 karakter/request).</li>
+                <li><strong>Auto-Fallback Aman:</strong> aktifkan 2+ provider TTS (mis. Gemini → Groq → Deepgram/Speechify). Bila salah satu kena limit <code>HTTP 429</code> atau error, audio tetap otomatis dibuat oleh provider berikutnya.</li>
+              </ul>
+            </div>
+
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;">
               <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
                 <strong style="color:#059669;">📴 Mode Offline (Lokal — Unlimited &amp; Privat)</strong>
@@ -16963,6 +16972,16 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.08 — AI TTS Multi-Provider Studio, Siap TTS, Kompresor Terintegrasi &amp; Rapikan Guide (2027-01-02)</summary>
+            <ul>
+              <li><strong>AI TTS &amp; Voices (4 Provider + Auto-Fallback):</strong> menambahkan slot <strong>Gemini TTS</strong> (<code>gemini-3.8-flash-tts</code>, <code>3.8-flash-lite-tts</code>, <code>2.5-flash-preview-tts</code>), <strong>Groq Orpheus</strong> (<code>canopylabs/orpheus-v1-english</code>), <strong>Deepgram Aura-2 / Aura-1</strong>, dan <strong>Speechify Simba (3.5 / 3.2 / 3.0)</strong> lengkap dengan opsi pakai ulang API Key Gemini/Groq, tracker kuota karakter/request di <code>LexiPageAiDB</code>, badge <code>⛔ LIMIT HABIS</code> di header slot, serta panduan <code>? Guide</code> per model.</li>
+              <li><strong>Template Model AI Endpoint (Teks) &amp; Migrasi Gemini 2.5:</strong> menambahkan dropdown cepat untuk <strong>Groq Teks</strong> (<code>qwen/qwen3.8-27b</code>, <code>allam-2-7b</code>, <code>openai/gpt-oss-20b/120b</code>) dan <strong>Gemini Teks</strong> (<code>gemini-3.8-flash</code>, <code>3.6-flash</code>, <code>3.5-flash-lite</code>, <code>3.1-flash-lite</code>, <code>4-hydrogen</code>, <code>2.5-flash-lite</code>) dengan saran 1-klik pindah model saat kuota hampir habis.</li>
+              <li><strong>Siap TTS (Prep) &amp; Range Picker:</strong> pembersih otomatis simbol Markdown, blok kode, link, gambar, dan HTML tersembunyi, pemilih rentang paragraf/kalimat, indikator limit dinamis (hijau/kuning/merah), serta Auto-Prompt 2 jalur (Salin Prompt &amp; Rapikan Otomatis via AI Teks LexiPage).</li>
+              <li><strong>AI TTS Generator + Fix Gemini 400 &amp; Suara Akhir:</strong> antarmuka top-down dengan multi-chunk stitching, progress bar &amp; ETA, tombol <code>➕ Pasang ke Passage Aktif</code>, tombol <code>🗜️ Kompres MP3</code> di hasil AI TTS &amp; tiap track Multi-Audio Manager, perbaikan <em>fade-out</em> 20 ms + alignment PCM16 (hilangkan suara kaset rusak di akhir), serta penghapusan <code>systemInstruction</code> pada Gemini TTS REST API agar tidak error HTTP 400 atau membaca instruksi <em>out loud</em>.</li>
+              <li><strong>Integrasi 3 Lokasi &amp; Rapikan Guide/Tutorial:</strong> tombol <strong>AI TTS</strong> terpasang di <em>Passage Reader</em>, <em>Import (Single &amp; Multi-Audio)</em>, dan <em>Multi-Audio Manager</em>; ringkasan <code>v3.89–v4.08</code> didistribusikan langsung ke grup fitur masing-masing, plus tambahan Tutorial <strong>#27</strong> (ID &amp; EN).</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.07 — Link GitHub Repo, Sinkronisasi Versi About &amp; Pembaruan Guide / Tutorial (2027-01-02)</summary>
             <ul>
               <li><strong>About Page &amp; GitHub Repo:</strong> menambahkan tombol <strong>⭐ Give it a star in GitHub repo</strong> menuju <code>github.com/Fahrisal17/Lexipageapp</code> pada halaman About (statis &amp; dinamis) serta menyinkronkan versi <code>v4.07</code> di seluruh judul, About, dan fallback <code>window.__lpLatestVersion</code>.</li>
@@ -17658,7 +17677,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.07</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.08</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -27281,7 +27300,7 @@
             </details>
 
             <details class="guide-group-v347">
-              <summary>🎧 Para Tools, Audio &amp; Cache Offline <span class="g-count">5 fitur</span></summary>
+              <summary>🎧 Para Tools, Audio &amp; Cache Offline <span class="g-count">7 fitur</span></summary>
               <div class="guide-group-body">
                 <div class="guide-why-note"><strong>Mengapa ini penting?</strong> Membaca sambil mendengar (<em>reading-while-listening</em>) banyak diteliti dalam pembelajaran bahasa karena membantu otak menghubungkan ejaan dengan bunyi asli sekaligus meningkatkan kelancaran dan ritme membaca.</div>
                 <div class="guide-feat-grid">
@@ -27295,7 +27314,7 @@
             </details>
 
             <details class="guide-group-v347">
-              <summary>🧠 Flashcard, Catatan &amp; Memori Visual <span class="g-count">6 fitur</span></summary>
+              <summary>🧠 Flashcard, Catatan &amp; Memori Visual <span class="g-count">8 fitur</span></summary>
               <div class="guide-group-body">
                 <div class="guide-why-note"><strong>Mengapa ini penting?</strong> Menggabungkan kata dengan gambar didukung oleh <em>Dual Coding Theory</em> (<em>Allan Paivio</em>), sementara pengulangan berjarak mengikuti <em>Kurva Lupa</em> (<em>Hermann Ebbinghaus</em>) dan sistem interval <em>Sebastian Leitner</em>—membuat kosakata bertahan jauh lebih lama dengan waktu belajar lebih singkat.</div>
                 <div class="guide-feat-grid">
@@ -27304,13 +27323,15 @@
                   <div class="guide-feat-item"><strong>Visual Memory (Gambar di Kartu Kata)</strong><p>Tempelkan gambar pada kartu kosakata supaya otakmu mengingat arti kata lewat gambaran visual, bukan cuma teks.</p></div>
                   <div class="guide-feat-item"><strong>Catatan Grammar &amp; Pola Kalimat</strong><p>Simpan catatan tata bahasa, rumus kalimat, atau contoh penting di satu ruang khusus lengkap dengan pencarian dan peta relasi.</p></div>
                   <div class="guide-feat-item"><strong>Peta Hubungan Kata (Knowledge Graph)</strong><p>Lihat bagaimana kata-kata yang kamu pelajari saling terhubung—cocok untuk memahami sinonim, keluarga kata, dan tema bacaan.</p></div>
+                  <div class="guide-feat-item"><strong>Multiple Additional Notes &amp; Auto-Preview</strong><p>Simpan banyak catatan sekaligus (<em>🌐 General</em> vs <em>📍 Konteks ini</em>) lengkap dengan kutipan <code>&gt;</code> dan auto-preview rapi di setiap kata atau passage.</p></div>
+                  <div class="guide-feat-item"><strong>Pengacakan Flashcard Fisher-Yates</strong><p>Algoritma acak anti-clustering memastikan kartu dari kelompok yang sama tidak muncul bertumpuk terus-menerus saat sesi review.</p></div>
                   <div class="guide-feat-item"><strong>Sentuhan Alami di iPhone &amp; Android</strong><p>Cukup sekali ketuk sengaja untuk menandai kata <em>Known</em> (tidak terpicu saat sedang scroll), dan ketuk dua kali untuk membuka detail arti &amp; catatan.</p></div>
                 </div>
               </div>
             </details>
 
             <details class="guide-group-v347">
-              <summary>✨ Pencarian, Motivasi, Baca Nyaman &amp; Sync <span class="g-count">6 fitur</span></summary>
+              <summary>✨ Pencarian, Motivasi, Baca Nyaman &amp; Sync <span class="g-count">8 fitur</span></summary>
               <div class="guide-group-body">
                 <div class="guide-why-note"><strong>Mengapa ini penting?</strong> Konsistensi kecil setiap hari jauh lebih berpengaruh daripada sesi belajar maraton yang jarang. Streak, pencarian cepat, dan sinkronisasi lintas perangkat membantu kebiasaan membaca tetap hidup ke mana pun kamu pergi.</div>
                 <div class="guide-feat-grid">
@@ -27319,6 +27340,8 @@
                   <div class="guide-feat-item"><strong>15 Font Editorial &amp; 13 Tema Baca</strong><p>Nikmati kenyamanan membaca jangka panjang dengan font kelas majalah dunia dan pilihan tema terang maupun gelap yang ramah mata.</p></div>
                   <div class="guide-feat-item"><strong>Bookmark Paragraf &amp; Peta Bab</strong><p>Tandai paragraf penting dan lompat cepat antar bab atau heading tanpa kehilangan posisi baca terakhirmu.</p></div>
                   <div class="guide-feat-item"><strong>Travel Pack &amp; Export Anki / Backup</strong><p>Bawa bacaan pilihan beserta flashcard ke HP saat bepergian lalu sync balik saat pulang. Tersedia pula export daftar kata ke Anki/CSV dan backup penuh kapan saja.</p></div>
+                  <div class="guide-feat-item"><strong>AI Endpoint Lokal (Offline) &amp; Online Auto-Fallback</strong><p>Mode offline unlimited &amp; privat lewat <em>Termux</em>, <em>Ollama</em>, atau <em>LM Studio</em>; mode online multi-provider (<em>Gemini</em>, <em>Groq</em>, <em>OpenRouter :free</em>, <em>Mistral</em>) dengan prioritas <code>↑/↓</code> dan auto-fallback saat limit <code>HTTP 429</code>.</p></div>
+                  <div class="guide-feat-item"><strong>Keamanan API Key &amp; Update PWA 1-Klik</strong><p>API Key tidak ikut masuk file backup demi keamanan. Setelah update di Cloudflare/GitHub Pages, klik <strong>🔄 Muat Ulang Versi Terbaru</strong> di <em>Settings → Backup &amp; Data</em>.</p></div>
                   <div class="guide-feat-item"><strong>Web-to-Markdown Siap Offline</strong><p>Ubah artikel dari Substack, BBC, atau Smithsonian via <a href="https://markitdown.tech/url-to-markdown#converter" target="_blank" rel="noopener"><strong>markitdown.tech</strong></a> lalu import ke LexiPage untuk langsung belajar kosakata dari berita terbaru secara offline.</p></div>
                 </div>
               </div>
@@ -27377,20 +27400,22 @@
             </details>
 
             <details class="guide-group-v347" open>
-              <summary>🎧 Para Tools, Audio &amp; Cache Offline <span class="g-count">4 fitur</span></summary>
+              <summary>🎧 Para Tools, Audio &amp; Cache Offline <span class="g-count">6 fitur</span></summary>
               <div class="guide-group-body">
                 <div class="guide-why-note"><strong>Mengapa ini penting?</strong> Mendengar paragraf pilihan atau mengecek arti satu kalimat tanpa berpindah aplikasi menjaga konsentrasi (<em>reading flow</em>) tetap utuh—sekaligus menghemat kuota saat dibaca ulang secara offline.</div>
                 <div class="guide-feat-grid">
                   <div class="guide-feat-item"><strong>Para Tools di Setiap Paragraf</strong><p>Aktifkan <strong>Para Tools</strong> untuk memunculkan tombol praktis tepat di bawah paragraf: <strong>Read</strong> (dengarkan paragraf tersebut), pilih aksen <strong>UK / US</strong>, <strong>↓ Audio</strong> (simpan offline), dan <strong>ID</strong> (terjemahkan paragraf itu saja tanpa meninggalkan posisi baca).</p></div>
                   <div class="guide-feat-item"><strong>Audiobook Mode &amp; Multi-Audio Bab</strong><p>Dengarkan bacaanmu seperti buku audio sambil teks otomatis mengikuti suara narator. Atur kecepatan putar sesuai kenyamananmu dan tambahkan banyak file audio per bab.</p></div>
                   <div class="guide-feat-item"><strong>Cache Otomatis Audio, Translate &amp; Gambar</strong><p>Audio paragraf yang sudah diunduh, terjemahan yang sudah dibuka (tanda <strong>ID ✓</strong>), definisi kamus, font, hingga foto artikel otomatis tersimpan di perangkat—siap dibuka ulang dengan cepat tanpa sinyal.</p></div>
+                  <div class="guide-feat-item"><strong>AI TTS Studio &amp; Siap TTS untuk Bab Buku</strong><p>Generate narasi audiobook langsung dari bab atau rentang paragraf pilihan dengan 4 provider AI TTS, indikator kuota real-time, dan auto-fallback.</p></div>
+                  <div class="guide-feat-item"><strong>Kompresor MP3 di Multi-Audio &amp; Hasil TTS</strong><p>Kecilkan file WAV besar menjadi MP3 ringan langsung dari tombol <strong>🗜️</strong> di tiap track Multi-Audio Manager atau hasil AI TTS Generator.</p></div>
                   <div class="guide-feat-item"><strong>Kamus &amp; Terjemahan Cepat Saat Diperlukan</strong><p>Sedang membaca novel atau esai berat dan ketemu satu istilah asing? Cukup ketuk katanya atau buka terjemahan berdampingan (EN ↔ ID) tanpa harus pindah aplikasi.</p></div>
                 </div>
               </div>
             </details>
 
             <details class="guide-group-v347">
-              <summary>🗂️ Perpustakaan, Cover &amp; Rak Buku 3D <span class="g-count">5 fitur</span></summary>
+              <summary>🗂️ Perpustakaan, Cover &amp; Rak Buku 3D <span class="g-count">7 fitur</span></summary>
               <div class="guide-group-body">
                 <div class="guide-why-note"><strong>Mengapa ini penting?</strong> Melihat rak buku yang terisi rapi memberi rasa pencapaian nyata dan mempermudahmu memilih bacaan berikutnya tanpa tenggelam dalam tumpukan artikel acak.</div>
                 <div class="guide-feat-grid">
@@ -27398,13 +27423,15 @@
                   <div class="guide-feat-item"><strong>Cover Otomatis &amp; Rak Buku 3D</strong><p>Sampul buku EPUB dan halaman pertama PDF langsung terpasang otomatis. Semua bacaan berstatus <em>Read</em> dipajang di <strong>Rak Buku 3D</strong> yang serasi dengan seluruh 13 tema.</p></div>
                   <div class="guide-feat-item"><strong>Bookmark Paragraf &amp; Peta Bab</strong><p>Simpan posisi baca atau bagian favorit dengan bookmark paragraf, lalu berpindah cepat antar subtab/bab lewat panel navigasi.</p></div>
                   <div class="guide-feat-item"><strong>Highlight 4 Warna &amp; Catatan Kutipan</strong><p>Tandai kutipan penting dengan warna Kuning, Hijau, Biru, atau Pink lengkap dengan catatan pribadimu—dan tetap bisa diklik kembali di mode polos.</p></div>
+                  <div class="guide-feat-item"><strong>Riwayat Bookmark &amp; Pencarian Lintas Subtab</strong><p>Akses <em>Riwayat Bookmark</em> lintas bab (<code>🕓</code>) dan cari teks di seluruh subtab/chapter sekaligus dalam satu pencarian.</p></div>
+                  <div class="guide-feat-item"><strong>Performa Passage Panjang (19.000+ Kata)</strong><p>Berkat <code>content-visibility: auto</code>, buku panjang tetap ringan dibuka tanpa mengubah database; hasil <em>Simplify</em> &amp; <em>Quick Quiz</em> ikut terbackup dan masuk <em>Travel Pack</em>.</p></div>
                   <div class="guide-feat-item"><strong>Pencarian Cepat Lintas Perpustakaan</strong><p>Temukan kembali judul buku, kutipan, atau kata kunci di seluruh koleksi bacaanmu dalam sekejap.</p></div>
                 </div>
               </div>
             </details>
 
             <details class="guide-group-v347">
-              <summary>📊 Reading Tracker &amp; Statistik Baca <span class="g-count">5 fitur</span></summary>
+              <summary>📊 Reading Tracker &amp; Statistik Baca <span class="g-count">6 fitur</span></summary>
               <div class="guide-group-body">
                 <div class="guide-why-note"><strong>Mengapa ini penting?</strong> Berdasarkan konsep <em>Levels of Processing</em> (<em>Craik &amp; Lockhart</em>), mencatat alasan membaca dan menulis review singkat setelah selesai membuat isi buku jauh lebih membekas dibanding sekadar membaca pasif.</div>
                 <div class="guide-feat-grid">
@@ -27412,13 +27439,14 @@
                   <div class="guide-feat-item"><strong>Fokus ke 1 Folder Favorit (Default View)</strong><p>Punya ratusan artikel? Jadikan satu folder utama (misalnya folder <em>Books</em>) sebagai tampilan default di Reading Stats supaya statistik selalu rapi dan tidak bikin kewalahan.</p></div>
                   <div class="guide-feat-item"><strong>Pelacak Waktu &amp; Kecepatan Baca (WPM)</strong><p>Timer otomatis di Immersive Mode menghitung total durasi membaca dan kecepatan bacamu (kata per menit) setiap sesi—tanpa perlu membuka stopwatch terpisah.</p></div>
                   <div class="guide-feat-item"><strong>Catatan Alasan Baca &amp; Review Pribadi</strong><p>Di menu <strong>Read History</strong> tiap buku, simpan alasan kenapa kamu ingin membacanya serta ulasan atau kesanmu setelah tamat.</p></div>
+                  <div class="guide-feat-item"><strong>Reading Sessions Heatmap Tahunan</strong><p>Visualisasi kalender panas (heatmap) setahun penuh di Dashboard untuk melihat pola dan konsistensi sesi membacamu.</p></div>
                   <div class="guide-feat-item"><strong>Streak, Target XP &amp; Milestone Baca</strong><p>Pantau konsistensi harianmu lewat grafik aktivitas, streak, dan ratusan badge pencapaian yang memotivasi.</p></div>
                 </div>
               </div>
             </details>
 
             <details class="guide-group-v347">
-              <summary>📥 Import, Web-to-Markdown, Travel Pack &amp; Privasi <span class="g-count">6 fitur</span></summary>
+              <summary>📥 Import, Web-to-Markdown, Travel Pack &amp; Privasi <span class="g-count">8 fitur</span></summary>
               <div class="guide-group-body">
                 <div class="guide-why-note"><strong>Mengapa ini penting?</strong> Menyimpan artikel panjang untuk dibaca belakangan secara offline (bebas iklan dan notifikasi) membantumu membangun kebiasaan <em>deep reading</em> di pesawat, perjalanan, maupun waktu luang.</div>
                 <div class="guide-feat-grid">
@@ -27427,6 +27455,8 @@
                   <div class="guide-feat-item"><strong>Simpan Artikel Web untuk Baca Offline</strong><p>Ambil artikel dari <em>Substack</em>, <em>BBC</em>, <em>Smithsonian Magazine</em>, dll. lewat <a href="https://markitdown.tech/url-to-markdown#converter" target="_blank" rel="noopener"><strong>markitdown.tech</strong></a>, lalu import ke LexiPage—menu dan footer otomatis dibersihkan dan foto asli artikel ikut terbawa.</p></div>
                   <div class="guide-feat-item"><strong>Travel Pack — Bawa Bacaan ke HP &amp; Sync Balik</strong><p>Pilih hanya beberapa bacaan untuk dibawa bepergian lengkap dengan catatan, gambar offline, dan audio. Sepulang traveling, import balik—seluruh progres baca, catatan, dan aktivitas flashcard langsung menyatu aman.</p></div>
                   <div class="guide-feat-item"><strong>Editor Gambar Visual &amp; Backup Penuh</strong><p>Sesuaikan ukuran gambar di dalam artikel dengan mudah, dan simpan cadangan penuh seluruh koleksi bacaan, catatan, serta riwayat bacamu kapan saja.</p></div>
+                  <div class="guide-feat-item"><strong>Pembersih PDF/EPUB Pintar &amp; Proxy Gambar wsrv.nl</strong><p>Pembersih artefak otomatis saat import PDF/EPUB (<code>v3.89–v3.90</code>) serta retry otomatis gambar artikel lewat proxy <code>wsrv.nl</code>.</p></div>
+                  <div class="guide-feat-item"><strong>Keamanan API Key &amp; Update PWA 1-Klik</strong><p>API Key tidak pernah ikut file backup. Gunakan tombol <strong>🔄 Muat Ulang Versi Terbaru</strong> di <em>Settings → Backup &amp; Data</em> setelah update di hosting.</p></div>
                   <div class="guide-feat-item"><strong>100% Privat, Bebas Iklan &amp; Multi-Perangkat</strong><p>Semua datamu tersimpan langsung di perangkatmu tanpa akun wajib dan tanpa iklan—tampilan otomatis nyaman di desktop, tablet, maupun iPhone (portrait dan landscape).</p></div>
                 </div>
               </div>
@@ -27440,17 +27470,7 @@
                 <li><strong>Saat pulang:</strong> Export dari HP lalu <em>Import &amp; Sync Balik</em> ke perangkat utama. Semua progres baca, catatan, bookmark, highlight, dan kegiatan flashcard otomatis tergabung tanpa duplikat.</li>
               </ul>
             </div>
-            <div class="guide-callout-v346" style="margin-top:12px;">
-              <h4>⚡ Fitur Terbaru v3.89–v4.07 (Ringkasan Pembelajar Bahasa &amp; Pecinta Buku)</h4>
-              <ul style="margin:0 0 0 18px;padding:0;line-height:1.6;">
-                <li><strong>📴 Fitur Offline (Tanpa Internet):</strong> <em>Riwayat Bookmark</em> lintas subtab (<code>🕓</code>), <em>Reading Sessions Heatmap</em> tahunan di Dashboard, pencarian teks lintas semua subtab, pengacakan Flashcard <em>Fisher-Yates</em> anti-clustering, pembersih PDF/EPUB pintar (<code>v3.89</code>–<code>v3.90</code>), serta <strong>AI Endpoint Lokal</strong> via <em>Termux</em>, <em>Ollama</em>, atau <em>LM Studio</em> (unlimited &amp; privat).</li>
-                <li><strong>🌐 Fitur Online (Butuh Koneksi):</strong> <strong>Multi-Provider AI Endpoint</strong> (<em>Gemini API</em>, <em>Groq</em>, <em>OpenRouter :free</em>, <em>Mistral</em>) dengan <strong>Auto-Fallback</strong> otomatis saat limit <code>HTTP 429</code>, estimasi kuota harian, dan retry otomatis gambar artikel via proxy <code>wsrv.nl</code>.</li>
-                <li><strong>🎓 Untuk Pembelajar Bahasa (v4.03–v4.07):</strong> gunakan <strong>AI Tools</strong> (<em>Explain in Context</em>, <em>Grammar</em>, <em>Simplify</em>, <em>Quick Quiz</em> interaktif multi-paragraf), tombol <strong>📝 Test</strong> (<em>Comprehension Test</em>) &amp; <strong>✓ Simplify</strong> hijau di tiap paragraf, serta <strong>Multiple Additional Notes</strong> (<em>🌐 General</em> vs <em>📍 Konteks ini</em>) lengkap dengan kutipan <code>&gt;</code> &amp; auto-preview.</li>
-                <li><strong>📚 Untuk Pecinta Buku (v4.05–v4.07):</strong> passage panjang (<strong>19.000+ kata</strong>) kini lebih ringan berkat <code>content-visibility: auto</code> tanpa mengubah database atau posisi terakhir PWA. Hasil <em>Simplify</em> dan <em>Quick Quiz</em> ikut terbackup &amp; <em>Travel Pack</em>.</li>
-                <li><strong>🛠 Pengaturan, Keamanan API &amp; Update PWA:</strong> kelola urutan prioritas AI (<code>↑</code>/<code>↓</code>) dan baca <em>Do's &amp; Don'ts</em> + cara cek limit resmi di <strong>Settings → AI Endpoint</strong>. API Key <strong>tidak ikut backup</strong> demi keselamatan (disarankan dicatat di aplikasi catatan pribadi). Di <strong>Quiz</strong>, pakai tombol <strong>⚡ AI per tipe</strong> bila <em>Starter Pack</em> terlalu panjang. Setelah update di <strong>Cloudflare Pages / GitHub Pages</strong>, klik <strong>🔄 Muat Ulang Versi Terbaru</strong> di bagian atas <strong>Settings → Backup &amp; Data</strong>.</li>
-              </ul>
-            </div>
-          </div>
+</div>
         `;
 
         const GUIDE_V346_EN = `
@@ -27744,7 +27764,7 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.07")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.08")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
@@ -39742,7 +39762,16 @@
 <details class="tut-acc"><summary>23. Cloudflare Pages &amp; GitHub Pages Updates + Top PWA Refresh (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Safe Updating:</strong> Replace <code>index.html</code> inside your <strong>existing</strong> Cloudflare Pages project or GitHub Pages repository (do not create a new URL, or browser storage will separate).</span><span class="tut-how-badge"><strong>Refresh UI Cache Only:</strong> After deploying, open <strong>Settings → Backup &amp; Data</strong> and click the <strong>topmost button</strong> (<em>🔄 Reload Latest Version — Clear UI Cache Only</em>). Your passages, vocab, audio, bookmarks, and AI settings in IndexedDB stay untouched.</span><span class="tut-tip-badge">🌐 <strong>Online Image Fallback:</strong> Remote article images blocked by hotlink/CORS automatically retry via the <code>wsrv.nl</code> proxy while connected online.</span></div></details>
 <details class="tut-acc"><summary>24. Interactive Quick Quiz, Multi-Paragraph &amp; Para Tools Comprehension Test</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> A clickable comprehension quiz inside <em>AI Tools</em> and a <strong>📝 Test</strong> button on every paragraph.</span><p>Open <strong>📝 Test</strong> in Para Tools to generate or reopen a saved quiz without spending extra API quota (turns green <strong>✓ Test x/y</strong>). Use <em>Pick Word / Paragraph</em> to check 2+ paragraphs for a combined quiz. Explanation length automatically adapts to <em>Short / Medium / Detail</em> to save tokens.</p><span class="tut-why-badge">🎯 Why it matters: Active testing boosts reading retention while keeping API usage low.</span></div></details>
 <details class="tut-acc"><summary>25. Multiple Additional Notes (General vs Context), Blockquotes &amp; Auto-Preview</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Separate <strong>🌐 General</strong> notes (all passages) from <strong>📍 Context-specific</strong> notes per sentence.</span><p>Switch scope pills above <em>Additional Notes</em>. Notes support Markdown headings, bold, lists, and <code>&gt;</code> blockquotes, and automatically return to <em>Preview</em> when you switch Inspector tabs or finish editing. Inserting from AI Tools includes duplicate protection.</p><span class="tut-why-badge">🎯 Why it matters: Keeps vocabulary notes organized when the same word has different nuances across books.</span></div></details>
-<details class="tut-acc"><summary>26. Long Passages (19k+ Words), API Key Safety &amp; Quiz Truncation Recovery</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Safe performance optimizations and quota protection tips for heavy readers.</span><p>Off-screen paragraphs use CSS <code>content-visibility: auto</code> so long chapters stay responsive without altering your database or PWA resume state. API Keys stay strictly in browser storage (never in backups) — save a copy in your own notes app. If a Quiz <em>Starter Pack</em> JSON truncates, use the per-type <strong>⚡ AI</strong> buttons (anti-duplicate) to continue cleanly, and use <strong>DeepSeek / Local AI</strong> via Batch AI Explanation when cloud quotas run out.</p><span class="tut-why-badge">🎯 Why it matters: Smooth reading, protected API keys, and reliable progress across devices.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s</strong><ul><li>Read material you enjoy (<em>i+1</em>) consistently, even 10 minutes a day.</li><li>Put <strong>.epub</strong> books in a <strong>Books</strong> folder to filter them cleanly in <em>Reading Stats</em>.</li><li>Download a <strong>Full Backup (.zip)</strong> monthly to safeguard both data and cached audio.</li><li>Use <strong>⏱ Track Reading</strong> to build momentum and track your real WPM.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts</strong><ul><li>Don’t import DRM-protected EPUBs (locked store files cannot be parsed in browser).</li><li>Don’t press <strong>Reset All Data</strong> without downloading a fresh backup first.</li><li>Don’t memorize isolated words—always review real <strong>Context Sentences</strong>.</li><li>Don’t leave the session timer running overnight or your WPM average will skew.</li></ul></div></div>` : `<div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+<details class="tut-acc"><summary>27. AI TTS Studio, Siap TTS &amp; Auto-Fallback (Gemini, Groq, Deepgram, Speechify)</summary><div class="tut-body">
+          <p>Turn any passage or selected paragraph range into natural audiobook audio directly inside LexiPage using <strong>Settings → AI Endpoint → AI TTS &amp; Voices</strong> or the <strong>🎙️ AI TTS</strong> buttons inside Passage Reader, Import (Single &amp; Multi-Audio), and Multi-Audio Manager.</p>
+          <ul>
+            <li><strong>Step 1 — Clean with Siap TTS (Prep):</strong> strips Markdown (<code>#</code>, <code>*</code>, <code>_</code>), code blocks, images, links, and hidden HTML before counting characters. Use the <em>Range Picker</em> to pick specific paragraphs/sentences and check the dynamic green/yellow/red quota indicator.</li>
+            <li><strong>Step 2 — Gemini TTS Tips:</strong> the REST API for <code>gemini-3.8-flash-tts</code> does <em>not</em> support <code>systemInstruction</code> (it returns <code>HTTP 400: Developer instruction is not enabled</code>). LexiPage sends pure passage text by default so directives are never read aloud. If a custom Voice Design name from the web UI is rejected by the API, use official preset voices (<code>Aoede</code>, <code>Kore</code>, <code>Puck</code>, <code>Charon</code>, <code>Fenrir</code>, <code>Leda</code>).</li>
+            <li><strong>Step 3 — Groq Orpheus Terms:</strong> Groq separates Text models (<code>/chat/completions</code>) from TTS (<code>canopylabs/orpheus-v1-english</code> on <code>/audio/speech</code>, max 200 chars/req). If you see <code>requires terms acceptance</code>, visit <code>console.groq.com</code> and accept the model terms once.</li>
+            <li><strong>Step 4 — Compress &amp; Attach:</strong> click <strong>🗜️ Kompres MP3</strong> directly on the generated audio (or any local track in Multi-Audio Manager) to shrink large WAV files into lightweight MP3s, then click <strong>➕ Pasang ke Passage Aktif</strong>.</li>
+          </ul>
+        </div></details>
+        <details class="tut-acc"><summary>26. Long Passages (19k+ Words), API Key Safety &amp; Quiz Truncation Recovery</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>What it is:</strong> Safe performance optimizations and quota protection tips for heavy readers.</span><p>Off-screen paragraphs use CSS <code>content-visibility: auto</code> so long chapters stay responsive without altering your database or PWA resume state. API Keys stay strictly in browser storage (never in backups) — save a copy in your own notes app. If a Quiz <em>Starter Pack</em> JSON truncates, use the per-type <strong>⚡ AI</strong> buttons (anti-duplicate) to continue cleanly, and use <strong>DeepSeek / Local AI</strong> via Batch AI Explanation when cloud quotas run out.</p><span class="tut-why-badge">🎯 Why it matters: Smooth reading, protected API keys, and reliable progress across devices.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s</strong><ul><li>Read material you enjoy (<em>i+1</em>) consistently, even 10 minutes a day.</li><li>Put <strong>.epub</strong> books in a <strong>Books</strong> folder to filter them cleanly in <em>Reading Stats</em>.</li><li>Download a <strong>Full Backup (.zip)</strong> monthly to safeguard both data and cached audio.</li><li>Use <strong>⏱ Track Reading</strong> to build momentum and track your real WPM.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts</strong><ul><li>Don’t import DRM-protected EPUBs (locked store files cannot be parsed in browser).</li><li>Don’t press <strong>Reset All Data</strong> without downloading a fresh backup first.</li><li>Don’t memorize isolated words—always review real <strong>Context Sentences</strong>.</li><li>Don’t leave the session timer running overnight or your WPM average will skew.</li></ul></div></div>` : `<div style="background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.32);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
   <strong style="font-size:0.95rem;">📚 Tutorial Lengkap LexiPage English (26 Panduan Pemula–Mahir — Offline &amp; Online)</strong>
   <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">Klik tiap bagian di bawah untuk mempelajari <strong>apa fungsinya</strong>, <strong>cara pakai</strong>, dan <strong>kenapa penting untuk belajar Bahasa Inggris</strong>.</div>
 </div>
@@ -39767,7 +39796,16 @@
 <details class="tut-acc"><summary>23. Update di Cloudflare Pages &amp; GitHub Pages + Tombol Refresh PWA Teratas (Online &amp; Offline)</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Update Aman:</strong> Timpa file <code>index.html</code> pada project <strong>Cloudflare Pages</strong> atau repo <strong>GitHub Pages</strong> yang <strong>sudah ada</strong> (jangan buat URL baru agar data lokal tidak terpisah).</span><span class="tut-how-badge"><strong>Hapus Cache UI Saja:</strong> Setelah selesai deploy, buka <strong>Settings → Backup &amp; Data</strong> dan klik tombol <strong>paling atas</strong> (<em>🔄 Muat Ulang Versi Terbaru — Hapus Cache UI Saja</em>). Data bacaan, vocab, audio, bookmark, dan setting AI di IndexedDB tetap aman.</span><span class="tut-tip-badge">🌐 <strong>Proxy Gambar Online:</strong> Gambar artikel web yang terblokir hotlink/CORS otomatis dicoba ulang lewat proxy <code>wsrv.nl</code> saat online.</span></div></details>
 <details class="tut-acc"><summary>24. Quick Quiz Interaktif, Multi-Paragraf &amp; Comprehension Test di Para Tools</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Kuis pilihan ganda aktif di dalam <em>AI Tools</em> sekaligus tombol <strong>📝 Test</strong> di tiap paragraf.</span><p>Klik <strong>📝 Test</strong> di Para Tools untuk membuat atau membuka ulang kuis tersimpan tanpa memakan kuota AI lagi (tombol menyala hijau <strong>✓ Test x/y</strong>). Gunakan <em>Pilih Kata / Paragraf</em> untuk mencentang 2+ paragraf sekaligus. Panjang penjelasan setelah submit otomatis mengikuti pilihan <em>Singkat / Medium / Detail</em> agar hemat token.</p><span class="tut-why-badge">🎯 Kenapa penting: Melatih pemahaman secara aktif sekaligus menjaga pemakaian kuota API tetap irit.</span></div></details>
 <details class="tut-acc"><summary>25. Multiple Additional Notes (General vs Konteks), Kutipan &gt; &amp; Auto-Preview</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Pemisahan catatan <strong>🌐 General</strong> (berlaku lintas semua passage) dan <strong>📍 Konteks ini</strong> (khusus kalimat aktif).</span><p>Gunakan tombol scope di atas kolom <em>Additional Notes</em>. Mendukung Markdown lengkap termasuk kutipan <code>&gt;</code>, otomatis kembali ke mode <em>Preview</em> saat berpindah tab Inspector atau selesai mengetik, dan tombol <em>Masukkan ke Additional Notes</em> dari AI Tools sudah anti-duplikat.</p><span class="tut-why-badge">🎯 Kenapa penting: Catatan kosakata tetap rapi walau satu kata punya nuansa berbeda di buku atau artikel lain.</span></div></details>
-<details class="tut-acc"><summary>26. Passage Panjang (19k+ Kata), Keamanan API Key &amp; Solusi Quiz Terpotong</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Optimasi performa bacaan panjang dan panduan aman mengelola kuota API.</span><p>Paragraf di luar layar memakai <code>content-visibility: auto</code> agar bab panjang lebih ringan tanpa memengaruhi database atau posisi terakhir PWA. API Key hanya tersimpan di browser (tidak ikut backup) — sebaiknya catat di aplikasi catatan pribadi. Bila <em>Starter Pack</em> Quiz terpotong di tengah JSON, lanjutkan pakai tombol <strong>⚡ AI per tipe soal</strong> (anti-duplikat) atau gunakan <strong>DeepSeek / AI Lokal</strong> melalui panduan Batch AI.</p><span class="tut-why-badge">🎯 Kenapa penting: Membaca tetap mulus, API Key aman, dan progres tetap utuh.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s (Lakukan)</strong><ul><li>Baca materi yang kamu sukai (<em>i+1</em>) secara rutin meski 10 menit/hari.</li><li>Simpan file <strong>.epub</strong> di folder <strong>Books</strong> agar mudah difilter di <em>Reading Stats</em>.</li><li>Unduh <strong>Backup Lengkap (.zip)</strong> sebulan sekali untuk mengamankan audio + data.</li><li>Gunakan <strong>⏱ Track Reading</strong> untuk membangun kebiasaan &amp; memantau WPM asli.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts (Hindari)</strong><ul><li>Jangan import EPUB ber-DRM (file terkunci toko buku tidak bisa dibaca browser).</li><li>Jangan klik <strong>Reset All Data</strong> sebelum mengunduh backup terbaru.</li><li>Jangan menghafal kata tanpa konteks kalimat—selalu cek tab biru <strong>Context Sentences</strong>.</li><li>Jangan lupa hentikan/simpan timer sesi baca saat selesai agar WPM tetap akurat.</li></ul></div></div>`;
+<details class="tut-acc"><summary>27. AI TTS Studio, Siap TTS &amp; Auto-Fallback (Gemini, Groq, Deepgram, Speechify)</summary><div class="tut-body">
+          <p>Ubah passage atau rentang paragraf pilihan menjadi audio narasi natural langsung di LexiPage lewat <strong>Settings → AI Endpoint → AI TTS &amp; Voices</strong> atau tombol <strong>🎙️ AI TTS</strong> di <em>Passage Reader</em>, <em>Import (Single &amp; Multi-Audio)</em>, dan <em>Multi-Audio Manager</em>.</p>
+          <ul>
+            <li><strong>Langkah 1 — Bersihkan di Siap TTS (Prep):</strong> otomatis menghapus simbol Markdown (<code>#</code>, <code>*</code>, <code>_</code>), blok kode, gambar, link, dan tag HTML tersembunyi sebelum karakter dihitung. Gunakan <em>Range Picker</em> untuk memilih paragraf tertentu dan pantau indikator warna kuota (hijau/kuning/merah).</li>
+            <li><strong>Langkah 2 — Info Penting Gemini TTS:</strong> endpoint REST API <code>gemini-3.8-flash-tts</code> <strong>belum mendukung <code>systemInstruction</code></strong> (memicu <code>HTTP 400: Developer instruction is not enabled</code>). LexiPage otomatis mengirim teks passage murni agar tidak error dan tidak membaca instruksi gaya/aksen <em>out loud</em>. Bila nama suara custom dari web AI Studio ditolak API, gunakan suara preset resmi (<code>Aoede</code>, <code>Kore</code>, <code>Puck</code>, <code>Charon</code>, <code>Fenrir</code>, <code>Leda</code>).</li>
+            <li><strong>Langkah 3 — Syarat Groq Orpheus:</strong> di Groq, model Teks (<code>/chat/completions</code>) terpisah dari TTS (<code>canopylabs/orpheus-v1-english</code> di <code>/audio/speech</code>, maks 200 karakter/request). Jika muncul error <code>requires terms acceptance</code>, buka <code>console.groq.com</code> dan klik <strong>Accept Terms</strong> satu kali saja.</li>
+            <li><strong>Langkah 4 — Kompres &amp; Pasang:</strong> gunakan tombol <strong>🗜️ Kompres MP3</strong> di hasil AI TTS maupun tiap track lokal di Multi-Audio Manager untuk mengecilkan file WAV besar menjadi MP3 ringan, lalu klik <strong>➕ Pasang ke Passage Aktif</strong> tanpa perlu download manual.</li>
+          </ul>
+        </div></details>
+        <details class="tut-acc"><summary>26. Passage Panjang (19k+ Kata), Keamanan API Key &amp; Solusi Quiz Terpotong</summary><div class="tut-acc-body"><span class="tut-what-badge"><strong>Apa itu:</strong> Optimasi performa bacaan panjang dan panduan aman mengelola kuota API.</span><p>Paragraf di luar layar memakai <code>content-visibility: auto</code> agar bab panjang lebih ringan tanpa memengaruhi database atau posisi terakhir PWA. API Key hanya tersimpan di browser (tidak ikut backup) — sebaiknya catat di aplikasi catatan pribadi. Bila <em>Starter Pack</em> Quiz terpotong di tengah JSON, lanjutkan pakai tombol <strong>⚡ AI per tipe soal</strong> (anti-duplikat) atau gunakan <strong>DeepSeek / AI Lokal</strong> melalui panduan Batch AI.</p><span class="tut-why-badge">🎯 Kenapa penting: Membaca tetap mulus, API Key aman, dan progres tetap utuh.</span></div></details><div class="tut-dodont-grid"><div class="tut-do-card"><strong>✅ Do’s (Lakukan)</strong><ul><li>Baca materi yang kamu sukai (<em>i+1</em>) secara rutin meski 10 menit/hari.</li><li>Simpan file <strong>.epub</strong> di folder <strong>Books</strong> agar mudah difilter di <em>Reading Stats</em>.</li><li>Unduh <strong>Backup Lengkap (.zip)</strong> sebulan sekali untuk mengamankan audio + data.</li><li>Gunakan <strong>⏱ Track Reading</strong> untuk membangun kebiasaan &amp; memantau WPM asli.</li></ul></div><div class="tut-dont-card"><strong>❌ Don’ts (Hindari)</strong><ul><li>Jangan import EPUB ber-DRM (file terkunci toko buku tidak bisa dibaca browser).</li><li>Jangan klik <strong>Reset All Data</strong> sebelum mengunduh backup terbaru.</li><li>Jangan menghafal kata tanpa konteks kalimat—selalu cek tab biru <strong>Context Sentences</strong>.</li><li>Jangan lupa hentikan/simpan timer sesi baca saat selesai agar WPM tetap akurat.</li></ul></div></div>`;
         }
 
         // Switch PS Controller guide between ID and EN
@@ -63393,15 +63431,13 @@ FORMAT JSON WAJIB:
         if (accent && accentMap[accent]) directive.push(accentMap[accent]);
         else if (accent && accent !== "neutral") directive.push(`Speak with accent: ${accent}.`);
         if (stylePrompt) directive.push(stylePrompt);
-        const sysRule = [
-          "You are a pure Text-to-Speech narrator.",
-          "Read ONLY the user's exact passage text aloud verbatim.",
-          "NEVER speak, repeat, or announce these instructions, accent names, or style notes.",
-          ...directive
-        ].join(" ");
+        // gemini-*-tts models reject systemInstruction with HTTP 400 ("Developer instruction is not enabled").
+        // Keep contents strictly pure passage text by default so directives are NEVER read aloud.
+        const finalText = (opts.includeStyleInText && directive.length)
+          ? `${directive.join(" ")}\n\n${cleanChunk}`
+          : cleanChunk;
         const reqBody = {
-          systemInstruction: { parts: [{ text: sysRule }] },
-          contents: [{ parts: [{ text: cleanChunk }] }],
+          contents: [{ parts: [{ text: finalText }] }],
           generationConfig: {
             responseModalities: ["AUDIO"],
             speechConfig: {
@@ -63717,9 +63753,10 @@ FORMAT JSON WAJIB:
             <ul>
               <li><strong>Langkah 1 — Sumber Teks:</strong> Ambil otomatis dari passage aktif (<em>↻ Dari Passage Aktif</em>) atau rapikan dulu lewat <strong>🧹 Rapikan via Prep</strong> agar simbol Markdown/link/kode tidak ikut terbaca.</li>
               <li><strong>Langkah 2 — Provider &amp; Model:</strong> Pilih satu model manual, atau centang <em>Mode Auto-Fallback</em> supaya otomatis pindah ke provider lain kalau satu sedang error atau limit habis.</li>
-              <li><strong>Langkah 3 — Karakter / Suara:</strong> Pilih suara dari daftar. Khusus <strong>Gemini TTS</strong>, kamu juga bisa mengetik <em>nama suara custom</em> dari Google AI Studio (mis. <code>Nika</code>, <code>Bodi</code>, <code>Lumi</code>, <code>Sola</code>, <code>Koda</code>).</li>
-              <li><strong>Langkah 4 — Aksen &amp; Gaya:</strong> Instruksi aksen &amp; gaya sekarang dikirim tersembunyi melalui <code>systemInstruction</code>, jadi <strong>tidak akan dibaca out loud</strong> sebelum isi cerita!</li>
+              <li><strong>Langkah 3 — Karakter / Suara:</strong> Pilih suara dari daftar preset API (<code>Aoede</code>, <code>Kore</code>, <code>Puck</code>, <code>Charon</code>, <code>Fenrir</code>, <code>Leda</code>). Kamu bisa coba nama suara custom dari Google AI Studio — namun bila REST API menolak dengan <code>HTTP 400</code>, kosongkan kolom custom lalu kembali ke suara preset.</li>
+              <li><strong>Langkah 4 — Aksen &amp; Gaya:</strong> Untuk <strong>Gemini TTS REST API</strong>, Google tidak mengaktifkan <code>systemInstruction</code> (memicu HTTP 400). Jadi secara default LexiPage mengirim <strong>murni teks passage saja</strong> agar tidak error dan tidak pernah dibaca <em>out loud</em>.</li>
               <li><strong>Langkah 5 — Generate, Kompres &amp; Pasang:</strong> Setelah selesai, kamu bisa langsung klik <strong>🗜️ Kompres MP3</strong> (mengecilkan WAV 4 MB jadi ratusan KB) dan <strong>➕ Pasang ke Passage Aktif</strong> tanpa perlu download manual.</li>
+              <li><strong>⚠️ Info Penting Groq Orpheus:</strong> jika muncul error <code>requires terms acceptance</code>, buka <code>console.groq.com</code> → pilih model <code>canopylabs/orpheus-v1-english</code> → klik <strong>Accept Terms</strong> sekali saja.</li>
             </ul>
           </div>
           <!-- 1. Sumber Teks -->
