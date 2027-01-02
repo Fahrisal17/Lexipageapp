@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.14</title>
+  <title>LexiPage — Interactive English Reader v4.16</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15627,7 +15627,7 @@
   <div class="page-measurer" id="pageMeasurer" aria-hidden="true"></div>
 
   <footer class="app-footer">
-    <span><strong>LexiPage</strong> v4.14 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
+    <span><strong>LexiPage</strong> v4.16 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
     <button class="footer-link" id="btnFooterGuide" type="button">Guide</button>
     <button class="footer-link" id="btnFooterChangelog" type="button">Changelog</button>
   </footer>
@@ -17528,6 +17528,24 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.16 — Baca Cepat Tanpa Pop-Up untuk Tombol ✨ AI, Mini Floating Progress Bar &amp; Akses Kompresor Setelah Audio Siap (2027-01-02)</summary>
+            <ul>
+              <li><strong>Tombol <code>✨ AI</code> Kini Langsung Baca Tanpa Pop-Up Saat Default AI Aktif:</strong> bila di <em>Settings → Default Baca Cepat</em> sudah dipilih AI (Auto-Fallback / provider spesifik) atau audio sudah tersimpan (<code>✨ AI ✓</code>), klik <strong>✨ AI</strong> di Para Tools maupun Context Sentences langsung memutar/generate tanpa membuka pop-up Generator. Bila masih disetel TTS Offline dan belum tersimpan, barulah membuka Generator.</li>
+              <li><strong>Mini Floating Status &amp; Progress Bar Universal:</strong> saat memutar/generate via <strong>🔊 Read</strong> atau <strong>✨ AI</strong> di Para Tools, Context Sentences, maupun Quiz, muncul status bar ringkas di bawah layar (tanpa menggeser paragraf) berisi timer detik, progress bar, nama AI yang dicoba, info fallback, ukuran audio, tombol <strong>■ Stop</strong>, <strong>🗜️ Kompres</strong> (bila WAV / &gt;180 KB), dan <strong>⚙ Studio</strong> untuk membuka Generator kapan saja.</li>
+              <li><strong>Integrasi Quiz Context Read:</strong> tombol <strong>🔊 Read</strong> di konteks Quiz kini juga terhubung ke <em>Default Baca Cepat</em> (dengan cache lokal &amp; floating progress bar).</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v4.15 — Fix See All Context, Simpan ke Paragraf Asal, Prioritas Audio AI Tersimpan &amp; Progress Cloze Test (2027-01-02)</summary>
+            <ul>
+              <li><strong>Fix Tombol <code>See All</code> Context Sentences:</strong> menambahkan fallback pengambilan kata aktif di Inspector dan pengaman <code>try/catch</code> pada <code>openAllContextModal</code> agar pop-up selalu terbuka meski <code>selectedKey</code> tidak sinkron atau ada data konteks yang tidak lengkap.</li>
+              <li><strong>Tombol <code>💾 Simpan ke Paragraf Asal</code> di AI TTS Generator:</strong> saat Generator dibuka dari paragraf atau kalimat konteks, kini tersedia tombol untuk menyimpan audio hasil generate (termasuk setelah <strong>🗜️ Kompres MP3</strong>) langsung ke paragraf/kalimat tersebut di <code>LexiPageAiDB</code>.</li>
+              <li><strong>Prioritas Audio AI Tersimpan pada <code>🔊 Read</code>:</strong> paragraf/kalimat yang sudah memiliki audio AI tersimpan kini selalu langsung memutar audio AI tersebut (bukan TTS offline &amp; tidak memakan kuota API), baik saat online maupun offline.</li>
+              <li><strong>Mini Progress Bar &amp; Timer di Cloze Test:</strong> tombol <strong>✨ AI Kalimat</strong> kini menampilkan status berjalan (timer detik, nama provider, fallback bila gagal/lambat, dan timeout 20 detik/provider) tepat di bawah tombol.</li>
+              <li><strong>Fix Label <code>Cache lokal: memuat...</code>:</strong> penghitung klip cache di <em>Settings → AI TTS &amp; Voices</em> otomatis diperbarui saat Settings dibuka dan setelah penyimpanan/pembersihan cache.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.14 — Tombol ✨ AI di Context Sentences (Inspector &amp; See All) &amp; Cloze Test (2027-01-02)</summary>
             <ul>
               <li><strong>Context Sentences (Inspector &amp; Pop-up See All):</strong> menambahkan tombol <strong>✨ AI</strong> di sebelah <strong>🔊 Read</strong> pada setiap kalimat (baik <em>Manual</em> maupun <em>Auto</em>) untuk langsung membuka <em>AI TTS Generator</em> dengan kalimat tersebut.</li>
@@ -18281,7 +18299,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.14</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.16</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -28369,7 +28387,7 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.14")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.16")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
@@ -34733,7 +34751,9 @@
             _bAi.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
             _bAi.addEventListener("click", ev => {
               ev.stopPropagation();
-              if (typeof window.lpTtsOpenGeneratorModal === "function") {
+              if (typeof window.lpTtsSmartAiAction === "function") {
+                window.lpTtsSmartAiAction(raw, { btn: ev.currentTarget, source: "para" });
+              } else if (typeof window.lpTtsOpenGeneratorModal === "function") {
                 window.lpTtsOpenGeneratorModal({ text: raw, source: "para" });
               }
             });
@@ -36305,9 +36325,11 @@
 
       // ---- 10. ALL CONTEXT SENTENCES WITH ENGLISH STEM CHIP FILTER ----
       function openAllContextModal(wordKey) {
-        const k = String(wordKey || "").toLowerCase().trim();
+        const k = String(wordKey || selectedKey || "").toLowerCase().trim();
+        if (!k) return;
+        window.__lpLastInspectorKey = k;
         const isClozeMask = !!(window.__lpClozeMaskWord && window.__lpClozeMaskWord === k);
-        $("ctxAllTitle").textContent = isClozeMask ? `Context Sentences · "_____"` : `Context Sentences · "${k}"`;
+        if ($("ctxAllTitle")) $("ctxAllTitle").textContent = isClozeMask ? `Context Sentences · "_____"` : `Context Sentences · "${k}"`;
         const stems = (typeof simpleStemCandidates === "function") ? simpleStemCandidates(k) : [k];
         const filterBar = $("ctxAllFilterBar");
         const pFilter = $("ctxAllPassageFilter");
@@ -36396,7 +36418,7 @@
               setTimeout(() => jumpToTextInReader(h.sent.slice(0, 45)), 80);
             });
             card.querySelector("[data-ctx-say]").addEventListener("click", ev => { const t = isClozeMask ? h.sent.replace(re, "blank") : h.sent; if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(t, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(t); });
-            card.querySelector("[data-ctx-ai]")?.addEventListener("click", () => { const t = isClozeMask ? h.sent.replace(re, "blank") : h.sent; if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: t, source: "context" }); });
+            card.querySelector("[data-ctx-ai]")?.addEventListener("click", ev => { const t = isClozeMask ? h.sent.replace(re, "blank") : h.sent; if (typeof window.lpTtsSmartAiAction === "function") window.lpTtsSmartAiAction(t, { btn: ev.currentTarget, source: "context" }); else if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: t, source: "context" }); });
             card.querySelector("[data-ctx-tr]")?.addEventListener("click", async () => {
               let trEl = card.querySelector(".ctx-tr-inline");
               if (trEl) { trEl.remove(); return; }
@@ -36412,8 +36434,13 @@
           });
           if (typeof syncAllAccentPills === "function") syncAllAccentPills();
         }
-        renderList();
-        openModal("modalContextAll");
+        try { renderList(); } catch (err) { console.error("openAllContextModal renderList error:", err); if (body) body.innerHTML = `<div style="padding:10px;font-size:0.84rem;color:var(--danger,#ef4444);">Gagal memuat daftar kalimat: ${escapeHtml(String((err && err.message) || err))}</div>`; }
+        if (typeof openModal === "function") {
+          openModal("modalContextAll");
+        } else if ($("modalContextAll")) {
+          $("modalContextAll").classList.add("open");
+          $("modalContextAll").style.display = "flex";
+        }
       }
 
       // ---- 11. EXPORT FOR AI EXPLANATION (ENGLISH) ----
@@ -37287,7 +37314,7 @@
             renderInspectorContexts(k, entry, fallbackSentence);
           });
           card.querySelector("[data-say]").addEventListener("click", ev => { if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(sent, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(sent); });
-          card.querySelector("[data-ai-say]")?.addEventListener("click", () => { if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: sent, source: "context" }); });
+          card.querySelector("[data-ai-say]")?.addEventListener("click", ev => { if (typeof window.lpTtsSmartAiAction === "function") window.lpTtsSmartAiAction(sent, { btn: ev.currentTarget, source: "context" }); else if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: sent, source: "context" }); });
           card.querySelector("[data-tr]").addEventListener("click", async ev => {
             const btn = ev.currentTarget;
             let trEl = card.querySelector(".ctx-tr-inline");
@@ -37318,7 +37345,7 @@
             setTimeout(() => jumpToTextInReader(h.sent.slice(0, 48)), 80);
           });
           card.querySelector("[data-say]").addEventListener("click", ev => { if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(h.sent, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(h.sent); });
-          card.querySelector("[data-ai-say]")?.addEventListener("click", () => { if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: h.sent, source: "context" }); });
+          card.querySelector("[data-ai-say]")?.addEventListener("click", ev => { if (typeof window.lpTtsSmartAiAction === "function") window.lpTtsSmartAiAction(h.sent, { btn: ev.currentTarget, source: "context" }); else if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: h.sent, source: "context" }); });
           card.querySelector("[data-tr]").addEventListener("click", async () => {
             let trEl = card.querySelector(".ctx-tr-inline");
             if (trEl) { trEl.remove(); return; }
@@ -37390,7 +37417,12 @@
         showToast("Custom context sentence added!");
       });
       $("btnSeeAllCtx")?.addEventListener("click", () => {
-        if (selectedKey) openAllContextModal(selectedKey);
+        const key = selectedKey || window.__lpLastInspectorKey || ($("inspWord")?.textContent || "").trim();
+        if (key) {
+          openAllContextModal(key);
+        } else if (typeof showToast === "function") {
+          showToast("Pilih kata di passage dulu untuk melihat semua context sentences.");
+        }
       });
 
       // ---- modalImport SUBTAB MANAGER ----
@@ -37828,7 +37860,9 @@
           bAiTts.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
           bAiTts.addEventListener("click", ev => {
             ev.stopPropagation();
-            if (typeof window.lpTtsOpenGeneratorModal === "function") {
+            if (typeof window.lpTtsSmartAiAction === "function") {
+              window.lpTtsSmartAiAction(raw, { btn: ev.currentTarget, source: "para" });
+            } else if (typeof window.lpTtsOpenGeneratorModal === "function") {
               window.lpTtsOpenGeneratorModal({ text: raw, source: "para" });
             }
           });
@@ -38412,7 +38446,9 @@
             _bAi.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
             _bAi.addEventListener("click", ev => {
               ev.stopPropagation();
-              if (typeof window.lpTtsOpenGeneratorModal === "function") {
+              if (typeof window.lpTtsSmartAiAction === "function") {
+                window.lpTtsSmartAiAction(raw, { btn: ev.currentTarget, source: "para" });
+              } else if (typeof window.lpTtsOpenGeneratorModal === "function") {
                 window.lpTtsOpenGeneratorModal({ text: raw, source: "para" });
               }
             });
@@ -46141,6 +46177,10 @@
                 </div>
                 ${!ui.clozeChecked ? `<span style="font-size:0.74rem;color:var(--text-muted);">Shortcut: tekan <kbd>1–4</kbd></span>` : ""}
               </div>
+              <div id="lpfsClozeAiStatus" style="display:none;margin-top:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-subtle);font-size:11.5px;color:var(--text-main);">
+                <div id="lpfsClozeAiMsg">Menyiapkan audio...</div>
+                <div style="height:4px;border-radius:999px;background:var(--border);margin-top:4px;overflow:hidden;"><div id="lpfsClozeAiBar" style="height:100%;width:15%;background:var(--accent);transition:width .3s ease;"></div></div>
+              </div>
             </div>
           `;
 
@@ -46163,8 +46203,23 @@
               ? String(activeSent || "").replace(new RegExp("\\b" + escKey + "\\b", "gi"), "blank")
               : String(activeSent || "");
             if (!masked.trim()) return;
+            const stBox = el("lpfsClozeAiStatus");
+            const stMsg = el("lpfsClozeAiMsg");
+            const stBar = el("lpfsClozeAiBar");
             if (typeof window.lpTtsQuickSpeak === "function") {
-              window.lpTtsQuickSpeak(masked, { btn: ev.currentTarget });
+              window.lpTtsQuickSpeak(masked, {
+                btn: ev.currentTarget,
+                onStatus: (msg, pct, done) => {
+                  if (!stBox || !stMsg || !stBar) return;
+                  stBox.style.display = "block";
+                  stMsg.textContent = msg;
+                  if (typeof pct === "number") stBar.style.width = Math.max(5, Math.min(100, pct)) + "%";
+                  if (done) {
+                    clearTimeout(stBox._hideT);
+                    stBox._hideT = setTimeout(() => { stBox.style.display = "none"; }, 3500);
+                  }
+                }
+              });
             } else if (typeof speakText === "function") {
               speakText(masked);
             }
@@ -57624,7 +57679,7 @@ ${document.getElementById("lpQzChkIncludeText")?.checked !== false ? ("PASSAGE:\
           </div>`;
         }).join("");
         ctxBox.querySelectorAll("[data-ctx-read]").forEach(b => {
-          b.addEventListener("click", () => speakWord(ctxList[b.dataset.ctxRead].sentence, "en-GB"));
+          b.addEventListener("click", ev => { const s = ctxList[b.dataset.ctxRead].sentence; if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(s, { btn: ev.currentTarget, source: "quiz" }); else speakWord(s, "en-GB"); });
         });
         ctxBox.querySelectorAll("[data-ctx-tr]").forEach(b => {
           b.addEventListener("click", async () => {
@@ -63384,6 +63439,7 @@ FORMAT JSON WAJIB:
           <input type="checkbox" id="lpTtsQuickFallback" />
           <span>Otomatis beralih ke <strong>TTS Offline</strong> bila AI TTS gagal / sedang offline</span>
         </label>
+        <div style="font-size:10.5px;opacity:.78;margin-top:4px;">💡 Saat default AI dipilih, klik <strong>🔊 Read</strong> maupun <strong>✨ AI</strong> langsung memutar/generate <em>tanpa pop-up</em>. Tombol <strong>🗜️ Kompres</strong> &amp; <strong>⚙ Studio</strong> muncul otomatis di mini bar setelah audio selesai.</div>
       </div>
       <div class="lp-tts-prov-list" id="lpTtsProvList"></div>
       <div class="lp-ai-note">
@@ -65107,6 +65163,7 @@ FORMAT JSON WAJIB:
               <button type="button" class="btn btn-xs btn-primary" id="lpTtsGenDownload">⬇ Unduh Audio</button>
               <button type="button" class="btn btn-xs btn-warning" id="lpTtsGenCompress">🗜️ Kompres MP3</button>
               <button type="button" class="btn btn-xs btn-primary" id="lpTtsGenUseResult">➕ Pasang ke Passage Aktif</button>
+              <button type="button" class="btn btn-xs" id="lpTtsGenSavePara" style="display:none;background:var(--success,#059669);color:#fff;border-color:var(--success,#059669);">💾 Simpan ke Paragraf Asal</button>
               <span id="lpTtsGenResultMeta" style="font-size:11px;opacity:.82;"></span>
             </div>
           </div>
@@ -65395,13 +65452,45 @@ FORMAT JSON WAJIB:
       backdrop.querySelector("#lpTtsGenResultTitle").textContent = `✅ Audio siap (${res.providerName} · ${res.ext.toUpperCase()})`;
       backdrop.querySelector("#lpTtsGenResultMeta").textContent = `${fmtBytes(res.blob.size)} · ${fmtNum(res.chars)} kar · ${res.chunks} chunk`;
       useBtn.style.display = "inline-flex";
+      if (saveParaBtn) {
+        saveParaBtn.style.display = originText ? "inline-flex" : "none";
+        saveParaBtn.textContent = originSource === "context" ? "💾 Simpan ke Kalimat Asal" : "💾 Simpan ke Paragraf Asal";
+      }
       resBox.classList.add("is-ready");
       updateStats();
     });
 
+    const saveParaBtn = backdrop.querySelector("#lpTtsGenSavePara");
+    let originText = "";
+    let originSource = "";
+    if (saveParaBtn) {
+      saveParaBtn.addEventListener("click", async () => {
+        if (!lastResultBlob || !originText) return;
+        if (typeof window.lpTtsCacheSaveForText === "function") {
+          saveParaBtn.disabled = true;
+          saveParaBtn.textContent = "⏳ Menyimpan...";
+          const ok = await window.lpTtsCacheSaveForText(originText, lastResultBlob, lastResultMeta || {});
+          saveParaBtn.disabled = false;
+          saveParaBtn.textContent = ok ? "✓ Tersimpan di Paragraf" : "💾 Simpan ke Paragraf Asal";
+          if (ok && typeof window.showToast === "function") {
+            window.showToast("💾 Audio AI tersimpan ke paragraf/kalimat asal! Klik 🔊 Read berikutnya langsung putar audio ini.");
+          }
+          if (ok && typeof window.lpRefreshSavedBadges === "function") {
+            window.lpRefreshSavedBadges();
+          }
+        }
+      });
+    }
+
     backdrop._syncOpen = function (opts) {
       opts = opts || {};
       activeOnReady = typeof opts.onReady === "function" ? opts.onReady : null;
+      originText = (opts.source === "para" || opts.source === "context") && typeof opts.text === "string" ? opts.text.trim() : "";
+      originSource = opts.source || "";
+      if (saveParaBtn) {
+        saveParaBtn.style.display = (originText && lastResultBlob) ? "inline-flex" : "none";
+        saveParaBtn.textContent = originSource === "context" ? "💾 Simpan ke Kalimat Asal" : "💾 Simpan ke Paragraf Asal";
+      }
       useBtn.textContent = opts.useLabel || "➕ Pasang ke Passage Aktif";
       populateProviders();
       if (typeof opts.text === "string" && opts.text.trim()) {
@@ -65842,6 +65931,8 @@ FORMAT JSON WAJIB:
   let _cacheDbPromise = null;
   let _activeAudio = null;
   let _activeBtn = null;
+  let _timerId = null;
+  let _floatHideTimer = null;
 
   function loadQrCfg() {
     try {
@@ -65882,9 +65973,7 @@ FORMAT JSON WAJIB:
           }
         };
         req.onerror = () => resolve(null);
-      } catch (_) {
-        resolve(null);
-      }
+      } catch (_) { resolve(null); }
     });
     return _cacheDbPromise;
   }
@@ -65904,7 +65993,7 @@ FORMAT JSON WAJIB:
 
   async function cachePut(key, val) {
     const db = await openCacheDb();
-    if (!db) return;
+    if (!db) return false;
     return new Promise((resolve) => {
       try {
         const tx = db.transaction(CACHE_STORE, "readwrite");
@@ -65941,6 +66030,10 @@ FORMAT JSON WAJIB:
     });
   }
 
+  function normText(s) {
+    return String(s || "").replace(/\s+/g, " ").trim();
+  }
+
   function hashKey(str) {
     let h = 2166136261;
     for (let i = 0; i < str.length; i++) {
@@ -65950,23 +66043,89 @@ FORMAT JSON WAJIB:
     return "tts_" + (h >>> 0).toString(36) + "_" + str.length;
   }
 
+  function textUniversalKey(rawText) {
+    return "txt_" + hashKey(normText(rawText).toLowerCase());
+  }
+
+  function fmtSize(bytes) {
+    const b = Number(bytes) || 0;
+    if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + " MB";
+    if (b >= 1024) return (b / 1024).toFixed(1) + " KB";
+    return b + " B";
+  }
+
+  function ensureFloatBar() {
+    let bar = document.getElementById("lpTtsFloatBar");
+    if (bar) return bar;
+    bar = document.createElement("div");
+    bar.id = "lpTtsFloatBar";
+    bar.className = "lp-tts-float-bar";
+    bar.innerHTML = `
+      <div class="lp-tts-float-top">
+        <span id="lpTtsFloatMsg" class="lp-tts-float-msg">Menyiapkan audio...</span>
+        <div class="lp-tts-float-actions">
+          <button type="button" class="btn btn-xs" id="lpTtsFloatCompress" style="display:none;" title="Buka kompresor MP3 / Studio untuk mengecilkan file audio">🗜️ Kompres</button>
+          <button type="button" class="btn btn-xs" id="lpTtsFloatStudio" title="Buka AI TTS Generator untuk atur suara/model/aksen">⚙ Studio</button>
+          <button type="button" class="btn btn-xs" id="lpTtsFloatStop" title="Hentikan audio">■ Stop</button>
+          <button type="button" class="btn btn-xs" id="lpTtsFloatClose" title="Tutup">×</button>
+        </div>
+      </div>
+      <div class="lp-tts-float-track"><div id="lpTtsFloatFill" class="lp-tts-float-fill"></div></div>
+    `;
+    document.body.appendChild(bar);
+    bar.querySelector("#lpTtsFloatStop").addEventListener("click", () => stopQuickAudio());
+    bar.querySelector("#lpTtsFloatClose").addEventListener("click", () => { bar.classList.remove("is-show"); });
+    bar.querySelector("#lpTtsFloatStudio").addEventListener("click", () => {
+      const t = bar.dataset.lastText || "";
+      const s = bar.dataset.lastSource || "para";
+      if (typeof window.lpTtsOpenGeneratorModal === "function") {
+        window.lpTtsOpenGeneratorModal({ text: t, source: s });
+      }
+    });
+    bar.querySelector("#lpTtsFloatCompress").addEventListener("click", () => {
+      const t = bar.dataset.lastText || "";
+      const s = bar.dataset.lastSource || "para";
+      if (typeof window.lpOpenCompressorModal === "function") {
+        window.lpOpenCompressorModal();
+      } else if (typeof window.lpTtsOpenGeneratorModal === "function") {
+        window.lpTtsOpenGeneratorModal({ text: t, source: s });
+      }
+    });
+    return bar;
+  }
+
+  function showFloatBar(msg, pct, opts) {
+    opts = opts || {};
+    const bar = ensureFloatBar();
+    const msgEl = bar.querySelector("#lpTtsFloatMsg");
+    const fillEl = bar.querySelector("#lpTtsFloatFill");
+    const compBtn = bar.querySelector("#lpTtsFloatCompress");
+    if (opts.text) bar.dataset.lastText = opts.text;
+    if (opts.source) bar.dataset.lastSource = opts.source;
+    msgEl.textContent = msg;
+    if (typeof pct === "number") fillEl.style.width = Math.max(4, Math.min(100, pct)) + "%";
+    if (compBtn) {
+      compBtn.style.display = opts.showCompress ? "inline-flex" : "none";
+    }
+    bar.classList.add("is-show");
+    clearTimeout(_floatHideTimer);
+    if (opts.autoHide) {
+      _floatHideTimer = setTimeout(() => bar.classList.remove("is-show"), opts.hideMs || 4800);
+    }
+  }
+
   function notify(msg) {
     if (typeof window.showToast === "function") { window.showToast(msg); return; }
     if (typeof toast === "function") { try { toast(msg); return; } catch (_) {} }
-    let el = document.getElementById("lpQrToast");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "lpQrToast";
-      el.className = "lp-qr-toast";
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.classList.add("is-show");
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove("is-show"), 2600);
+    showFloatBar(msg, 100, { autoHide: true, hideMs: 3200 });
+  }
+
+  function clearTimer() {
+    if (_timerId) { clearInterval(_timerId); _timerId = null; }
   }
 
   function stopQuickAudio() {
+    clearTimer();
     if (_activeAudio) {
       try { _activeAudio.pause(); } catch (_) {}
       _activeAudio = null;
@@ -65977,9 +66136,14 @@ FORMAT JSON WAJIB:
       _activeBtn.classList.remove("is-reading");
       _activeBtn = null;
     }
+    const bar = document.getElementById("lpTtsFloatBar");
+    if (bar) bar.classList.remove("is-show");
   }
 
-  function playOffline(text, btn) {
+  function playOffline(text, btn, onStatus, source) {
+    const msg = "🔊 Memutar via TTS Offline (Browser)";
+    if (onStatus) onStatus(msg, 100, true);
+    showFloatBar(msg, 100, { text, source, autoHide: true, hideMs: 3500 });
     if (window.speechSynthesis) {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = (window.state && window.state.settings && window.state.settings.voiceLang) || "en-US";
@@ -66003,42 +66167,94 @@ FORMAT JSON WAJIB:
     const sel = document.getElementById("lpTtsQuickMode");
     const fb = document.getElementById("lpTtsQuickFallback");
     const clr = document.getElementById("lpTtsClearCacheBtn");
-    if (!sel || sel.dataset.bound === "1") {
-      refreshCacheBadge();
-      return;
-    }
-    sel.dataset.bound = "1";
-    const cfg = loadQrCfg();
-    sel.value = cfg.mode;
-    if (fb) fb.checked = cfg.fallbackOffline;
-    sel.addEventListener("change", () => {
-      const c = loadQrCfg();
-      c.mode = sel.value;
-      saveQrCfg(c);
-      notify(`Default Baca Cepat: ${sel.options[sel.selectedIndex].text}`);
-    });
-    if (fb) {
-      fb.addEventListener("change", () => {
+    if (!sel) return;
+    if (sel.dataset.bound !== "1") {
+      sel.dataset.bound = "1";
+      const cfg = loadQrCfg();
+      sel.value = cfg.mode;
+      if (fb) fb.checked = cfg.fallbackOffline;
+      sel.addEventListener("change", () => {
         const c = loadQrCfg();
-        c.fallbackOffline = fb.checked;
+        c.mode = sel.value;
         saveQrCfg(c);
+        notify(`Default Baca Cepat: ${sel.options[sel.selectedIndex].text}`);
       });
-    }
-    if (clr) {
-      clr.addEventListener("click", async () => {
-        await cacheClear();
-        refreshCacheBadge();
-        notify("🗑 Cache audio AI TTS lokal dibersihkan.");
-      });
+      if (fb) {
+        fb.addEventListener("change", () => {
+          const c = loadQrCfg();
+          c.fallbackOffline = fb.checked;
+          saveQrCfg(c);
+        });
+      }
+      if (clr) {
+        clr.addEventListener("click", async () => {
+          await cacheClear();
+          refreshCacheBadge();
+          notify("🗑 Cache audio AI TTS lokal dibersihkan.");
+          if (typeof window.lpRefreshSavedBadges === "function") window.lpRefreshSavedBadges();
+        });
+      }
     }
     refreshCacheBadge();
   }
+
+  window.lpTtsCacheSaveForText = async function (rawText, blob, meta) {
+    if (!rawText || !blob) return false;
+    const key = textUniversalKey(rawText);
+    const ok = await cachePut(key, {
+      blob,
+      provider: (meta && meta.providerId) || (meta && meta.provider) || "ai",
+      model: (meta && meta.modelId) || (meta && meta.model) || "",
+      savedAt: Date.now()
+    });
+    if (ok) refreshCacheBadge();
+    return ok;
+  };
+
+  window.lpRefreshSavedBadges = async function () {
+    const rows = Array.from(document.querySelectorAll(".para-tools-row"));
+    for (const row of rows) {
+      const pEl = row.closest("p, .para-block, .reader-para") || row.parentElement;
+      if (!pEl) continue;
+      const rawText = Array.from(pEl.childNodes)
+        .filter(n => !(n.nodeType === 1 && n.classList && (n.classList.contains("para-tools-row") || n.classList.contains("para-trans-box"))))
+        .map(n => n.textContent || "")
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!rawText) continue;
+      const hit = await cacheGet(textUniversalKey(rawText));
+      const aiBtn = row.querySelector(".para-tool-ai");
+      if (aiBtn && aiBtn !== _activeBtn) {
+        aiBtn.textContent = hit ? "✨ AI ✓" : "✨ AI";
+        aiBtn.title = hit
+          ? "Audio AI sudah tersimpan lokal! Klik untuk langsung putar tanpa pop-up."
+          : "Klik untuk baca langsung pakai Default AI (atau buka Generator bila default masih offline)";
+      }
+    }
+  };
+
+  window.lpTtsSmartAiAction = async function (rawText, opts) {
+    opts = opts || {};
+    const text = normText(rawText);
+    if (!text) return;
+    const qr = loadQrCfg();
+    const cached = await cacheGet(textUniversalKey(text));
+    if (qr.mode !== "offline" || (cached && cached.blob)) {
+      return window.lpTtsQuickSpeak(text, opts);
+    }
+    if (typeof window.lpTtsOpenGeneratorModal === "function") {
+      window.lpTtsOpenGeneratorModal({ text, source: opts.source || "para" });
+    }
+  };
 
   window.lpTtsQuickStop = stopQuickAudio;
   window.lpTtsQuickSpeak = async function (rawText, opts) {
     opts = opts || {};
     const btn = opts.btn || null;
-    const text = String(rawText || "").trim();
+    const source = opts.source || "para";
+    const onStatus = typeof opts.onStatus === "function" ? opts.onStatus : null;
+    const text = normText(rawText);
     if (!text) return;
 
     if (btn && _activeBtn === btn) {
@@ -66054,49 +66270,78 @@ FORMAT JSON WAJIB:
       btn.textContent = "■ Stop";
     }
 
+    // 1. SELALU prioritaskan audio AI tersimpan lokal
     const qr = loadQrCfg();
-    if (qr.mode === "offline" || typeof window.lpTtsSynthChunk !== "function") {
-      playOffline(text, btn);
-      return;
-    }
-
-    const ttsCfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
-    const candidates = qr.mode === "auto"
-      ? (ttsCfg.providers || []).filter(p => p.enabled && window.lpTtsResolveApiKey && window.lpTtsResolveApiKey(p.id))
-      : (ttsCfg.providers || []).filter(p => p.id === qr.mode);
-
-    const cacheId = hashKey(`${qr.mode}|${opts.accent || ""}|${text}`);
-    const cached = await cacheGet(cacheId);
+    const uniKey = textUniversalKey(text);
+    const modeKey = hashKey(`${qr.mode}|${opts.accent || ""}|${text}`);
+    const cached = (await cacheGet(uniKey)) || (await cacheGet(modeKey));
     if (cached && cached.blob) {
       try {
         const url = URL.createObjectURL(cached.blob);
         const a = new Audio(url);
         _activeAudio = a;
+        const sizeStr = fmtSize(cached.blob.size);
+        const isBigWav = (cached.blob.type || "").includes("wav") || cached.blob.size > 180 * 1024;
+        const msg = `▶ Audio AI tersimpan (${String(cached.provider || "ai").replace("_tts","")} · ${sizeStr})`;
         a.onended = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
         a.onerror = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
         await a.play();
-        notify("▶ Memutar audio AI tersimpan (cache lokal)");
+        if (onStatus) onStatus(msg, 100, true);
+        showFloatBar(msg, 100, { text, source, showCompress: isBigWav, autoHide: false });
         return;
       } catch (_) {}
     }
 
+    // 2. Belum ada cache & Default masih offline
+    if (qr.mode === "offline" || typeof window.lpTtsSynthChunk !== "function") {
+      playOffline(text, btn, onStatus, source);
+      return;
+    }
+
+    // 3. Generate langsung lewat AI TTS + floating progress bar + timer + timeout 20d/provider
+    const ttsCfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+    const candidates = qr.mode === "auto"
+      ? (ttsCfg.providers || []).filter(p => p.enabled && window.lpTtsResolveApiKey && window.lpTtsResolveApiKey(p.id))
+      : (ttsCfg.providers || []).filter(p => p.id === qr.mode);
+
     if (!candidates.length || !navigator.onLine) {
       if (qr.fallbackOffline) {
-        notify(!navigator.onLine ? "Offline — beralih ke TTS Browser" : "Tidak ada provider AI aktif — beralih ke TTS Browser");
-        playOffline(text, btn);
+        const msg = !navigator.onLine ? "Offline — beralih ke TTS Browser" : "Tidak ada provider AI aktif — beralih ke TTS Browser";
+        if (onStatus) onStatus(msg, 100, true);
+        showFloatBar(msg, 100, { text, source, autoHide: true });
+        playOffline(text, btn, onStatus, source);
       } else {
         stopQuickAudio();
-        notify("Tidak ada provider AI aktif. Atur di Settings → AI TTS & Voices.");
+        const msg = "Tidak ada provider AI aktif. Atur di Settings → AI TTS & Voices.";
+        if (onStatus) onStatus(msg, 0, true);
+        showFloatBar(msg, 0, { text, source, autoHide: true });
       }
       return;
     }
 
-    if (btn) btn.textContent = "⏳ AI...";
+    const t0 = Date.now();
+    let curProviderLabel = candidates[0].id.replace("_tts", "");
+    const tick = () => {
+      const sec = Math.max(0, Math.round((Date.now() - t0) / 1000));
+      const pct = Math.min(92, 12 + sec * 4);
+      const msg = `⏳ ${sec}d · Memproses via ${curProviderLabel}...`;
+      if (btn && _activeBtn === btn) btn.textContent = `⏳ ${sec}d`;
+      if (onStatus) onStatus(msg, pct, false);
+      showFloatBar(msg, pct, { text, source, autoHide: false });
+    };
+    tick();
+    _timerId = setInterval(tick, 1000);
+
     let lastErr = "";
     for (const p of candidates) {
+      curProviderLabel = p.id.replace("_tts", "");
+      tick();
+      const ctrl = new AbortController();
+      const to = setTimeout(() => ctrl.abort(), 20000);
       try {
         const voice = p.voice || "";
-        const res = await window.lpTtsSynthChunk(p.id, p.model, text, { voice, accent: opts.accent || p.accent || "", stylePrompt: "" });
+        const res = await window.lpTtsSynthChunk(p.id, p.model, text, { voice, accent: opts.accent || p.accent || "", stylePrompt: "" }, ctrl.signal);
+        clearTimeout(to);
         if (res && res.ok) {
           let blob = null;
           if (res.kind === "pcm" && typeof window.lpTtsBuildWav === "function") {
@@ -66106,11 +66351,13 @@ FORMAT JSON WAJIB:
             blob = new Blob([res.bytes], { type: res.mime || "audio/mpeg" });
           }
           if (blob) {
-            await cachePut(cacheId, { blob, provider: p.id, model: p.model, savedAt: Date.now() });
+            clearTimer();
+            await cachePut(uniKey, { blob, provider: p.id, model: p.model, savedAt: Date.now() });
             refreshCacheBadge();
             if (typeof window.lpTtsRecordUsage === "function") {
               window.lpTtsRecordUsage(p.id, p.model, text.length, false);
             }
+            if (typeof window.lpRefreshSavedBadges === "function") window.lpRefreshSavedBadges();
             const url = URL.createObjectURL(blob);
             const a = new Audio(url);
             _activeAudio = a;
@@ -66118,23 +66365,37 @@ FORMAT JSON WAJIB:
             a.onended = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
             a.onerror = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
             await a.play();
-            notify(`💾 Audio AI (${p.id.replace("_tts","")}) tersimpan ke cache lokal`);
+            const sec = Math.max(1, Math.round((Date.now() - t0) / 1000));
+            const sizeStr = fmtSize(blob.size);
+            const isBigWav = (blob.type || "").includes("wav") || blob.size > 180 * 1024;
+            const msg = `💾 Tersimpan (${curProviderLabel} · ${sec}d · ${sizeStr})`;
+            if (onStatus) onStatus(msg, 100, true);
+            showFloatBar(msg, 100, { text, source, showCompress: isBigWav, autoHide: false });
             return;
           }
         }
         lastErr = (res && res.error) || "gagal";
       } catch (e) {
-        lastErr = String((e && e.message) || e);
+        clearTimeout(to);
+        lastErr = (e && e.name === "AbortError") ? "timeout 20d" : String((e && e.message) || e);
       }
+      const fbMsg = `⚠ ${curProviderLabel} gagal (${lastErr.slice(0, 32)}), mencoba berikutnya...`;
+      if (onStatus) onStatus(fbMsg, 42, false);
+      showFloatBar(fbMsg, 42, { text, source, autoHide: false });
     }
 
+    clearTimer();
     if (qr.fallbackOffline) {
-      notify(`AI gagal (${lastErr.slice(0, 42)}) — beralih ke TTS Browser`);
+      const msg = `AI gagal (${lastErr.slice(0, 38)}) — beralih ke TTS Browser`;
+      if (onStatus) onStatus(msg, 100, true);
+      showFloatBar(msg, 100, { text, source, autoHide: true, hideMs: 5000 });
       if (btn) btn.textContent = "■ Stop";
-      playOffline(text, btn);
+      playOffline(text, btn, null, source);
     } else {
       stopQuickAudio();
-      notify(`AI TTS gagal: ${lastErr.slice(0, 60)}`);
+      const msg = `❌ AI TTS gagal: ${lastErr.slice(0, 60)}`;
+      if (onStatus) onStatus(msg, 0, true);
+      showFloatBar(msg, 0, { text, source, autoHide: true, hideMs: 5500 });
     }
   };
 
@@ -66156,12 +66417,10 @@ FORMAT JSON WAJIB:
       bAi.type = "button";
       bAi.className = "para-tool-btn para-tool-ai";
       bAi.textContent = "✨ AI";
-      bAi.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
+      bAi.title = "Klik untuk baca langsung pakai Default AI (atau buka Generator bila default masih offline)";
       bAi.addEventListener("click", ev => {
         ev.stopPropagation();
-        if (typeof window.lpTtsOpenGeneratorModal === "function") {
-          window.lpTtsOpenGeneratorModal({ text: rawText, source: "para" });
-        }
+        window.lpTtsSmartAiAction(rawText, { btn: ev.currentTarget, source: "para" });
       });
       readBtn.insertAdjacentElement("afterend", bAi);
     });
@@ -66178,8 +66437,14 @@ FORMAT JSON WAJIB:
   function bootQuickRead() {
     bindQuickReadUI();
     ensureParaAiButtons();
-    setTimeout(() => { bindQuickReadUI(); ensureParaAiButtons(); }, 400);
-    setTimeout(() => { bindQuickReadUI(); ensureParaAiButtons(); }, 1200);
+    refreshCacheBadge();
+    setTimeout(() => { bindQuickReadUI(); ensureParaAiButtons(); window.lpRefreshSavedBadges(); }, 450);
+    setTimeout(() => { bindQuickReadUI(); refreshCacheBadge(); }, 1500);
+    document.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest('[data-open="modalSettings"], #btnSettings, #navSettings')) {
+        setTimeout(() => { bindQuickReadUI(); refreshCacheBadge(); }, 180);
+      }
+    });
     try {
       const mo = new MutationObserver(() => {
         clearTimeout(mo._t);
@@ -66188,7 +66453,7 @@ FORMAT JSON WAJIB:
           if (document.getElementById("lpTtsQuickMode") && document.getElementById("lpTtsQuickMode").dataset.bound !== "1") {
             bindQuickReadUI();
           }
-        }, 120);
+        }, 160);
       });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (_) {}
@@ -66478,5 +66743,61 @@ FORMAT JSON WAJIB:
   }
 </style>
 
+<style id="lpTtsFloatBarStyle">
+  .lp-tts-float-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%) translateY(20px);
+    width: min(560px, calc(100vw - 24px));
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 9px 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 99998;
+  }
+  .lp-tts-float-bar.is-show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .lp-tts-float-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lp-tts-float-msg {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    flex: 1;
+    min-width: 160px;
+  }
+  .lp-tts-float-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .lp-tts-float-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border);
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .lp-tts-float-fill {
+    height: 100%;
+    width: 12%;
+    background: var(--accent);
+    transition: width .35s ease;
+  }
+</style>
 </body>
 </html>
