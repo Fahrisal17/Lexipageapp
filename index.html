@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.12</title>
+  <title>LexiPage — Interactive English Reader v4.14</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15627,7 +15627,7 @@
   <div class="page-measurer" id="pageMeasurer" aria-hidden="true"></div>
 
   <footer class="app-footer">
-    <span><strong>LexiPage</strong> v4.12 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
+    <span><strong>LexiPage</strong> v4.14 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
     <button class="footer-link" id="btnFooterGuide" type="button">Guide</button>
     <button class="footer-link" id="btnFooterChangelog" type="button">Changelog</button>
   </footer>
@@ -17528,6 +17528,21 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.14 — Tombol ✨ AI di Context Sentences (Inspector &amp; See All) &amp; Cloze Test (2027-01-02)</summary>
+            <ul>
+              <li><strong>Context Sentences (Inspector &amp; Pop-up See All):</strong> menambahkan tombol <strong>✨ AI</strong> di sebelah <strong>🔊 Read</strong> pada setiap kalimat (baik <em>Manual</em> maupun <em>Auto</em>) untuk langsung membuka <em>AI TTS Generator</em> dengan kalimat tersebut.</li>
+              <li><strong>Cloze Test:</strong> menambahkan tombol <strong>✨ AI Kalimat</strong> di sebelah <strong>🔊 Listen</strong> untuk membacakan kalimat konteks dengan <em>Default Baca Cepat AI TTS</em> (otomatis mengganti kata target dengan <code>blank</code> sebelum dijawab agar jawaban tidak bocor, lalu membaca kalimat utuh setelah dijawab).</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
+            <summary class="ver-head">v4.13 — Fix Tombol ✨ AI di Semua Para Tools &amp; Sinkronisasi Tema Penuh (Light/Sepia/Dark) (2027-01-02)</summary>
+            <ul>
+              <li><strong>Tombol <code>✨ AI</code> Kini Muncul di Semua Para Tools Passage:</strong> sebelumnya tombol hanya terpasang di 1 dari 3 fungsi render <code>.para-tools-row</code>; kini terpasang di ketiga lokasi plus penjaga otomatis (<code>ensureParaAiButtons</code>) sehingga tombol <strong>✨ AI</strong> selalu muncul di sebelah <strong>🔊 Read</strong> dan fungsi Read otomatis mengikuti <em>Default Baca Cepat</em> di Settings.</li>
+              <li><strong>Fix Kontras &amp; Sinkronisasi Tema Penuh (AI Tools, Siap TTS, AI TTS Generator &amp; Settings):</strong> memindahkan CSS override tema ke akhir dokumen dan menghubungkan seluruh modal/kartu/input ke variabel tema asli LexiPage (<code>--bg-card</code>, <code>--bg-paper</code>, <code>--bg-subtle</code>, <code>--text-main</code>, <code>--text-muted</code>, <code>--border</code>, <code>--accent</code>). Tidak ada lagi modal gelap dengan tulisan hitam di mode Light/Sepia maupun kartu abu-abu gelap tak terbaca.</li>
+              <li><strong>Fix Label Cache Lokal:</strong> penghitung cache audio di <em>Default Baca Cepat</em> kini langsung terisi saat panel Settings dibuka.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.12 — Default Baca Cepat AI TTS (Para Tools &amp; Context), Badge Worker/API, Guide Éist &amp; Fix Kontras Mode Terang (2027-01-02)</summary>
             <ul>
               <li><strong>Default Baca Cepat AI TTS (Para Tools &amp; Context Sentences):</strong> menambahkan panel pengaturan engine default di <em>Settings → AI TTS &amp; Voices</em> (TTS Offline Browser, AI TTS Auto-Fallback, atau provider spesifik) lengkap dengan opsi fallback otomatis ke TTS offline saat offline/gagal, cache audio lokal di <code>LexiPageAiDB</code>, notifikasi simpan/putar, tombol <code>✨ AI</code> di Para Tools, dan penghitung + tombol <code>🗑 Bersihkan Cache</code>.</li>
@@ -18266,7 +18281,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.12</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.14</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -28354,7 +28369,7 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.12")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.14")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
@@ -32922,180 +32937,6 @@
           </div>`
         ).join("");
         const docHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(headerTitle)} - Annotations</title>
-<style id="lpLightContrastFixStyle">
-  /* Badge biru (Perlu Worker) & hijau (Cukup API) */
-  .lp-tts-pill.is-proxy {
-    background: rgba(59, 130, 246, 0.18);
-    border: 1px solid rgba(59, 130, 246, 0.48);
-    color: #93c5fd;
-    font-weight: 700;
-  }
-  .lp-tts-pill.is-direct {
-    background: rgba(34, 197, 94, 0.18);
-    border: 1px solid rgba(34, 197, 94, 0.48);
-    color: #86efac;
-    font-weight: 700;
-  }
-  .lp-tts-test-status {
-    margin-top: 6px;
-    padding: 7px 9px;
-    border-radius: 7px;
-    font-size: 11.5px;
-    line-height: 1.45;
-    border: 1px solid transparent;
-  }
-  .lp-tts-test-status.is-ok { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.45); color: #86efac; }
-  .lp-tts-test-status.is-err { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.45); color: #fca5a5; }
-  .lp-tts-test-status.is-loading { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.45); color: #93c5fd; }
-  .lp-tts-test-hint { margin-top: 3px; opacity: .94; color: var(--text, #e2e8f0); font-size: 11px; }
-
-  .lp-tts-quickread-bar {
-    margin: 8px 0 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(59, 130, 246, 0.34);
-    background: rgba(59, 130, 246, 0.08);
-  }
-  .lp-tts-worker-guide {
-    margin-top: 8px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(59, 130, 246, 0.35);
-    background: rgba(59, 130, 246, 0.08);
-    font-size: 11px;
-  }
-  .lp-tts-worker-pre {
-    margin: 4px 0 0;
-    padding: 8px;
-    border-radius: 6px;
-    background: rgba(2, 6, 23, 0.72);
-    color: #e2e8f0;
-    font-size: 10.5px;
-    line-height: 1.4;
-    overflow-x: auto;
-    max-height: 170px;
-  }
-  .para-tool-btn.para-tool-ai {
-    border-color: rgba(139, 92, 246, 0.45);
-    color: #c4b5fd;
-  }
-  .lp-qr-toast {
-    position: fixed;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%) translateY(16px);
-    background: #0f172a;
-    color: #f8fafc;
-    border: 1px solid rgba(59, 130, 246, 0.55);
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s ease, transform .2s ease;
-    z-index: 99999;
-  }
-  .lp-qr-toast.is-show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  /* Contrast fixes for ALL light themes */
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-prov {
-    background: rgba(255, 255, 255, 0.88);
-    border-color: rgba(15, 23, 42, 0.16);
-    color: #0f172a;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-prov.is-enabled {
-    background: rgba(16, 185, 129, 0.08);
-    border-color: rgba(5, 150, 105, 0.45);
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-card {
-    background: rgba(255, 255, 255, 0.78);
-    border-color: rgba(5, 150, 105, 0.35);
-    color: #0f172a;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-field input,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-field select,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-field input,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-field select,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal input,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal select,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal textarea {
-    background: #ffffff;
-    color: #0f172a;
-    border-color: rgba(15, 23, 42, 0.24);
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-proxy {
-    background: rgba(59, 130, 246, 0.14);
-    border-color: rgba(37, 99, 235, 0.45);
-    color: #1d4ed8;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-direct {
-    background: rgba(22, 163, 74, 0.14);
-    border-color: rgba(21, 128, 61, 0.45);
-    color: #15803d;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-ok {
-    background: rgba(16, 185, 129, 0.15);
-    color: #047857;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-warn {
-    background: rgba(217, 119, 6, 0.16);
-    color: #b45309;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-status.is-ok {
-    background: rgba(22, 163, 74, 0.12);
-    border-color: rgba(21, 128, 61, 0.45);
-    color: #166534;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-status.is-err {
-    background: rgba(220, 38, 38, 0.1);
-    border-color: rgba(185, 28, 28, 0.4);
-    color: #991b1b;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-status.is-loading {
-    background: rgba(37, 99, 235, 0.1);
-    border-color: rgba(29, 78, 216, 0.35);
-    color: #1e40af;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-hint {
-    color: #1e293b;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-prep-modal {
-    background: #ffffff;
-    color: #0f172a;
-    border-color: rgba(15, 23, 42, 0.18);
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-quickread-bar,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-worker-guide {
-    background: rgba(59, 130, 246, 0.08);
-    border-color: rgba(37, 99, 235, 0.32);
-    color: #0f172a;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-worker-pre {
-    background: #f1f5f9;
-    color: #0f172a;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .para-tool-btn.para-tool-ai {
-    color: #6d28d9;
-    border-color: rgba(109, 40, 217, 0.4);
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-spec-chip,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-qbar {
-    color: #0f172a;
-  }
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-prov,
-  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-card {
-    background: rgba(255, 255, 255, 0.85);
-    color: #0f172a;
-    border-color: rgba(15, 23, 42, 0.16);
-  }
-</style>
 
 </head><body style="font-family:Arial,sans-serif;max-width:720px;margin:24px auto;">
           <h1>${escapeHtml(headerTitle)}</h1>
@@ -34884,7 +34725,24 @@
             }
           });
 
-          row.appendChild(bRead);
+          if (typeof bAiTts === "undefined") {
+            const _bAi = document.createElement("button");
+            _bAi.type = "button";
+            _bAi.className = "para-tool-btn para-tool-ai";
+            _bAi.textContent = "✨ AI";
+            _bAi.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
+            _bAi.addEventListener("click", ev => {
+              ev.stopPropagation();
+              if (typeof window.lpTtsOpenGeneratorModal === "function") {
+                window.lpTtsOpenGeneratorModal({ text: raw, source: "para" });
+              }
+            });
+            row.appendChild(bRead);
+            row.appendChild(_bAi);
+          } else {
+            row.appendChild(bRead);
+            row.appendChild(bAiTts);
+          }
           row.appendChild(bAudio);
           row.appendChild(bTrans);
           row.appendChild(bSimp);
@@ -36526,7 +36384,7 @@
             const badge = h.isManual ? `<span class="ctx-badge-manual">MANUAL</span>` : `<span class="ctx-badge-auto">AUTO</span>`;
             const rawTitle = h.isManual ? "Catatan Manual" : `${h.passage.title}${h.subtab ? ` · ${h.subtab.title}` : ""}`;
             const title = isClozeMask ? rawTitle.replace(re, "_____") : rawTitle;
-            card.innerHTML = `<div style="font-size:0.74rem;color:var(--text-muted);font-weight:600;display:flex;align-items:center;">${badge}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(title)}</span></div><div class="ctx-all-sent-text" style="line-height:1.55;">${hl}</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-xs" data-ctx-say="1">🔊 Read</button><span class="accent-pill-grp" data-accent-grp="1"><button type="button" class="accent-pill-btn" data-accent="en-GB">UK</button><button type="button" class="accent-pill-btn" data-accent="en-US">US</button></span><button type="button" class="btn btn-xs btn-ctx-translate" data-ctx-tr="1">⟳ Translate</button>${h.isManual ? "" : `<span data-ctx-jump="1" style="font-size:0.73rem;color:var(--text-muted);margin-left:auto;cursor:pointer;">Klik kartu untuk lompat</span>`}</div>`;
+            card.innerHTML = `<div style="font-size:0.74rem;color:var(--text-muted);font-weight:600;display:flex;align-items:center;">${badge}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(title)}</span></div><div class="ctx-all-sent-text" style="line-height:1.55;">${hl}</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-xs" data-ctx-say="1">🔊 Read</button><button type="button" class="btn btn-xs para-tool-ai" data-ctx-ai="1" title="Buka AI TTS Generator untuk kalimat ini">✨ AI</button><span class="accent-pill-grp" data-accent-grp="1"><button type="button" class="accent-pill-btn" data-accent="en-GB">UK</button><button type="button" class="accent-pill-btn" data-accent="en-US">US</button></span><button type="button" class="btn btn-xs btn-ctx-translate" data-ctx-tr="1">⟳ Translate</button>${h.isManual ? "" : `<span data-ctx-jump="1" style="font-size:0.73rem;color:var(--text-muted);margin-left:auto;cursor:pointer;">Klik kartu untuk lompat</span>`}</div>`;
             card.querySelector("[data-ctx-jump]")?.addEventListener("click", () => {
               state.activeTextId = h.passage.id;
               if (h.subtab) { h.passage.activeSubtabId = h.subtab.id; h.passage.content = h.subtab.content; }
@@ -36538,6 +36396,7 @@
               setTimeout(() => jumpToTextInReader(h.sent.slice(0, 45)), 80);
             });
             card.querySelector("[data-ctx-say]").addEventListener("click", ev => { const t = isClozeMask ? h.sent.replace(re, "blank") : h.sent; if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(t, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(t); });
+            card.querySelector("[data-ctx-ai]")?.addEventListener("click", () => { const t = isClozeMask ? h.sent.replace(re, "blank") : h.sent; if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: t, source: "context" }); });
             card.querySelector("[data-ctx-tr]")?.addEventListener("click", async () => {
               let trEl = card.querySelector(".ctx-tr-inline");
               if (trEl) { trEl.remove(); return; }
@@ -37421,13 +37280,14 @@
         customList.forEach((sent, cIdx) => {
           const card = document.createElement("div");
           card.className = "insp-ctx-item";
-          card.innerHTML = `<div class="insp-ctx-meta"><span><span class="ctx-badge-manual">MANUAL</span>Catatan Manual</span><button type="button" class="btn btn-xs btn-danger" data-del-cctx="${cIdx}">×</button></div><div style="font-size:0.86rem;line-height:1.5;">${escapeHtml(sent)}</div><div class="insp-ctx-actions"><button type="button" class="btn btn-xs" data-say="1">🔊 Read</button><span class="accent-pill-grp" data-accent-grp="1"><button type="button" class="accent-pill-btn" data-accent="en-GB">UK</button><button type="button" class="accent-pill-btn" data-accent="en-US">US</button></span><button type="button" class="btn btn-xs btn-ctx-translate" data-tr="1">⟳ Translate</button></div>`;
+          card.innerHTML = `<div class="insp-ctx-meta"><span><span class="ctx-badge-manual">MANUAL</span>Catatan Manual</span><button type="button" class="btn btn-xs btn-danger" data-del-cctx="${cIdx}">×</button></div><div style="font-size:0.86rem;line-height:1.5;">${escapeHtml(sent)}</div><div class="insp-ctx-actions"><button type="button" class="btn btn-xs" data-say="1">🔊 Read</button><button type="button" class="btn btn-xs para-tool-ai" data-ai-say="1" title="Buka AI TTS Generator untuk kalimat ini">✨ AI</button><span class="accent-pill-grp" data-accent-grp="1"><button type="button" class="accent-pill-btn" data-accent="en-GB">UK</button><button type="button" class="accent-pill-btn" data-accent="en-US">US</button></span><button type="button" class="btn btn-xs btn-ctx-translate" data-tr="1">⟳ Translate</button></div>`;
           card.querySelector("[data-del-cctx]").addEventListener("click", () => {
             entry.customContexts.splice(cIdx, 1);
             saveState();
             renderInspectorContexts(k, entry, fallbackSentence);
           });
           card.querySelector("[data-say]").addEventListener("click", ev => { if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(sent, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(sent); });
+          card.querySelector("[data-ai-say]")?.addEventListener("click", () => { if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: sent, source: "context" }); });
           card.querySelector("[data-tr]").addEventListener("click", async ev => {
             const btn = ev.currentTarget;
             let trEl = card.querySelector(".ctx-tr-inline");
@@ -37449,7 +37309,7 @@
           card.className = "insp-ctx-item";
           const hl = escapeHtml(h.sent).replace(h.re, `<span class="ctx-hl">$1</span>`);
           const metaTitle = `${h.passage.title}${h.subtab ? ` · ${h.subtab.title}` : ""}`;
-          card.innerHTML = `<div class="insp-ctx-meta"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex;align-items:center;"><span class="ctx-badge-auto">AUTO</span>${escapeHtml(metaTitle)}</span></div><div style="font-size:0.86rem;line-height:1.5;">${hl}</div><div class="insp-ctx-actions"><button type="button" class="btn btn-xs" data-say="1">🔊 Read</button><span class="accent-pill-grp" data-accent-grp="1"><button type="button" class="accent-pill-btn" data-accent="en-GB">UK</button><button type="button" class="accent-pill-btn" data-accent="en-US">US</button></span><button type="button" class="btn btn-xs btn-ctx-translate" data-tr="1">⟳ Translate</button><span data-jmp="1" style="font-size:0.7rem;color:var(--text-muted);margin-left:auto;cursor:pointer;">Klik untuk lompat</span></div>`;
+          card.innerHTML = `<div class="insp-ctx-meta"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex;align-items:center;"><span class="ctx-badge-auto">AUTO</span>${escapeHtml(metaTitle)}</span></div><div style="font-size:0.86rem;line-height:1.5;">${hl}</div><div class="insp-ctx-actions"><button type="button" class="btn btn-xs" data-say="1">🔊 Read</button><button type="button" class="btn btn-xs para-tool-ai" data-ai-say="1" title="Buka AI TTS Generator untuk kalimat ini">✨ AI</button><span class="accent-pill-grp" data-accent-grp="1"><button type="button" class="accent-pill-btn" data-accent="en-GB">UK</button><button type="button" class="accent-pill-btn" data-accent="en-US">US</button></span><button type="button" class="btn btn-xs btn-ctx-translate" data-tr="1">⟳ Translate</button><span data-jmp="1" style="font-size:0.7rem;color:var(--text-muted);margin-left:auto;cursor:pointer;">Klik untuk lompat</span></div>`;
           card.querySelector("[data-jmp]").addEventListener("click", () => {
             state.activeTextId = h.passage.id;
             if (h.subtab) { h.passage.activeSubtabId = h.subtab.id; h.passage.content = h.subtab.content; }
@@ -37458,6 +37318,7 @@
             setTimeout(() => jumpToTextInReader(h.sent.slice(0, 48)), 80);
           });
           card.querySelector("[data-say]").addEventListener("click", ev => { if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(h.sent, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(h.sent); });
+          card.querySelector("[data-ai-say]")?.addEventListener("click", () => { if (typeof window.lpTtsOpenGeneratorModal === "function") window.lpTtsOpenGeneratorModal({ text: h.sent, source: "context" }); });
           card.querySelector("[data-tr]").addEventListener("click", async () => {
             let trEl = card.querySelector(".ctx-tr-inline");
             if (trEl) { trEl.remove(); return; }
@@ -38399,6 +38260,10 @@
           bRead.textContent = "🔊 Read";
           bRead.addEventListener("click", ev => {
             ev.stopPropagation();
+            if (typeof window.lpTtsQuickSpeak === "function") {
+              window.lpTtsQuickSpeak(raw, { btn: bRead });
+              return;
+            }
             if (activeParaReadBtn === bRead) { stopAllParaSpeech(); return; }
             stopAllParaSpeech();
             activeParaReadBtn = bRead;
@@ -38539,7 +38404,24 @@
             }
           });
 
-          row.appendChild(bRead);
+          if (typeof bAiTts === "undefined") {
+            const _bAi = document.createElement("button");
+            _bAi.type = "button";
+            _bAi.className = "para-tool-btn para-tool-ai";
+            _bAi.textContent = "✨ AI";
+            _bAi.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
+            _bAi.addEventListener("click", ev => {
+              ev.stopPropagation();
+              if (typeof window.lpTtsOpenGeneratorModal === "function") {
+                window.lpTtsOpenGeneratorModal({ text: raw, source: "para" });
+              }
+            });
+            row.appendChild(bRead);
+            row.appendChild(_bAi);
+          } else {
+            row.appendChild(bRead);
+            row.appendChild(bAiTts);
+          }
           row.appendChild(bAudio);
           row.appendChild(bTrans);
           row.appendChild(bSimp);
@@ -46254,6 +46136,7 @@
               <div class="lpfs-stage-actions">
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button type="button" class="btn btn-sm" id="lpfsClozeSpeak">🔊 Listen</button>
+                  <button type="button" class="btn btn-sm para-tool-ai" id="lpfsClozeAiRead" title="Bacakan kalimat konteks dengan AI TTS (kata target disamarkan sebelum dijawab)">✨ AI Kalimat</button>
                   <button type="button" class="btn btn-sm" id="lpfsClozeAllCtx">📜 All Context</button>
                 </div>
                 ${!ui.clozeChecked ? `<span style="font-size:0.74rem;color:var(--text-muted);">Shortcut: tekan <kbd>1–4</kbd></span>` : ""}
@@ -46273,6 +46156,19 @@
             });
           });
           el("lpfsClozeSpeak")?.addEventListener("click", () => speakText(ui.clozeChecked ? activeSent : card.key));
+          el("lpfsClozeAiRead")?.addEventListener("click", ev => {
+            const rawKey = String(card.key || "").trim();
+            const escKey = rawKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const masked = (!ui.clozeChecked && rawKey)
+              ? String(activeSent || "").replace(new RegExp("\\b" + escKey + "\\b", "gi"), "blank")
+              : String(activeSent || "");
+            if (!masked.trim()) return;
+            if (typeof window.lpTtsQuickSpeak === "function") {
+              window.lpTtsQuickSpeak(masked, { btn: ev.currentTarget });
+            } else if (typeof speakText === "function") {
+              speakText(masked);
+            }
+          });
           el("lpfsClozeAllCtx")?.addEventListener("click", () => {
             if (typeof openAllContextModal === "function") {
               window.__lpClozeMaskWord = ui.clozeChecked ? null : String(card.key || "").toLowerCase().trim();
@@ -66242,18 +66138,345 @@ FORMAT JSON WAJIB:
     }
   };
 
+  function ensureParaAiButtons() {
+    document.querySelectorAll(".para-tools-row").forEach(row => {
+      if (row.querySelector(".para-tool-ai")) return;
+      const readBtn = row.querySelector(".para-tool-btn");
+      if (!readBtn) return;
+      const pEl = row.closest("p, .para-block, .reader-para") || row.parentElement;
+      const rawText = pEl
+        ? Array.from(pEl.childNodes)
+            .filter(n => !(n.nodeType === 1 && n.classList && (n.classList.contains("para-tools-row") || n.classList.contains("para-trans-box"))))
+            .map(n => n.textContent || "")
+            .join(" ")
+            .replace(/\s+/g, " ")
+            .trim()
+        : "";
+      const bAi = document.createElement("button");
+      bAi.type = "button";
+      bAi.className = "para-tool-btn para-tool-ai";
+      bAi.textContent = "✨ AI";
+      bAi.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
+      bAi.addEventListener("click", ev => {
+        ev.stopPropagation();
+        if (typeof window.lpTtsOpenGeneratorModal === "function") {
+          window.lpTtsOpenGeneratorModal({ text: rawText, source: "para" });
+        }
+      });
+      readBtn.insertAdjacentElement("afterend", bAi);
+    });
+  }
+  window.lpEnsureParaAiButtons = ensureParaAiButtons;
+
   const origRefresh = window.lpTtsRefreshPanel;
   window.lpTtsRefreshPanel = function () {
     if (typeof origRefresh === "function") origRefresh();
     bindQuickReadUI();
+    refreshCacheBadge();
   };
+
+  function bootQuickRead() {
+    bindQuickReadUI();
+    ensureParaAiButtons();
+    setTimeout(() => { bindQuickReadUI(); ensureParaAiButtons(); }, 400);
+    setTimeout(() => { bindQuickReadUI(); ensureParaAiButtons(); }, 1200);
+    try {
+      const mo = new MutationObserver(() => {
+        clearTimeout(mo._t);
+        mo._t = setTimeout(() => {
+          ensureParaAiButtons();
+          if (document.getElementById("lpTtsQuickMode") && document.getElementById("lpTtsQuickMode").dataset.bound !== "1") {
+            bindQuickReadUI();
+          }
+        }, 120);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (_) {}
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(bindQuickReadUI, 80), { once: true });
+    document.addEventListener("DOMContentLoaded", bootQuickRead, { once: true });
   } else {
-    setTimeout(bindQuickReadUI, 80);
+    bootQuickRead();
   }
 })();
 </script>
+
+
+<style id="lpUnifiedThemeFixStyle">
+  /* === Base theme-aware surfaces (follows Light / Sepia / Dark / Midnight / OLED / etc.) === */
+  .lp-ai-modal,
+  .lp-tts-prep-modal,
+  .lp-tts-gen-modal {
+    background: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.32) !important;
+  }
+  .lp-ai-modal-head,
+  .lp-tts-prep-head,
+  .lp-tts-gen-head,
+  .lp-tts-prep-foot,
+  .lp-tts-gen-foot {
+    background: var(--bg-paper) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border) !important;
+  }
+  .lp-ai-modal-title,
+  .lp-tts-prep-title,
+  .lp-tts-gen-title {
+    color: var(--text-main) !important;
+  }
+  .lp-ai-modal-body,
+  .lp-tts-prep-body,
+  .lp-tts-gen-body {
+    background: var(--bg-card) !important;
+    color: var(--text-main) !important;
+  }
+  .lp-tts-prep-box,
+  .lp-tts-gen-box,
+  .lp-tts-gen-sec,
+  .lp-tts-gen-card,
+  .lp-tts-prep-stat,
+  .lp-ai-prompt-preview,
+  .lp-ai-result-box,
+  .lp-ai-out,
+  .lp-tts-gen-progress-box,
+  .lp-web-tts-box {
+    background: var(--bg-paper) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .lp-ai-modal label,
+  .lp-tts-prep-modal label,
+  .lp-tts-gen-modal label,
+  .lp-tts-card label,
+  .lp-ai-card label,
+  .lp-tts-prep-box-title,
+  .lp-tts-gen-box-title {
+    color: var(--text-main) !important;
+  }
+  .lp-ai-modal .muted,
+  .lp-tts-prep-modal .muted,
+  .lp-tts-gen-modal .muted,
+  .lp-tts-gen-sub,
+  .lp-tts-prep-sub,
+  .lp-ai-note {
+    color: var(--text-muted) !important;
+  }
+  .lp-ai-tab {
+    background: var(--bg-subtle) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .lp-ai-tab.is-active {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    border-color: var(--accent) !important;
+  }
+
+  /* Inputs, selects, textareas across ALL AI/TTS UIs */
+  .lp-ai-modal input:not([type="checkbox"]):not([type="range"]),
+  .lp-ai-modal select,
+  .lp-ai-modal textarea,
+  .lp-tts-prep-modal input:not([type="checkbox"]):not([type="range"]),
+  .lp-tts-prep-modal select,
+  .lp-tts-prep-modal textarea,
+  .lp-tts-gen-modal input:not([type="checkbox"]):not([type="range"]),
+  .lp-tts-gen-modal select,
+  .lp-tts-gen-modal textarea,
+  .lp-tts-card input:not([type="checkbox"]):not([type="range"]),
+  .lp-tts-card select,
+  .lp-tts-card textarea,
+  .lp-ai-card input:not([type="checkbox"]):not([type="range"]),
+  .lp-ai-card select,
+  .lp-ai-card textarea {
+    background: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .lp-ai-modal ::placeholder,
+  .lp-tts-prep-modal ::placeholder,
+  .lp-tts-gen-modal ::placeholder,
+  .lp-tts-card ::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.78 !important;
+  }
+
+  /* Settings AI & TTS provider cards */
+  .lp-tts-card,
+  .lp-ai-card {
+    background: var(--bg-paper) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .lp-tts-prov,
+  .lp-ai-prov {
+    background: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .lp-tts-prov.is-enabled,
+  .lp-ai-prov.is-enabled {
+    border-color: var(--success, #10b981) !important;
+    background: var(--bg-card) !important;
+    box-shadow: inset 3px 0 0 var(--success, #10b981);
+  }
+  .lp-tts-prov-details,
+  .lp-ai-prov-details {
+    border-top-color: var(--border) !important;
+    color: var(--text-main) !important;
+  }
+  .lp-tts-guide-box {
+    background: var(--bg-subtle) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .lp-tts-spec-chip {
+    background: var(--bg-subtle) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .lp-tts-qbar {
+    background: var(--bg-subtle) !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  /* Badges: Biru (Perlu Worker) & Hijau (Cukup API) + Status */
+  .lp-tts-pill.is-proxy {
+    background: rgba(59, 130, 246, 0.16) !important;
+    border: 1px solid rgba(37, 99, 235, 0.45) !important;
+    color: #93c5fd !important;
+    font-weight: 700 !important;
+  }
+  .lp-tts-pill.is-direct {
+    background: rgba(34, 197, 94, 0.16) !important;
+    border: 1px solid rgba(22, 163, 74, 0.45) !important;
+    color: #86efac !important;
+    font-weight: 700 !important;
+  }
+  .lp-tts-pill.is-ok {
+    background: var(--success-soft, rgba(16, 185, 129, 0.18)) !important;
+    color: var(--success, #10b981) !important;
+    border: 1px solid var(--success, #10b981) !important;
+  }
+  .lp-tts-pill.is-warn {
+    background: var(--warning-soft, rgba(245, 158, 11, 0.18)) !important;
+    color: var(--warning, #f59e0b) !important;
+    border: 1px solid var(--warning, #f59e0b) !important;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-proxy {
+    background: #dbeafe !important;
+    border-color: #3b82f6 !important;
+    color: #1d4ed8 !important;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-direct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #166534 !important;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-ok {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #065f46 !important;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-warn {
+    background: #fef3c7 !important;
+    border-color: #d97706 !important;
+    color: #92400e !important;
+  }
+
+  /* Quick-Read bar, Worker guide, Test Koneksi banner, Toast, ✨ AI button */
+  .lp-tts-quickread-bar {
+    margin: 8px 0 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--accent, #3b82f6);
+    background: var(--accent-soft, rgba(59, 130, 246, 0.08));
+    color: var(--text-main);
+  }
+  .lp-tts-worker-guide {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--accent, #3b82f6);
+    background: var(--accent-soft, rgba(59, 130, 246, 0.08));
+    color: var(--text-main);
+    font-size: 11px;
+  }
+  .lp-tts-worker-pre {
+    margin: 4px 0 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    font-size: 10.5px;
+    line-height: 1.4;
+    overflow-x: auto;
+    max-height: 170px;
+  }
+  .lp-tts-test-status {
+    margin-top: 6px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    border: 1px solid transparent;
+  }
+  .lp-tts-test-status.is-ok {
+    background: var(--success-soft, rgba(34,197,94,.14));
+    border-color: var(--success, rgba(34,197,94,.55));
+    color: var(--success, #16a34a);
+    font-weight: 600;
+  }
+  .lp-tts-test-status.is-err {
+    background: var(--danger-soft, rgba(239,68,68,.14));
+    border-color: var(--danger, rgba(239,68,68,.55));
+    color: var(--danger, #dc2626);
+    font-weight: 600;
+  }
+  .lp-tts-test-status.is-loading {
+    background: var(--accent-soft, rgba(59,130,246,.14));
+    border-color: var(--accent, rgba(59,130,246,.55));
+    color: var(--accent, #2563eb);
+    font-weight: 600;
+  }
+  .lp-tts-test-hint {
+    margin-top: 3px;
+    color: var(--text-main);
+    font-weight: 400;
+    font-size: 11px;
+  }
+  .para-tool-btn.para-tool-ai {
+    border-color: var(--phrase-border, #8b5cf6) !important;
+    background: var(--phrase-bg, rgba(139, 92, 246, 0.14)) !important;
+    color: var(--phrase-text, #c4b5fd) !important;
+    font-weight: 700 !important;
+  }
+  .lp-qr-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 99999;
+  }
+  .lp-qr-toast.is-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
 
 </body>
 </html>
