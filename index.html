@@ -14476,69 +14476,232 @@
 
 
 <style id="lpPhoneLandscapeTabletStyle">
-  /* Tablet-like compact side-by-side layout when rotating iPhone/phone horizontally */
+  /* iPhone / phone horizontal (landscape): EXACT default desktop/tablet UI, scaled compactly */
   @media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
     html, body {
-      font-size: 13px !important;
+      font-size: 12px !important;
+      padding-bottom: 0 !important;
     }
+
+    /* Hide ALL phone-only UI chrome (bottom bar, hamburger, drawer, mobile sheet close) */
+    .mobile-header-actions,
+    #mobileHeaderActions,
+    .mobile-bottom-bar,
+    #mobileBottomBar,
+    .mob-bottom-nav,
+    .mob-drawer,
+    #mobMenuDrawer,
+    .mob-drawer-backdrop,
+    #mobMenuBackdrop,
+    .mob-sheet-backdrop,
+    #mobInspBackdrop,
+    .mobile-insp-top-close,
+    .mobile-close,
+    .mob-sheet-handle {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    /* Show default desktop/tablet top navigation bar (compact) */
     .topbar, header.topbar, .top-nav {
-      padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left)) !important;
-      gap: 6px !important;
-      min-height: 38px !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: 4px max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left)) !important;
+      gap: 4px 6px !important;
+      min-height: 34px !important;
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 50 !important;
     }
-    .topbar .btn, .top-nav .btn {
-      padding: 3px 7px !important;
-      font-size: 10.5px !important;
+    .topbar .brand {
+      font-size: 12.5px !important;
+      gap: 5px !important;
+      flex-shrink: 0 !important;
+    }
+    .topbar .brand-dot {
+      width: 22px !important;
+      height: 22px !important;
+      font-size: 9px !important;
+    }
+    .topbar .brand-sub,
+    .topbar .author-top-pill {
+      display: none !important;
+    }
+    .topbar .nav-actions {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 3px !important;
+    }
+    .topbar .btn,
+    .topbar .theme-btn,
+    .top-nav .btn {
+      padding: 2.5px 6px !important;
+      font-size: 9.8px !important;
+      line-height: 1.2 !important;
+      min-height: 0 !important;
       border-radius: 6px !important;
     }
+    .topbar .theme-switch {
+      padding: 1px !important;
+      gap: 1px !important;
+    }
+
+    /* Default 2-column desktop/tablet workspace — undo @media (max-width: 920px) 1fr collapse */
     .workspace {
       display: grid !important;
-      grid-template-columns: minmax(0, 1.52fr) minmax(240px, 0.88fr) !important;
-      gap: 10px !important;
-      padding: 8px max(10px, env(safe-area-inset-right)) 12px max(10px, env(safe-area-inset-left)) !important;
+      grid-template-columns: minmax(0, 1fr) 256px !important;
+      gap: 8px !important;
+      padding: 8px max(8px, env(safe-area-inset-right)) 16px max(8px, env(safe-area-inset-left)) !important;
       align-items: start !important;
     }
+
+    /* Docked right Inspector — undo fixed bottom-sheet drawer from @media (max-width: 920px) */
+    .inspector,
+    aside.inspector,
+    .inspector.mobile-open {
+      position: sticky !important;
+      top: 44px !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: calc(100vh - 52px) !important;
+      max-height: calc(100dvh - 52px) !important;
+      transform: none !important;
+      transition: none !important;
+      z-index: 10 !important;
+      border-radius: 12px !important;
+      box-shadow: var(--shadow) !important;
+      padding: 10px !important;
+      overflow-y: auto !important;
+      font-size: 11px !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
     .reader-card, .inspector-card, .sidebar-card, .panel {
       padding: 10px 12px !important;
-      border-radius: 10px !important;
-    }
-    .inspector-card, .inspector, aside.inspector {
-      position: sticky !important;
-      top: 46px !important;
-      max-height: calc(100vh - 56px) !important;
-      overflow-y: auto !important;
-      font-size: 11.5px !important;
-    }
-    /* Compact reading controls & modals so full interface fits comfortably like a tablet */
-    .btn { padding: 4px 8px; font-size: 11px; }
-    .btn-xs { padding: 2px 6px; font-size: 10px; }
-    .para-tools-row { gap: 4px !important; }
-    .para-tools-row .btn, .para-tools-row .accent-pill-btn {
-      padding: 2px 6px !important;
-      font-size: 10px !important;
-    }
-    .modal-backdrop, .lp-tts-gen-backdrop, .lp-tts-prep-backdrop, .lp-ai-modal-backdrop {
-      padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left)) !important;
-    }
-    .modal, .lp-tts-gen-modal, .lp-tts-prep-modal, .lp-ai-modal {
-      max-height: 94vh !important;
       border-radius: 12px !important;
     }
-    .modal-head, .lp-tts-gen-head, .lp-tts-prep-head {
-      padding: 7px 12px !important;
+    .reader-body {
+      padding: 10px 12px 18px !important;
+      font-size: 13px !important;
+      line-height: 1.62 !important;
     }
-    .modal-body, .lp-tts-gen-body, .lp-tts-prep-body {
-      padding: 9px 12px !important;
-      gap: 7px !important;
+    .reader-header, .reader-toolbar, .legend, .page-nav-bar {
+      padding-left: 10px !important;
+      padding-right: 10px !important;
     }
-    .lp-tts-gen-grid2, .lp-tts-prep-grid2 {
+    .reader-title {
+      font-size: 15px !important;
+    }
+    .para-tools-row { gap: 4px !important; }
+    .para-tools-row .btn, .para-tools-row .accent-pill-btn {
+      padding: 2px 5px !important;
+      font-size: 9.5px !important;
+    }
+
+    /* Restore default desktop multi-column grids inside modals & tabs */
+    .vocab-modal-layout {
+      grid-template-columns: minmax(0, 1fr) 200px !important;
+      gap: 10px !important;
+    }
+    .dash-overview-top {
+      grid-template-columns: minmax(0, 1fr) 240px !important;
+      gap: 10px !important;
+    }
+    .graph-shell {
+      grid-template-columns: minmax(0, 1fr) 190px !important;
+      gap: 8px !important;
+      min-height: 280px !important;
+    }
+    .reader-card.translate-split .reader-split-wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .gstudio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .lpfs-shell {
+      grid-template-columns: 220px minmax(0, 1fr) !important;
+    }
+    .lp-qz-body {
+      flex-direction: row !important;
+    }
+    .lp-qz-para-grid.is-tr-open {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .tut-dodont-grid,
+    .lp-tts-gen-grid2,
+    .lp-tts-prep-grid2 {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
     .lp-tts-prep-grid4 {
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     }
-    .lp-tts-gen-foot, .lp-tts-prep-foot {
-      padding: 6px 12px !important;
+    .vocab-row {
+      grid-template-columns: minmax(110px, 1fr) minmax(0, 1.5fr) auto !important;
+      gap: 6px !important;
+    }
+    .settings-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* Compact controls, inputs & modals (laptop/tablet scale) */
+    .btn {
+      padding: 3px 7px !important;
+      font-size: 10.5px !important;
+      min-height: 0 !important;
+    }
+    .btn-xs {
+      padding: 2px 5px !important;
+      font-size: 9.5px !important;
+      min-height: 0 !important;
+    }
+    .input, .textarea, .select {
+      font-size: 11px !important;
+      padding: 4px 7px !important;
+    }
+    .modal-backdrop, .lp-tts-gen-backdrop, .lp-tts-prep-backdrop, .lp-ai-modal-backdrop {
+      padding: 6px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left)) !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .modal, .lp-tts-gen-modal, .lp-tts-prep-modal, .lp-ai-modal {
+      max-height: 94vh !important;
+      max-height: 94dvh !important;
+      border-radius: 10px !important;
+      margin: auto !important;
+    }
+    .modal-head, .lp-tts-gen-head, .lp-tts-prep-head {
+      padding: 6px 10px !important;
+      font-size: 12px !important;
+    }
+    .modal-body, .lp-tts-gen-body, .lp-tts-prep-body {
+      padding: 8px 10px !important;
+      gap: 6px !important;
+      font-size: 11px !important;
+    }
+    .modal-foot, .lp-tts-gen-foot, .lp-tts-prep-foot {
+      padding: 5px 10px !important;
+    }
+
+    /* Keep floating Stopwatch small, tucked bottom-right, and behind modals */
+    #lpRtFloatWidget {
+      top: auto !important;
+      bottom: 8px !important;
+      right: max(8px, env(safe-area-inset-right)) !important;
+      width: auto !important;
+      min-width: 170px !important;
+      max-width: 230px !important;
+      transform: scale(0.76) !important;
+      transform-origin: bottom right !important;
+      z-index: 40 !important;
+      opacity: 0.86 !important;
     }
   }
 </style>
@@ -15208,7 +15371,7 @@
   <div class="page-measurer" id="pageMeasurer" aria-hidden="true"></div>
 
   <footer class="app-footer">
-    <span><strong>LexiPage</strong> v3.65 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
+    <span><strong>LexiPage</strong> v4.09 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
     <button class="footer-link" id="btnFooterGuide" type="button">Guide</button>
     <button class="footer-link" id="btnFooterChangelog" type="button">Changelog</button>
   </footer>
@@ -45932,18 +46095,19 @@
 
       window.addEventListener("pageshow", () => {
         try {
-          if (window.innerWidth > 920 && getSavedMode() !== "phone") {
-            document.body.classList.remove("is-phone-mode");
-            document.getElementById("inspector")?.classList.remove("mobile-open");
-            document.body.style.overflow = "";
-          }
+          applyLayoutMode();
         } catch (_) {}
       });
       function applyLayoutMode(mode) {
         const chosen = (mode === "phone" || mode === "tablet" || mode === "auto") ? mode : getSavedMode();
-        const isPhoneLandscape = !!(window.innerWidth <= 920 && window.matchMedia && window.matchMedia("(pointer: coarse) and (max-height: 500px)").matches);
-        const isPhone = chosen === "phone" || (chosen === "auto" && (window.innerWidth <= 640 || isPhoneLandscape));
+        const isLandscapeViewport = !!(
+          (window.matchMedia && window.matchMedia("(orientation: landscape)").matches) ||
+          window.innerWidth > window.innerHeight
+        );
+        const isLandscapeTabletLike = isLandscapeViewport && window.innerWidth >= 560;
+        const isPhone = !isLandscapeTabletLike && (chosen === "phone" || (chosen === "auto" && window.innerWidth <= 640));
         document.body.classList.toggle("is-phone-mode", isPhone);
+        document.body.classList.toggle("is-landscape-tablet", isLandscapeTabletLike && window.innerHeight <= 540);
         document.body.classList.toggle("is-forced-tablet", chosen === "tablet");
         if (setLayoutMode && setLayoutMode.value !== chosen) setLayoutMode.value = chosen;
         if (mobLayoutSelect && mobLayoutSelect.value !== chosen) mobLayoutSelect.value = chosen;
@@ -51813,7 +51977,8 @@ const _v385Esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replac
   </div>
   <script>
   (() => {
-    const isPhoneOnly = () => document.body.classList.contains("is-phone-mode") || window.innerWidth <= 820;
+    const isLandscapeTabletView = () => !!(window.innerWidth > window.innerHeight && window.innerWidth >= 560);
+    const isPhoneOnly = () => !isLandscapeTabletView() && (document.body.classList.contains("is-phone-mode") || window.innerWidth <= 820);
     const isCoarsePointer = () => !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
     const isTabletTouch = () => !isPhoneOnly() && isCoarsePointer();
     const isPhoneTouch = () => isPhoneOnly();
