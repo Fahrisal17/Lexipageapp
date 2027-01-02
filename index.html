@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.09</title>
+  <title>LexiPage — Interactive English Reader v4.10</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15627,7 +15627,7 @@
   <div class="page-measurer" id="pageMeasurer" aria-hidden="true"></div>
 
   <footer class="app-footer">
-    <span><strong>LexiPage</strong> v4.09 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
+    <span><strong>LexiPage</strong> v4.10 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
     <button class="footer-link" id="btnFooterGuide" type="button">Guide</button>
     <button class="footer-link" id="btnFooterChangelog" type="button">Changelog</button>
   </footer>
@@ -17528,6 +17528,14 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.10 — Fix Endpoint Éist &amp; Editable Endpoint URL di AI TTS (2027-01-02)</summary>
+            <ul>
+              <li><strong>Fix Endpoint Default Éist:</strong> memperbarui URL default <strong>Éist</strong> dari <code>https://eist.app/v1/audio/speech</code> ke <code>https://speech.eist.app/v1/audio/speech</code> sesuai dokumentasi API (<code>base_url=&quot;https://speech.eist.app/v1&quot;</code>). Konfigurasi lama yang masih memakai URL default lama otomatis dimigrasikan ke endpoint baru.</li>
+              <li><strong>Endpoint URL Editable di AI TTS &amp; Voices:</strong> setiap provider TTS kini memiliki kolom input <strong>Endpoint URL</strong> (seperti di <em>AI Endpoint Teks</em>) lengkap dengan tombol <code>Reset URL</code>. Perubahan tersimpan otomatis ke <code>localStorage</code> dan <code>LexiPageAiDB</code>.</li>
+              <li><strong>Pembacaan Endpoint Dinamis saat Generate Audio:</strong> seluruh proses generate audio (<code>synthChunk</code>) untuk ke-7 provider TTS kini membaca URL langsung dari konfigurasi tersimpan (mendukung placeholder <code>{model}</code> dan <code>{voice_id}</code>) tanpa perlu mengedit HTML manual jika endpoint berubah.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.09 — Éist, Speechify 500rb/bln, Fish Audio, ElevenLabs, Fix Para Tools &amp; Import .SRT/.VTT (2027-01-02)</summary>
             <ul>
               <li><strong>7 Provider TTS Diurutkan Berdasarkan Kuota:</strong> menambahkan <strong>Éist</strong> (<em>📚 Teks Panjang · 1–10 jam/hari</em>), <strong>Fish Audio <code>s3-pro-free</code></strong> (<em>🧪 Free Dev/Backup</em>), dan <strong>ElevenLabs Free</strong> (<em>⚡ Short Audio Only · 10rb kredit/bln</em>), serta menaikkan default tracker <strong>Speechify</strong> menjadi <strong>500.000 karakter/bulan</strong>.</li>
@@ -18242,7 +18250,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.09</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.10</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -28330,7 +28338,7 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.09")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.10")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
@@ -62166,7 +62174,7 @@ FORMAT JSON WAJIB:
       tierTag: "📚 Teks Panjang",
       tierTone: "is-long",
       reuseKeyFrom: "",
-      endpoint: "https://eist.app/v1/audio/speech",
+      endpoint: "https://speech.eist.app/v1/audio/speech",
       maxChars: 3500,
       format: "audio/mpeg (MP3)",
       supportsStyle: false,
@@ -62619,13 +62627,13 @@ FORMAT JSON WAJIB:
   };
 
   const DEFAULT_TTS_PROVIDERS = [
-    { id: "eist_tts", enabled: false, reuseKey: false, apiKey: "", model: "eist-tts", voice: "alloy", accent: "en-US", charLimit: 540000, reqLimit: 300 },
-    { id: "speechify_tts", enabled: false, reuseKey: false, apiKey: "", model: "simba-3.5", voice: "henry", accent: "en-US", charLimit: 500000, reqLimit: 1000 },
-    { id: "gemini_tts", enabled: true, reuseKey: true, apiKey: "", model: "gemini-3.8-flash-tts", voice: "Aoede", accent: "neutral", charLimit: 50000, reqLimit: 100 },
-    { id: "deepgram_tts", enabled: false, reuseKey: false, apiKey: "", model: "aura-2-thalia-en", voice: "aura-2-thalia-en", accent: "en-US", charLimit: 250000, reqLimit: 1500 },
-    { id: "fish_tts", enabled: false, reuseKey: false, apiKey: "", model: "s3-pro-free", voice: "", accent: "multilingual", charLimit: 30000, reqLimit: 60 },
-    { id: "groq_tts", enabled: false, reuseKey: true, apiKey: "", model: "canopylabs/orpheus-v1-english", voice: "autumn", accent: "en-US", charLimit: 20000, reqLimit: 100 },
-    { id: "elevenlabs_tts", enabled: false, reuseKey: false, apiKey: "", model: "eleven_flash_v2_5", voice: "21m00Tcm4TlvDq8ikWAM", accent: "en-US", charLimit: 10000, reqLimit: 30 }
+    { id: "eist_tts", enabled: false, reuseKey: false, apiKey: "", model: "eist-tts", voice: "alloy", accent: "en-US", charLimit: 540000, reqLimit: 300, endpoint: "https://speech.eist.app/v1/audio/speech" },
+    { id: "speechify_tts", enabled: false, reuseKey: false, apiKey: "", model: "simba-3.5", voice: "henry", accent: "en-US", charLimit: 500000, reqLimit: 1000, endpoint: "https://api.sws.speechify.com/v1/audio/speech" },
+    { id: "gemini_tts", enabled: true, reuseKey: true, apiKey: "", model: "gemini-3.8-flash-tts", voice: "Aoede", accent: "neutral", charLimit: 50000, reqLimit: 100, endpoint: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent" },
+    { id: "deepgram_tts", enabled: false, reuseKey: false, apiKey: "", model: "aura-2-thalia-en", voice: "aura-2-thalia-en", accent: "en-US", charLimit: 250000, reqLimit: 1500, endpoint: "https://api.deepgram.com/v1/speak?model={model}" },
+    { id: "fish_tts", enabled: false, reuseKey: false, apiKey: "", model: "s3-pro-free", voice: "", accent: "multilingual", charLimit: 30000, reqLimit: 60, endpoint: "https://api.fish.audio/v1/tts" },
+    { id: "groq_tts", enabled: false, reuseKey: true, apiKey: "", model: "canopylabs/orpheus-v1-english", voice: "autumn", accent: "en-US", charLimit: 20000, reqLimit: 100, endpoint: "https://api.groq.com/openai/v1/audio/speech" },
+    { id: "elevenlabs_tts", enabled: false, reuseKey: false, apiKey: "", model: "eleven_flash_v2_5", voice: "21m00Tcm4TlvDq8ikWAM", accent: "en-US", charLimit: 10000, reqLimit: 30, endpoint: "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}" }
   ];
 
   function mergeTtsDefaults(parsed) {
@@ -62639,6 +62647,12 @@ FORMAT JSON WAJIB:
         const merged = Object.assign({}, baseMap.get(p.id), p);
         if (merged.id === "speechify_tts" && Number(merged.charLimit) === 50000) merged.charLimit = 500000;
         if (merged.id === "speechify_tts" && Number(merged.reqLimit) === 300) merged.reqLimit = 1000;
+        if (merged.id === "eist_tts" && (!merged.endpoint || merged.endpoint.trim() === "https://eist.app/v1/audio/speech")) {
+          merged.endpoint = TTS_ADAPTERS.eist_tts.endpoint;
+        }
+        if (!merged.endpoint || !String(merged.endpoint).trim()) {
+          merged.endpoint = TTS_ADAPTERS[merged.id].endpoint;
+        }
         out.push(merged);
       });
     }
@@ -62806,7 +62820,23 @@ FORMAT JSON WAJIB:
   window.lpTtsGetQuotaInfo = getTtsQuotaInfo;
   window.lpTtsRecordUsage = recordTtsUsage;
   window.lpTtsResetUsage = resetTtsUsage;
+  function resolveTtsEndpoint(providerId, modelId, voiceId) {
+    const adapter = TTS_ADAPTERS[providerId];
+    const cfg = loadTtsCfg();
+    const prov = (cfg.providers || []).find(x => x.id === providerId);
+    let url = ((prov && prov.endpoint) ? String(prov.endpoint).trim() : "") || (adapter ? adapter.endpoint : "");
+    if (!url) return "";
+    if (modelId !== undefined && modelId !== null) {
+      url = url.replace(/\{model\}/g, encodeURIComponent(String(modelId)));
+    }
+    if (voiceId !== undefined && voiceId !== null) {
+      url = url.replace(/\{voice_id\}/g, encodeURIComponent(String(voiceId)));
+    }
+    return url;
+  }
+
   window.lpTtsResolveApiKey = resolveTtsApiKey;
+  window.lpTtsResolveEndpoint = resolveTtsEndpoint;
   window.lpTtsSanitizeTags = sanitizeTtsTags;
 
   async function hydrateTtsFromIdb() {
@@ -62949,10 +62979,17 @@ FORMAT JSON WAJIB:
             <input type="password" data-field="apiKey" value="${esc(p.apiKey || "")}" placeholder="${adapter.reuseKeyFrom ? "Kosongkan bila memakai key yang sama" : "Hanya tersimpan lokal di browser ini"}" autocomplete="off" />
           </div>
 
+          <div class="lp-tts-field">
+            <label>Endpoint URL <span style="font-weight:400;opacity:.72;">(editable · otomatis tersimpan ke localStorage &amp; LexiPageAiDB)</span></label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="url" data-field="endpoint" value="${esc(p.endpoint || adapter.endpoint)}" placeholder="${esc(adapter.endpoint)}" autocomplete="off" style="flex:1;min-width:0;" />
+              <button type="button" class="btn btn-xs" data-act="resetEndpoint" title="Kembalikan ke endpoint default">Reset URL</button>
+            </div>
+          </div>
+
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <button type="button" class="btn btn-xs" data-act="resetQuota">Reset Kuota Model Ini</button>
             <button type="button" class="btn btn-xs" data-act="guide">Tutup / Buka ? Guide</button>
-            <span style="font-size:10.5px;opacity:.72;">Endpoint: <code>${esc(adapter.endpoint)}</code></span>
           </div>
         </div>
       `;
@@ -63006,6 +63043,8 @@ FORMAT JSON WAJIB:
           const k = el.dataset.field;
           if (k === "charLimit" || k === "reqLimit") {
             c.providers[idx][k] = Math.max(0, parseInt(el.value || "0", 10) || 0);
+          } else if (k === "endpoint") {
+            c.providers[idx][k] = el.value.trim() || adapter.endpoint;
           } else {
             c.providers[idx][k] = el.value.trim();
           }
@@ -63020,6 +63059,15 @@ FORMAT JSON WAJIB:
           renderTtsPanel();
         });
       });
+      const resetEpBtn = div.querySelector('[data-act="resetEndpoint"]');
+      if (resetEpBtn) {
+        resetEpBtn.addEventListener("click", () => {
+          const c = loadTtsCfg();
+          c.providers[idx].endpoint = adapter.endpoint;
+          saveTtsCfg(c);
+          renderTtsPanel();
+        });
+      }
       div.querySelector('[data-act="resetQuota"]').addEventListener("click", () => {
         resetTtsUsage(p.id, p.model);
       });
@@ -64234,7 +64282,11 @@ FORMAT JSON WAJIB:
 
     try {
       if (providerId === "gemini_tts") {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const baseEp = typeof window.lpTtsResolveEndpoint === "function"
+          ? window.lpTtsResolveEndpoint("gemini_tts", modelId)
+          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
+        const sep = baseEp.includes("?") ? "&" : "?";
+        const url = `${baseEp}${sep}key=${encodeURIComponent(apiKey)}`;
         const directive = [];
         const accentMap = {
           "en-US": "Speak with a natural American English (US) accent.",
@@ -64309,7 +64361,10 @@ FORMAT JSON WAJIB:
 
       if (providerId === "groq_tts") {
         const finalText = stylePrompt && /^\[.+\]$/.test(stylePrompt) ? `${stylePrompt} ${cleanChunk}` : cleanChunk;
-        const resp = await fetch("https://api.groq.com/openai/v1/audio/speech", {
+        const url = typeof window.lpTtsResolveEndpoint === "function"
+          ? window.lpTtsResolveEndpoint("groq_tts", modelId)
+          : "https://api.groq.com/openai/v1/audio/speech";
+        const resp = await fetch(url, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -64337,7 +64392,12 @@ FORMAT JSON WAJIB:
 
       if (providerId === "deepgram_tts") {
         const chosenModel = voice && voice.startsWith("aura-") ? voice : (modelId || "aura-2-thalia-en");
-        const url = `https://api.deepgram.com/v1/speak?model=${encodeURIComponent(chosenModel)}&encoding=mp3`;
+        let url = typeof window.lpTtsResolveEndpoint === "function"
+          ? window.lpTtsResolveEndpoint("deepgram_tts", chosenModel)
+          : `https://api.deepgram.com/v1/speak?model=${encodeURIComponent(chosenModel)}`;
+        if (!/[?&]encoding=/i.test(url)) {
+          url += (url.includes("?") ? "&" : "?") + "encoding=mp3";
+        }
         const resp = await fetch(url, {
           method: "POST",
           headers: {
@@ -64356,7 +64416,10 @@ FORMAT JSON WAJIB:
       }
 
       if (providerId === "speechify_tts") {
-        const resp = await fetch("https://api.sws.speechify.com/v1/audio/speech", {
+        const url = typeof window.lpTtsResolveEndpoint === "function"
+          ? window.lpTtsResolveEndpoint("speechify_tts", modelId)
+          : "https://api.sws.speechify.com/v1/audio/speech";
+        const resp = await fetch(url, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -64387,7 +64450,10 @@ FORMAT JSON WAJIB:
       }
 
       if (providerId === "eist_tts") {
-        const resp = await fetch("https://eist.app/v1/audio/speech", {
+        const url = typeof window.lpTtsResolveEndpoint === "function"
+          ? window.lpTtsResolveEndpoint("eist_tts", modelId)
+          : "https://speech.eist.app/v1/audio/speech";
+        const resp = await fetch(url, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -64412,7 +64478,10 @@ FORMAT JSON WAJIB:
       if (providerId === "fish_tts") {
         const body = { text: cleanChunk, format: "mp3" };
         if (voice && voice.trim()) body.reference_id = voice.trim();
-        const resp = await fetch("https://api.fish.audio/v1/tts", {
+        const url = typeof window.lpTtsResolveEndpoint === "function"
+          ? window.lpTtsResolveEndpoint("fish_tts", modelId)
+          : "https://api.fish.audio/v1/tts";
+        const resp = await fetch(url, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -64432,7 +64501,9 @@ FORMAT JSON WAJIB:
 
       if (providerId === "elevenlabs_tts") {
         const vid = (voice && voice.trim()) ? voice.trim() : "21m00Tcm4TlvDq8ikWAM";
-        const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vid)}`;
+        const url = typeof window.lpTtsResolveEndpoint === "function"
+          ? window.lpTtsResolveEndpoint("elevenlabs_tts", modelId, vid)
+          : `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vid)}`;
         const resp = await fetch(url, {
           method: "POST",
           headers: {
