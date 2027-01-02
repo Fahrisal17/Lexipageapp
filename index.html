@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.10</title>
+  <title>LexiPage — Interactive English Reader v4.11</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15627,7 +15627,7 @@
   <div class="page-measurer" id="pageMeasurer" aria-hidden="true"></div>
 
   <footer class="app-footer">
-    <span><strong>LexiPage</strong> v4.10 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
+    <span><strong>LexiPage</strong> v4.11 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
     <button class="footer-link" id="btnFooterGuide" type="button">Guide</button>
     <button class="footer-link" id="btnFooterChangelog" type="button">Changelog</button>
   </footer>
@@ -17528,6 +17528,13 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.11 — Tombol Test Koneksi AI TTS &amp; Fix Model ID Éist (2027-01-02)</summary>
+            <ul>
+              <li><strong>Tombol Test Koneksi di Settings (AI TTS &amp; Voices):</strong> setiap provider TTS kini dilengkapi tombol <strong>🧪 Test Koneksi</strong> dengan status langsung (<code>Terhubung</code> / <code>Gagal</code>), waktu respons (ms), ukuran audio, tombol <strong>▶ Putar Tes</strong>, serta petunjuk diagnosa otomatis (CORS, API Key, Model/Endpoint, atau Rate Limit).</li>
+              <li><strong>Fix Model ID Éist:</strong> memperbarui ID model default Éist dari <code>eist-tts</code> menjadi <code>eist-1</code> sesuai dokumentasi resmi API Éist (termasuk migrasi otomatis untuk konfigurasi tersimpan lama).</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.10 — Fix Endpoint Éist &amp; Editable Endpoint URL di AI TTS (2027-01-02)</summary>
             <ul>
               <li><strong>Fix Endpoint Default Éist:</strong> memperbarui URL default <strong>Éist</strong> dari <code>https://eist.app/v1/audio/speech</code> ke <code>https://speech.eist.app/v1/audio/speech</code> sesuai dokumentasi API (<code>base_url=&quot;https://speech.eist.app/v1&quot;</code>). Konfigurasi lama yang masih memakai URL default lama otomatis dimigrasikan ke endpoint baru.</li>
@@ -18250,7 +18257,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.10</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.11</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -28338,7 +28345,7 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.10")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.11")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
@@ -62186,7 +62193,7 @@ FORMAT JSON WAJIB:
       reqLimit: 300,
       models: [
         {
-          id: "eist-tts",
+          id: "eist-1",
           label: "Éist Standard (OpenAI-compatible · 48 suara)",
           maxChars: 3500,
           quotaPeriod: "daily",
@@ -62627,7 +62634,7 @@ FORMAT JSON WAJIB:
   };
 
   const DEFAULT_TTS_PROVIDERS = [
-    { id: "eist_tts", enabled: false, reuseKey: false, apiKey: "", model: "eist-tts", voice: "alloy", accent: "en-US", charLimit: 540000, reqLimit: 300, endpoint: "https://speech.eist.app/v1/audio/speech" },
+    { id: "eist_tts", enabled: false, reuseKey: false, apiKey: "", model: "eist-1", voice: "alloy", accent: "en-US", charLimit: 540000, reqLimit: 300, endpoint: "https://speech.eist.app/v1/audio/speech" },
     { id: "speechify_tts", enabled: false, reuseKey: false, apiKey: "", model: "simba-3.5", voice: "henry", accent: "en-US", charLimit: 500000, reqLimit: 1000, endpoint: "https://api.sws.speechify.com/v1/audio/speech" },
     { id: "gemini_tts", enabled: true, reuseKey: true, apiKey: "", model: "gemini-3.8-flash-tts", voice: "Aoede", accent: "neutral", charLimit: 50000, reqLimit: 100, endpoint: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent" },
     { id: "deepgram_tts", enabled: false, reuseKey: false, apiKey: "", model: "aura-2-thalia-en", voice: "aura-2-thalia-en", accent: "en-US", charLimit: 250000, reqLimit: 1500, endpoint: "https://api.deepgram.com/v1/speak?model={model}" },
@@ -62649,6 +62656,9 @@ FORMAT JSON WAJIB:
         if (merged.id === "speechify_tts" && Number(merged.reqLimit) === 300) merged.reqLimit = 1000;
         if (merged.id === "eist_tts" && (!merged.endpoint || merged.endpoint.trim() === "https://eist.app/v1/audio/speech")) {
           merged.endpoint = TTS_ADAPTERS.eist_tts.endpoint;
+        }
+        if (merged.id === "eist_tts" && (!merged.model || merged.model === "eist-tts")) {
+          merged.model = "eist-1";
         }
         if (!merged.endpoint || !String(merged.endpoint).trim()) {
           merged.endpoint = TTS_ADAPTERS[merged.id].endpoint;
@@ -62851,6 +62861,28 @@ FORMAT JSON WAJIB:
     renderTtsPanel();
   }
 
+  const ttsTestStatus = {};
+
+  function diagnoseTtsError(errMsg) {
+    const m = String(errMsg || "");
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) {
+      return "Kemungkinan diblokir CORS browser, URL salah, atau jaringan terputus. Untuk Éist, gunakan URL Cloudflare Worker/proxy di kolom Endpoint URL.";
+    }
+    if (/HTTP 401|HTTP 403|invalid_api_key|unauthorized/i.test(m)) {
+      return "API Key tidak valid, kosong, atau ditolak oleh server.";
+    }
+    if (/HTTP 400|HTTP 404|unsupported_voice|unsupported_model|invalid_request/i.test(m)) {
+      return "Endpoint URL, nama model, atau nama suara ditolak server.";
+    }
+    if (/HTTP 429|rate_limit|daily_limit/i.test(m)) {
+      return "Limit/rate limit tercapai. Tunggu sebentar lalu coba lagi.";
+    }
+    if (/AbortError|Timeout/i.test(m)) {
+      return "Timeout (tidak ada respons dalam 15 detik).";
+    }
+    return "";
+  }
+
   function renderTtsPanel() {
     const box = document.getElementById("lpTtsProvList");
     if (!box) return;
@@ -62988,9 +63020,18 @@ FORMAT JSON WAJIB:
           </div>
 
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs" data-act="testConn" ${ttsTestStatus[p.id]?.state === "loading" ? "disabled" : ""}>${ttsTestStatus[p.id]?.state === "loading" ? "⏳ Menguji..." : "🧪 Test Koneksi"}</button>
             <button type="button" class="btn btn-xs" data-act="resetQuota">Reset Kuota Model Ini</button>
             <button type="button" class="btn btn-xs" data-act="guide">Tutup / Buka ? Guide</button>
+            ${ttsTestStatus[p.id]?.audioUrl ? `<button type="button" class="btn btn-xs" data-act="playTestAudio">▶ Putar Tes</button>` : ""}
           </div>
+          ${ttsTestStatus[p.id] ? (() => {
+            const st = ttsTestStatus[p.id];
+            const bg = st.state === "ok" ? "rgba(34,197,94,.14)" : st.state === "err" ? "rgba(239,68,68,.14)" : "rgba(59,130,246,.14)";
+            const bd = st.state === "ok" ? "rgba(34,197,94,.45)" : st.state === "err" ? "rgba(239,68,68,.45)" : "rgba(59,130,246,.45)";
+            const cl = st.state === "ok" ? "#86efac" : st.state === "err" ? "#fca5a5" : "#93c5fd";
+            return `<div style="margin-top:6px;padding:7px 9px;border-radius:7px;font-size:11.5px;line-height:1.45;background:${bg};border:1px solid ${bd};color:${cl};">${esc(st.msg)}${st.hint ? `<div style="margin-top:3px;opacity:.92;color:var(--ink,#e2e8f0);font-size:11px;">💡 ${esc(st.hint)}</div>` : ""}</div>`;
+          })() : ""}
         </div>
       `;
 
@@ -63066,6 +63107,73 @@ FORMAT JSON WAJIB:
           c.providers[idx].endpoint = adapter.endpoint;
           saveTtsCfg(c);
           renderTtsPanel();
+        });
+      }
+      const testBtn = div.querySelector('[data-act="testConn"]');
+      if (testBtn) {
+        testBtn.addEventListener("click", async () => {
+          if (typeof window.lpTtsSynthChunk !== "function") {
+            ttsTestStatus[p.id] = { state: "err", msg: "Fungsi synthChunk belum siap. Coba muat ulang halaman.", hint: "" };
+            renderTtsPanel();
+            return;
+          }
+          const c = loadTtsCfg();
+          const cur = c.providers[idx];
+          const ep = (cur.endpoint || adapter.endpoint || "").trim();
+          const key = resolveTtsApiKey(p.id);
+          if (!key) {
+            ttsTestStatus[p.id] = { state: "err", msg: "❌ API Key belum diisi.", hint: "Isi kolom API Key di atas (atau aktifkan pakai key yang sama bila tersedia)." };
+            renderTtsPanel();
+            return;
+          }
+          if (ttsTestStatus[p.id]?.audioUrl) {
+            try { URL.revokeObjectURL(ttsTestStatus[p.id].audioUrl); } catch (_) {}
+          }
+          ttsTestStatus[p.id] = { state: "loading", msg: `⏳ Menguji koneksi ke ${ep} ...`, hint: "" };
+          renderTtsPanel();
+          const t0 = performance.now();
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 15000);
+          try {
+            const res = await window.lpTtsSynthChunk(p.id, cur.model, "Hi.", { voice: cur.voice, accent: cur.accent, stylePrompt: "" }, ctrl.signal);
+            clearTimeout(timer);
+            const ms = Math.round(performance.now() - t0);
+            if (!res || !res.ok) {
+              const errMsg = (res && res.error) ? res.error : "Gagal tanpa detail";
+              ttsTestStatus[p.id] = { state: "err", msg: `❌ Gagal (${ms} ms): ${errMsg}`, hint: diagnoseTtsError(errMsg) };
+              renderTtsPanel();
+              return;
+            }
+            let blob = null;
+            if (res.kind === "pcm" && typeof window.lpTtsBuildWav === "function") {
+              const wavBytes = window.lpTtsBuildWav([res.bytes], res.sampleRate || 24000, res.numChannels || 1, res.bitsPerSample || 16, 0);
+              blob = new Blob([wavBytes], { type: "audio/wav" });
+            } else if (res.bytes) {
+              blob = new Blob([res.bytes], { type: res.mime || "audio/mpeg" });
+            }
+            const audioUrl = blob ? URL.createObjectURL(blob) : "";
+            const kb = blob ? (blob.size / 1024).toFixed(1) : "?";
+            if (typeof recordTtsUsage === "function") {
+              recordTtsUsage(p.id, cur.model, 3, false);
+            }
+            ttsTestStatus[p.id] = { state: "ok", msg: `✅ Terhubung! Audio tes OK (${kb} KB · ${ms} ms) — siap dipakai.`, hint: "", audioUrl };
+            renderTtsPanel();
+          } catch (e) {
+            clearTimeout(timer);
+            const ms = Math.round(performance.now() - t0);
+            const errMsg = (e && e.name === "AbortError") ? "Timeout setelah 15 detik" : String((e && e.message) || e);
+            ttsTestStatus[p.id] = { state: "err", msg: `❌ Gagal (${ms} ms): ${errMsg}`, hint: diagnoseTtsError(errMsg) };
+            renderTtsPanel();
+          }
+        });
+      }
+      const playTestBtn = div.querySelector('[data-act="playTestAudio"]');
+      if (playTestBtn && ttsTestStatus[p.id]?.audioUrl) {
+        playTestBtn.addEventListener("click", () => {
+          try {
+            const a = new Audio(ttsTestStatus[p.id].audioUrl);
+            a.play().catch(() => {});
+          } catch (_) {}
         });
       }
       div.querySelector('[data-act="resetQuota"]').addEventListener("click", () => {
@@ -64460,7 +64568,7 @@ FORMAT JSON WAJIB:
             "Authorization": "Bearer " + apiKey
           },
           body: JSON.stringify({
-            model: modelId || "eist-tts",
+            model: modelId || "eist-1",
             input: cleanChunk,
             voice: voice || "alloy",
             response_format: "mp3"
@@ -65135,6 +65243,8 @@ FORMAT JSON WAJIB:
     backdrop.classList.add("is-open");
   }
 
+  window.lpTtsSynthChunk = synthChunk;
+  window.lpTtsBuildWav = buildWavFromPcmChunks;
   window.lpTtsGenerateAudio = generateAudio;
   window.lpTtsOpenGeneratorModal = openGeneratorModal;
 
