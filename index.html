@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.08</title>
+  <title>LexiPage — Interactive English Reader v4.09</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -14409,6 +14409,140 @@
 
   </style>
 
+
+<style id="lpWebTtsLinksStyle">
+  .lp-web-tts-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 6px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-muted, inherit);
+    opacity: 0.88;
+  }
+  .lp-web-tts-label {
+    font-size: 10.5px;
+    opacity: 0.78;
+    margin-right: 2px;
+  }
+  a.lp-web-tts-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(148, 163, 184, 0.08);
+    color: inherit !important;
+    text-decoration: none !important;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  }
+  a.lp-web-tts-chip:hover {
+    background: rgba(148, 163, 184, 0.18);
+    border-color: rgba(148, 163, 184, 0.55);
+    opacity: 1;
+  }
+  .lp-web-tts-box {
+    margin-top: 7px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(148, 163, 184, 0.055);
+    font-size: 11px;
+    line-height: 1.48;
+    color: var(--text, inherit);
+  }
+  .lp-web-tts-box ul {
+    margin: 5px 0 0 16px;
+    padding: 0;
+  }
+  .lp-web-tts-box li {
+    margin-bottom: 3px;
+  }
+  .lp-web-tts-box a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(148, 163, 184, 0.5);
+    text-underline-offset: 2px;
+  }
+  .lp-web-tts-box a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>
+
+
+<style id="lpPhoneLandscapeTabletStyle">
+  /* Tablet-like compact side-by-side layout when rotating iPhone/phone horizontally */
+  @media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
+    html, body {
+      font-size: 13px !important;
+    }
+    .topbar, header.topbar, .top-nav {
+      padding: 4px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left)) !important;
+      gap: 6px !important;
+      min-height: 38px !important;
+    }
+    .topbar .btn, .top-nav .btn {
+      padding: 3px 7px !important;
+      font-size: 10.5px !important;
+      border-radius: 6px !important;
+    }
+    .workspace {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.52fr) minmax(240px, 0.88fr) !important;
+      gap: 10px !important;
+      padding: 8px max(10px, env(safe-area-inset-right)) 12px max(10px, env(safe-area-inset-left)) !important;
+      align-items: start !important;
+    }
+    .reader-card, .inspector-card, .sidebar-card, .panel {
+      padding: 10px 12px !important;
+      border-radius: 10px !important;
+    }
+    .inspector-card, .inspector, aside.inspector {
+      position: sticky !important;
+      top: 46px !important;
+      max-height: calc(100vh - 56px) !important;
+      overflow-y: auto !important;
+      font-size: 11.5px !important;
+    }
+    /* Compact reading controls & modals so full interface fits comfortably like a tablet */
+    .btn { padding: 4px 8px; font-size: 11px; }
+    .btn-xs { padding: 2px 6px; font-size: 10px; }
+    .para-tools-row { gap: 4px !important; }
+    .para-tools-row .btn, .para-tools-row .accent-pill-btn {
+      padding: 2px 6px !important;
+      font-size: 10px !important;
+    }
+    .modal-backdrop, .lp-tts-gen-backdrop, .lp-tts-prep-backdrop, .lp-ai-modal-backdrop {
+      padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left)) !important;
+    }
+    .modal, .lp-tts-gen-modal, .lp-tts-prep-modal, .lp-ai-modal {
+      max-height: 94vh !important;
+      border-radius: 12px !important;
+    }
+    .modal-head, .lp-tts-gen-head, .lp-tts-prep-head {
+      padding: 7px 12px !important;
+    }
+    .modal-body, .lp-tts-gen-body, .lp-tts-prep-body {
+      padding: 9px 12px !important;
+      gap: 7px !important;
+    }
+    .lp-tts-gen-grid2, .lp-tts-prep-grid2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .lp-tts-prep-grid4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+    .lp-tts-gen-foot, .lp-tts-prep-foot {
+      padding: 6px 12px !important;
+    }
+  }
+</style>
+
 </head>
 <body>
   <div id="lpEyeCareOverlay" aria-hidden="true"></div>
@@ -15276,6 +15410,7 @@
             <button class="btn btn-xs btn-danger" id="btnImportAudioRemove" type="button" style="display:none;">Remove</button>
           </div>
           <div id="importAudioStatus" style="font-size:0.73rem;color:var(--text-muted);"></div>
+          <div class="lp-web-tts-box"><strong>🌐 Alternatif TTS Web <em>Natural</em> Gratis (Copy-Paste Manual → Unduh MP3/WAV → Import)</strong><ul><li><a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer">Google AI Studio (Generate Speech Web)</a> — langsung versi web (bukan API key): suara AI sangat natural, leluasa atur <em>Voice Design</em>, 2.000+ karakter, <em>Style</em>, &amp; <em>Expression</em>. Cocok untuk audiobook panjang lintas sesi (batas gratis web tetap bisa berubah sewaktu-waktu sesuai kebijakan Google).</li><li><a href="https://speechma.com/" target="_blank" rel="noopener noreferrer">Speechma</a> — suara natural tanpa akun, 1.900+ suara di 75+ bahasa, bisa kloning suara dari sampel singkat, batas 2.000 karakter/konversi, unduh MP3/WAV, dan boleh komersial.</li><li><a href="https://wevolabs.com/" target="_blank" rel="noopener noreferrer">WevoLabs</a> — suara AI natural gratis tanpa login &amp; tanpa batas, 309 suara di 75 bahasa (tanpa kloning suara).</li></ul></div>
           <div class="imp-ma-wrap" id="importMultiAudioWrap">
             <div class="imp-ma-head">
               <span id="importMultiAudioTitle">🎧 Multi-Audio untuk Tab: Part 1 (0 part)</span>
@@ -15289,8 +15424,8 @@
             <span>Passage Content</span>
             <span style="display:inline-flex;gap:5px;flex-wrap:wrap;">
               <label class="btn btn-xs" style="cursor:pointer;border-color:rgba(56,189,248,0.45);" title="Import plain text (.txt), Markdown (.md), non-DRM e-book (.epub), or PDF (.pdf → otomatis analisa &amp; jadi Subtabs)">
-                Import .txt / .md / .epub / .pdf
-                <input type="file" id="importTxtMdFile" accept=".txt,.md,.markdown,.epub,.pdf,text/plain,text/markdown,application/epub+zip,application/pdf" style="display:none;" />
+                Import .txt / .md / .epub / .pdf / .srt / .vtt
+                <input type="file" id="importTxtMdFile" accept=".txt,.md,.markdown,.epub,.pdf,.srt,.vtt,text/plain,text/markdown,application/epub+zip,application/pdf,application/x-subrip,text/vtt" style="display:none;" />
               </label>
               <label class="btn btn-xs" style="cursor:pointer;" title="Import a saved .html webpage (extracts paragraphs & images)">
                 Import .html
@@ -16518,9 +16653,11 @@
               <ul style="margin:6px 0 0 16px;padding:0;">
                 <li><strong>Gemini TTS (<code>gemini-3.8-flash-tts</code>):</strong> endpoint REST API saat ini <strong>belum mendukung <code>systemInstruction</code></strong> (memicu <code>HTTP 400: Developer instruction is not enabled</code>). LexiPage otomatis mengirim <strong>murni teks passage</strong> agar tidak error dan tidak membaca instruksi gaya/aksen <em>out loud</em>. Jika nama suara custom (mis. <em>Voice Design</em> dari web Google AI Studio) ditolak API dengan <code>HTTP 400</code>, kosongkan kolom custom dan gunakan suara preset resmi API (<code>Aoede</code>, <code>Kore</code>, <code>Puck</code>, <code>Charon</code>, <code>Fenrir</code>, <code>Leda</code>).</li>
                 <li><strong>Groq Orpheus (<code>canopylabs/orpheus-v1-english</code>):</strong> jika muncul <code>HTTP 400: requires terms acceptance</code>, itu bukan bug LexiPage — cukup buka <code>console.groq.com</code>, pilih model tersebut, dan klik <strong>Accept Terms</strong> satu kali saja. Ingat juga slot Groq Teks (<code>/chat/completions</code>) terpisah dari Groq TTS (<code>/audio/speech</code>, maks 200 karakter/request).</li>
-                <li><strong>Auto-Fallback Aman:</strong> aktifkan 2+ provider TTS (mis. Gemini → Groq → Deepgram/Speechify). Bila salah satu kena limit <code>HTTP 429</code> atau error, audio tetap otomatis dibuat oleh provider berikutnya.</li>
+                <li><strong>Prioritas Teks Panjang vs Short Audio Only:</strong> urutkan dari atas ke bawah — <strong>Éist</strong> (1–10 jam/hari) &amp; <strong>Speechify</strong> (500rb kar/bln) untuk teks panjang; <strong>Gemini TTS</strong> &amp; <strong>Deepgram</strong> ($200 kredit) untuk menengah/cadangan; <strong>Fish Audio</strong> (<code>s3-pro-free</code>) untuk eksperimen/backup; serta <strong>Groq Orpheus</strong> (maks 200 kar/req) &amp; <strong>ElevenLabs</strong> (10rb kredit/bln) khusus <em>short audio</em>. (<em>Hume AI Octave</em> sudah pensiun per Nov 2026.)</li>
+                <li><strong>Auto-Fallback Aman:</strong> aktifkan 2+ provider TTS (mis. Éist/Speechify → Gemini → Deepgram). Bila salah satu kena limit <code>HTTP 429</code> atau error, audio tetap otomatis dibuat oleh provider berikutnya.</li>
               </ul>
             </div>
+            <div class="lp-web-tts-box"><strong>🌐 Alternatif TTS Web <em>Natural</em> Gratis (Copy-Paste Manual → Unduh MP3/WAV → Import)</strong><ul><li><a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer">Google AI Studio (Generate Speech Web)</a> — langsung versi web (bukan API key): jauh lebih leluasa mengatur <em>Voice Design</em>, 2.000+ karakter suara, <em>Style</em>, dan <em>Expression</em>. Cocok untuk audiobook panjang lintas sesi (perlu diingat, kuota gratis web tetap bisa berubah sewaktu-waktu sesuai kebijakan Google).</li><li><a href="https://speechma.com/" target="_blank" rel="noopener noreferrer">Speechma</a> — tanpa akun, 1.900+ suara di 75+ bahasa, bisa kloning suara dari sampel singkat, batas 2.000 karakter/konversi, unduh MP3/WAV, dan penggunaan komersial diizinkan.</li><li><a href="https://wevolabs.com/" target="_blank" rel="noopener noreferrer">WevoLabs</a> — gratis tanpa login dan tanpa batas, 309 suara di 75 bahasa (tanpa kloning suara).</li></ul></div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;">
               <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
@@ -16972,6 +17109,15 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.09 — Éist, Speechify 500rb/bln, Fish Audio, ElevenLabs, Fix Para Tools &amp; Import .SRT/.VTT (2027-01-02)</summary>
+            <ul>
+              <li><strong>7 Provider TTS Diurutkan Berdasarkan Kuota:</strong> menambahkan <strong>Éist</strong> (<em>📚 Teks Panjang · 1–10 jam/hari</em>), <strong>Fish Audio <code>s3-pro-free</code></strong> (<em>🧪 Free Dev/Backup</em>), dan <strong>ElevenLabs Free</strong> (<em>⚡ Short Audio Only · 10rb kredit/bln</em>), serta menaikkan default tracker <strong>Speechify</strong> menjadi <strong>500.000 karakter/bulan</strong>.</li>
+              <li><strong>Label Prioritas &amp; UI Lebih Ramping:</strong> setiap provider &amp; dropdown kini menampilkan badge <em>Teks Panjang</em>, <em>Menengah/Panjang</em>, atau <em>Short Audio Only</em> dengan ukuran kolom/padding lebih nyaman dilihat.</li>
+              <li><strong>Fix Para Tools Ikut Terambil di Siap TTS &amp; Generator:</strong> teks tombol <code>Read UK US Audio ID Simplify Test</code> otomatis dibuang dari kloning DOM sebelum masuk ke kotak teks bersih.</li>
+              <li><strong>Import Subtitle <code>.srt</code> &amp; <code>.vtt</code>:</strong> sekarang bisa langsung impor subtitle film, serial TV, dan YouTube dari tombol Import — timecode, nomor cue, tag format, dan baris ganda <em>rolling caption</em> YouTube otomatis dihapus saat diimpor dan dirangkai menjadi paragraf nyaman dibaca.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.08 — AI TTS Multi-Provider Studio, Siap TTS, Kompresor Terintegrasi &amp; Rapikan Guide (2027-01-02)</summary>
             <ul>
               <li><strong>AI TTS &amp; Voices (4 Provider + Auto-Fallback):</strong> menambahkan slot <strong>Gemini TTS</strong> (<code>gemini-3.8-flash-tts</code>, <code>3.8-flash-lite-tts</code>, <code>2.5-flash-preview-tts</code>), <strong>Groq Orpheus</strong> (<code>canopylabs/orpheus-v1-english</code>), <strong>Deepgram Aura-2 / Aura-1</strong>, dan <strong>Speechify Simba (3.5 / 3.2 / 3.0)</strong> lengkap dengan opsi pakai ulang API Key Gemini/Groq, tracker kuota karakter/request di <code>LexiPageAiDB</code>, badge <code>⛔ LIMIT HABIS</code> di header slot, serta panduan <code>? Guide</code> per model.</li>
@@ -17677,7 +17823,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.08</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.09</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -18316,6 +18462,7 @@
           <span style="font-size:0.75rem;color:var(--text-muted);">Select multiple files at once!</span>
         </div>
         <div id="maManageList" style="display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow-y:auto;"></div>
+        <div class="lp-web-tts-box"><strong>🌐 Alternatif TTS Web <em>Natural</em> Gratis (Copy-Paste Manual → Unduh MP3/WAV → Import)</strong><ul><li><a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer">Google AI Studio (Generate Speech Web)</a> — langsung versi web (bukan API key): suara AI sangat natural, leluasa atur <em>Voice Design</em>, 2.000+ karakter, <em>Style</em>, &amp; <em>Expression</em>. Cocok untuk audiobook panjang lintas sesi (batas gratis web tetap bisa berubah sewaktu-waktu sesuai kebijakan Google).</li><li><a href="https://speechma.com/" target="_blank" rel="noopener noreferrer">Speechma</a> — suara natural tanpa akun, 1.900+ suara di 75+ bahasa, bisa kloning suara dari sampel singkat, batas 2.000 karakter/konversi, unduh MP3/WAV, dan boleh komersial.</li><li><a href="https://wevolabs.com/" target="_blank" rel="noopener noreferrer">WevoLabs</a> — suara AI natural gratis tanpa login &amp; tanpa batas, 309 suara di 75 bahasa (tanpa kloning suara).</li></ul></div>
       </div>
     </div>
   </div>
@@ -27764,7 +27911,7 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.08")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.09")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
@@ -29399,16 +29546,106 @@
         e.target.value = "";
       });
 
-      // Import .txt or Markdown (.md) File
+      // Smart Subtitle Parser (.srt & .vtt) -> Clean Reading Mode Paragraphs (no timecodes!)
+      window.lpParseSubtitleToText = function (rawText) {
+        const src = String(rawText || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+        const blocks = src.split(/\n{2,}/);
+        const timeRe = /(\d{1,2}:)?\d{2}:\d{2}[,.]\d{3}\s*-->\s*(\d{1,2}:)?\d{2}:\d{2}[,.]\d{3}/;
+        const toSec = (ts) => {
+          const m = String(ts || "").trim().match(/(?:(\d{1,2}):)?(\d{2}):(\d{2})[,.](\d{3})/);
+          if (!m) return 0;
+          return (Number(m[1] || 0) * 3600) + (Number(m[2]) * 60) + Number(m[3]) + (Number(m[4]) / 1000);
+        };
+
+        const cues = [];
+        let lastLineNorm = "";
+        for (const blk of blocks) {
+          const lines = blk.split("\n").map(l => l.trim()).filter(Boolean);
+          if (!lines.length) continue;
+          if (/^(WEBVTT|NOTE\b|STYLE\b|REGION\b|Kind:|Language:)/i.test(lines[0])) continue;
+
+          let tStart = null, tEnd = null;
+          const textLines = [];
+          for (const ln of lines) {
+            if (/^\d+$/.test(ln)) continue; // SRT numeric cue index
+            if (timeRe.test(ln)) {
+              const parts = ln.split("-->");
+              tStart = toSec(parts[0]);
+              tEnd = toSec(parts[1]);
+              continue;
+            }
+            // Strip VTT/SRT formatting tags, timestamps, ASS positioning & non-speech brackets
+            let cleaned = ln
+              .replace(/<\d{2}:\d{2}:\d{2}\.\d{3}>/g, "")
+              .replace(/<\/?(?:i|b|u|c|v|lang|ruby|rt)[^>]*>/gi, "")
+              .replace(/\{\\[^}]*\}/g, "")
+              .replace(/&nbsp;/gi, " ")
+              .replace(/&amp;/gi, "&")
+              .replace(/&lt;/gi, "<")
+              .replace(/&gt;/gi, ">")
+              .replace(/\s+/g, " ")
+              .trim();
+            if (!cleaned) continue;
+            // Skip duplicate YouTube auto-caption rolling lines
+            const norm = cleaned.toLowerCase();
+            if (norm === lastLineNorm) continue;
+            if (lastLineNorm && norm.startsWith(lastLineNorm) && cleaned.length > lastLineNorm.length) {
+              // Replace previous partial rolling line with the fuller version
+              if (cues.length && cues[cues.length - 1].lines.length) {
+                cues[cues.length - 1].lines.pop();
+              }
+            }
+            lastLineNorm = norm;
+            textLines.push(cleaned);
+          }
+          if (textLines.length) {
+            cues.push({ tStart, tEnd, lines: textLines });
+          }
+        }
+
+        // Group cues into readable paragraphs (break on long silence >2.5s, speaker change, or ~5 sentences)
+        const paras = [];
+        let buf = [];
+        let sentCount = 0;
+        let prevEnd = null;
+
+        function flushBuf() {
+          if (!buf.length) return;
+          paras.push(buf.join(" ").replace(/\s+/g, " ").trim());
+          buf = [];
+          sentCount = 0;
+        }
+
+        for (const c of cues) {
+          const joined = c.lines.join(" ").trim();
+          if (!joined) continue;
+          const gap = (prevEnd !== null && c.tStart !== null) ? (c.tStart - prevEnd) : 0;
+          const isSpeakerShift = /^[-–—>]{1,2}\s+/.test(joined);
+          if (buf.length && (gap > 2.5 || (isSpeakerShift && buf.length >= 2) || sentCount >= 5)) {
+            flushBuf();
+          }
+          buf.push(joined);
+          const ends = (joined.match(/[.!?]["')\]]*(?=\s|$)/g) || []).length;
+          sentCount += ends;
+          if (c.tEnd !== null) prevEnd = c.tEnd;
+        }
+        flushBuf();
+        return paras.join("\n\n").trim();
+      };
+
+      // Import .txt, Markdown (.md), or Subtitle (.srt / .vtt) File
       $("importTxtMdFile")?.addEventListener("change", e => {
         const file = e.target.files[0];
         if (!file) return;
         const isMd = /\.(md|markdown)$/i.test(file.name);
+        const isSub = /\.(srt|vtt)$/i.test(file.name);
         const reader = new FileReader();
         reader.onload = ev => {
           let raw = String(ev.target.result || "").replace(/\r\n/g, "\n");
-          let extractedTitle = file.name.replace(/\.(txt|md|markdown)$/i, "").replace(/[-_]+/g, " ").trim();
-          if (isMd) {
+          let extractedTitle = file.name.replace(/\.(txt|md|markdown|srt|vtt)$/i, "").replace(/[-_]+/g, " ").trim();
+          if (isSub) {
+            raw = window.lpParseSubtitleToText(raw);
+          } else if (isMd) {
             // Smart cleaner for markdown.new / markitdown.tech / Jina Reader / MarkDownload exports
             const _cleaned = typeof window.lpCleanWebMarkdown === "function" ? window.lpCleanWebMarkdown(raw, extractedTitle) : { content: raw, title: extractedTitle };
             raw = _cleaned.content;
@@ -29429,7 +29666,7 @@
           if (typeof window.lpSyncPreviewIfActive === "function") window.lpSyncPreviewIfActive();
           renderInlineImgStrip();
           playSfx("save");
-          showToast(`Imported ${isMd ? "Markdown" : "TXT"} passage!`);
+          showToast(`Imported ${isSub ? "Subtitle (tanpa timecode)" : (isMd ? "Markdown" : "TXT")} passage!`);
         };
         reader.readAsText(file);
         e.target.value = "";
@@ -61429,17 +61666,154 @@ FORMAT JSON WAJIB:
   // Arsitektur Adapter TTS (satu blok konfigurasi per provider)
   // -------------------------------------------------------------------------
   const TTS_ADAPTERS = {
+    eist_tts: {
+      id: "eist_tts",
+      name: "Éist (eist.app)",
+      shortName: "Éist",
+      tierTag: "📚 Teks Panjang",
+      tierTone: "is-long",
+      reuseKeyFrom: "",
+      endpoint: "https://eist.app/v1/audio/speech",
+      maxChars: 3500,
+      format: "audio/mpeg (MP3)",
+      supportsStyle: false,
+      supportsTags: false,
+      tagSyntax: "none",
+      rateLimit: "Akun gratis 1 jam/hari (refill s.d. 10 jam/hari · tanpa kartu)",
+      quotaPeriod: "daily",
+      charLimit: 540000,
+      reqLimit: 300,
+      models: [
+        {
+          id: "eist-tts",
+          label: "Éist Standard (OpenAI-compatible · 48 suara)",
+          maxChars: 3500,
+          quotaPeriod: "daily",
+          charLimit: 540000,
+          reqLimit: 300,
+          rateLimit: "1–10 jam/hari (refill otomatis)",
+          guide: {
+            title: "Panduan Éist TTS (Prioritas #1 Teks Panjang)",
+            summary: "Kuota gratis paling besar tanpa kartu kredit — sangat cocok untuk bab buku & artikel panjang.",
+            bullets: [
+              "Daftar akun gratis di <strong>eist.app</strong> untuk mendapatkan API Key (format OpenAI-compatible).",
+              "Tidak mendukung tag ekspresi inline; teks otomatis dibersihkan dulu sebelum dikirim.",
+              "Jika dipakai untuk aplikasi publik, Éist meminta atribusi/credit line sederhana."
+            ]
+          }
+        }
+      ],
+      voices: [
+        { id: "alloy", label: "Alloy (Netral)" },
+        { id: "echo", label: "Echo (Pria)" },
+        { id: "fable", label: "Fable (British)" },
+        { id: "onyx", label: "Onyx (Pria Dalam)" },
+        { id: "nova", label: "Nova (Wanita)" },
+        { id: "shimmer", label: "Shimmer (Lembut)" }
+      ],
+      accents: [
+        { id: "en-US", label: "American English" },
+        { id: "en-GB", label: "British English" }
+      ],
+      stylePresets: [{ id: "default", label: "Natural", prompt: "" }]
+    },
+
+    speechify_tts: {
+      id: "speechify_tts",
+      name: "Speechify (Simba)",
+      shortName: "Speechify",
+      tierTag: "📚 Teks Panjang · 500rb/bln",
+      tierTone: "is-long",
+      reuseKeyFrom: "",
+      endpoint: "https://api.sws.speechify.com/v1/audio/speech",
+      maxChars: 1500,
+      format: "audio/mpeg (MP3)",
+      supportsStyle: true,
+      supportsTags: true,
+      tagSyntax: "ssml_basic",
+      rateLimit: "500.000 karakter/bulan gratis (tanpa kartu kredit)",
+      quotaPeriod: "monthly",
+      charLimit: 500000,
+      reqLimit: 1000,
+      models: [
+        {
+          id: "simba-3.5",
+          label: "Simba 3.5 (Terbaru · 48 bahasa)",
+          maxChars: 1500,
+          quotaPeriod: "monthly",
+          charLimit: 500000,
+          reqLimit: 1000,
+          rateLimit: "500rb kar/bln",
+          guide: {
+            title: "Panduan Speechify Simba 3.5 (500rb kar/bln)",
+            summary: "Pilihan bulanan paling lega untuk bacaan rutin — mendukung 48 bahasa & boleh komersial.",
+            bullets: [
+              "Kuota gratis resmi: <strong>500.000 karakter/bulan</strong> tanpa kartu kredit.",
+              "Mendukung SSML dasar seperti <code>&lt;break time=\"350ms\"/&gt;</code> bila diaktifkan.",
+              "Jaga ukuran chunk ≤ 1.500 karakter agar proses cepat."
+            ]
+          }
+        },
+        {
+          id: "simba-3.2",
+          label: "Simba 3.2 (Seimbang · Multilingual)",
+          maxChars: 1500,
+          quotaPeriod: "monthly",
+          charLimit: 500000,
+          reqLimit: 1000,
+          rateLimit: "500rb kar/bln",
+          guide: {
+            title: "Panduan Speechify Simba 3.2",
+            summary: "Seimbang untuk kecepatan & kutipan lintas bahasa.",
+            bullets: ["Berbagi kuota 500.000 karakter/bulan dengan Simba 3.5."]
+          }
+        },
+        {
+          id: "simba-3.0",
+          label: "Simba 3.0 (Klasik / Stabil)",
+          maxChars: 1500,
+          quotaPeriod: "monthly",
+          charLimit: 500000,
+          reqLimit: 1000,
+          rateLimit: "500rb kar/bln",
+          guide: {
+            title: "Panduan Speechify Simba 3.0",
+            summary: "Versi klasik yang stabil untuk narasi teks panjang.",
+            bullets: ["Chunk maks 1.500 karakter per request."]
+          }
+        }
+      ],
+      voices: [
+        { id: "henry", label: "Henry — Narrator (M)" },
+        { id: "gwyneth", label: "Gwyneth — Clear (F)" },
+        { id: "oliver", label: "Oliver — British (M)" },
+        { id: "lisa", label: "Lisa — Warm (F)" }
+      ],
+      accents: [
+        { id: "en-US", label: "American (US)" },
+        { id: "en-GB", label: "British (UK)" },
+        { id: "multilingual", label: "Multilingual" }
+      ],
+      stylePresets: [
+        { id: "default", label: "Natural", prompt: "" },
+        { id: "narrator", label: "Audiobook", prompt: "narration" },
+        { id: "calm", label: "Calm", prompt: "calm" }
+      ]
+    },
+
     gemini_tts: {
       id: "gemini_tts",
       name: "Gemini TTS",
       shortName: "Gemini",
+      tierTag: "⚖️ Menengah/Panjang",
+      tierTone: "is-mid",
       reuseKeyFrom: "gemini",
       endpoint: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
       maxChars: 4000,
-      format: "audio/wav (PCM 24kHz → dikonversi di Sesi 3)",
-      supportsStyle: true,
-      supportsTags: true,
-      tagSyntax: "natural_prompt",
+      format: "audio/wav (PCM 24kHz)",
+      supportsStyle: false,
+      supportsTags: false,
+      tagSyntax: "none",
       rateLimit: "Free tier ~3–10 RPM / kuota harian per project",
       quotaPeriod: "daily",
       charLimit: 50000,
@@ -61455,12 +61829,10 @@ FORMAT JSON WAJIB:
           rateLimit: "~3–10 RPM",
           guide: {
             title: "Panduan Gemini 3.8 Flash TTS",
-            summary: "Suara paling ekspresif & natural untuk audiobook panjang maupun narasi artikel.",
+            summary: "Suara sangat natural & bisa memakai API Key yang sama dengan Gemini Teks.",
             bullets: [
-              "Gunakan instruksi gaya di awal prompt, mis.: <code>Read in a warm, calm British narrator voice</code>.",
-              "Mendukung jeda & ekspresi natural lewat tanda baca, <code>[calm]</code>, <code>[excited]</code>, atau <code>&lt;short pause&gt;</code>.",
-              "Bisa memakai API Key yang sama dengan Gemini AI Endpoint (Teks), atau key terpisah dari project AI Studio lain agar kuota tidak bentrok.",
-              "Jika teks > 4.000 karakter, di Sesi 3 otomatis dipecah per kalimat/paragraf (chunking)."
+              "REST API <code>gemini-3.8-flash-tts</code> <strong>tidak mendukung <code>systemInstruction</code></strong> (memicu HTTP 400). LexiPage otomatis mengirim teks passage murni agar tidak error dan tidak membaca instruksi <em>out loud</em>.",
+              "Gunakan suara preset resmi API (<code>Aoede</code>, <code>Kore</code>, <code>Puck</code>, <code>Charon</code>, <code>Fenrir</code>, <code>Leda</code>). Jika nama suara custom dari web AI Studio ditolak 400, kosongkan kolom custom."
             ]
           }
         },
@@ -61474,12 +61846,8 @@ FORMAT JSON WAJIB:
           rateLimit: "~10–15 RPM",
           guide: {
             title: "Panduan Gemini 3.8 Flash-Lite TTS",
-            summary: "Lebih cepat dan hemat kuota — cocok untuk passage panjang atau review cepat.",
-            bullets: [
-              "Cocok sebagai fallback otomatis saat kuota <code>gemini-3.8-flash-tts</code> menipis.",
-              "Gaya bicara tetap mendukung instruksi sederhana seperti <code>Read clearly at a steady pace</code>.",
-              "Tetap pisahkan angka/singkatan rumit di Sesi 2 (Auto-Prompt Siap TTS) agar pengucapan presisi."
-            ]
+            summary: "Lebih cepat & hemat kuota untuk passage lebih panjang.",
+            bullets: ["Cocok sebagai fallback otomatis dari <code>gemini-3.8-flash-tts</code>."]
           }
         },
         {
@@ -61491,41 +61859,165 @@ FORMAT JSON WAJIB:
           reqLimit: 50,
           rateLimit: "~3 RPM",
           guide: {
-            title: "Panduan Gemini 2.5 Flash Preview TTS (Legacy)",
-            summary: "Model lama untuk kompatibilitas akun yang masih memakai kuota preview 2.5.",
+            title: "Panduan Gemini 2.5 Preview TTS (Legacy)",
+            summary: "Kompatibilitas lama; disarankan pindah ke seri 3.8.",
+            bullets: ["Gunakan teks bersih tanpa simbol Markdown."]
+          }
+        }
+      ],
+      voices: [
+        { id: "Aoede", label: "Aoede — Hangat (F)" },
+        { id: "Kore", label: "Kore — Jernih (F)" },
+        { id: "Puck", label: "Puck — Ceria (M)" },
+        { id: "Charon", label: "Charon — Tenang (M)" },
+        { id: "Fenrir", label: "Fenrir — Tegas (M)" },
+        { id: "Leda", label: "Leda — Lembut (F)" }
+      ],
+      accents: [
+        { id: "neutral", label: "Default Suara" },
+        { id: "en-US", label: "American (US)" },
+        { id: "en-GB", label: "British (UK)" },
+        { id: "en-AU", label: "Australian (AU)" }
+      ],
+      stylePresets: [{ id: "default", label: "Natural (Tanpa Instruksi)", prompt: "" }]
+    },
+
+    deepgram_tts: {
+      id: "deepgram_tts",
+      name: "Deepgram (Aura)",
+      shortName: "Deepgram",
+      tierTag: "⚖️ Cepat · $200 kredit",
+      tierTone: "is-mid",
+      reuseKeyFrom: "",
+      endpoint: "https://api.deepgram.com/v1/speak?model={model}",
+      maxChars: 2000,
+      format: "audio/mpeg (MP3)",
+      supportsStyle: false,
+      supportsTags: false,
+      tagSyntax: "none",
+      rateLimit: "$200 kredit awal (tanpa kedaluwarsa)",
+      quotaPeriod: "monthly",
+      charLimit: 250000,
+      reqLimit: 1500,
+      models: [
+        {
+          id: "aura-2-thalia-en",
+          label: "Aura-2 · Thalia (US, Jernih)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi (batch aman)",
+          guide: {
+            title: "Panduan Deepgram Aura-2",
+            summary: "Output langsung MP3 & sangat stabil — cocok sebagai tulang punggung Auto-Fallback.",
             bullets: [
-              "Disarankan pindah ke <code>gemini-3.8-flash-tts</code> atau <code>gemini-3.8-flash-lite-tts</code> untuk stabilitas & kuota terbaru.",
-              "Gunakan teks bersih tanpa simbol Markdown agar jeda terdengar natural."
+              "Tidak mendukung tag ekspresi; otomatis dibersihkan sebelum dikirim.",
+              "Kredit awal gratis $200 tanpa masa kedaluwarsa."
+            ]
+          }
+        },
+        {
+          id: "aura-2-asteria-en",
+          label: "Aura-2 · Asteria (US, Profesional)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi",
+          guide: { title: "Deepgram Aura-2 Asteria", summary: "Suara wanita profesional untuk artikel & berita.", bullets: ["Tanpa tag ekspresi inline."] }
+        },
+        {
+          id: "aura-2-orion-en",
+          label: "Aura-2 · Orion (US, Pria Hangat)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi",
+          guide: { title: "Deepgram Aura-2 Orion", summary: "Suara pria hangat untuk storytelling.", bullets: ["Bersihkan Markdown dulu di Siap TTS."] }
+        },
+        {
+          id: "aura-2-arcas-en",
+          label: "Aura-2 · Arcas (US, Pria Tegas)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 250000,
+          reqLimit: 1500,
+          rateLimit: "Tinggi",
+          guide: { title: "Deepgram Aura-2 Arcas", summary: "Suara pria tegas untuk esai/dokumenter.", bullets: ["Maks 2.000 kar/request."] }
+        },
+        {
+          id: "aura-asteria-en",
+          label: "Aura-1 · Asteria (Legacy)",
+          maxChars: 2000,
+          quotaPeriod: "monthly",
+          charLimit: 300000,
+          reqLimit: 2000,
+          rateLimit: "Tinggi",
+          guide: { title: "Deepgram Aura-1", summary: "Lebih hemat kredit dibanding Aura-2.", bullets: ["Tanpa tag ekspresi inline."] }
+        }
+      ],
+      voices: [
+        { id: "aura-2-thalia-en", label: "Thalia (F)" },
+        { id: "aura-2-asteria-en", label: "Asteria (F)" },
+        { id: "aura-2-orion-en", label: "Orion (M)" },
+        { id: "aura-2-arcas-en", label: "Arcas (M)" },
+        { id: "aura-asteria-en", label: "Asteria v1 (F)" }
+      ],
+      accents: [{ id: "en-US", label: "American (US)" }],
+      stylePresets: [{ id: "default", label: "Natural", prompt: "" }]
+    },
+
+    fish_tts: {
+      id: "fish_tts",
+      name: "Fish Audio (S3 Pro Free)",
+      shortName: "Fish Audio",
+      tierTag: "🧪 Dev/Backup · Tanpa SLA",
+      tierTone: "is-short",
+      reuseKeyFrom: "",
+      endpoint: "https://api.fish.audio/v1/tts",
+      maxChars: 1500,
+      format: "audio/mpeg (MP3)",
+      supportsStyle: false,
+      supportsTags: true,
+      tagSyntax: "bracket_direction",
+      rateLimit: "Gratis (s3-pro-free) tanpa jaminan latency/uptime",
+      quotaPeriod: "daily",
+      charLimit: 30000,
+      reqLimit: 60,
+      models: [
+        {
+          id: "s3-pro-free",
+          label: "s3-pro-free (Gratis · Testing/Backup)",
+          maxChars: 1500,
+          quotaPeriod: "daily",
+          charLimit: 30000,
+          reqLimit: 60,
+          rateLimit: "Free developer tier (tanpa SLA)",
+          guide: {
+            title: "Panduan Fish Audio s3-pro-free",
+            summary: "Model developer gratis dengan dukungan tag ekspresi inline & dialog multi-speaker.",
+            bullets: [
+              "Gunakan untuk eksperimen atau cadangan — bukan satu-satunya andalan karena tidak ada jaminan kecepatan/uptime.",
+              "Bisa isi <em>Reference ID</em> suara publik dari Voice Library Fish Audio di kolom Nama Suara Custom."
             ]
           }
         }
       ],
       voices: [
-        { id: "Kore", label: "Kore — Jernih & Netral (F)" },
-        { id: "Puck", label: "Puck — Ceria & Ekspresif (M)" },
-        { id: "Charon", label: "Charon — Dalam & Tenang (M)" },
-        { id: "Aoede", label: "Aoede — Hangat & Storytelling (F)" },
-        { id: "Fenrir", label: "Fenrir — Tegas & Dokumenter (M)" },
-        { id: "Leda", label: "Leda — Lembut & Santai (F)" }
+        { id: "", label: "Default Fish Voice (atau isi Reference ID)" }
       ],
-      accents: [
-        { id: "en-US", label: "American English (US)" },
-        { id: "en-GB", label: "British English (UK)" },
-        { id: "en-AU", label: "Australian English (AU)" },
-        { id: "neutral", label: "Neutral / Mengikuti teks" }
-      ],
-      stylePresets: [
-        { id: "warm_narrator", label: "Warm Narrator", prompt: "Read in a warm, clear, natural audiobook narrator tone." },
-        { id: "calm", label: "Calm & Relaxed", prompt: "Read calmly and steadily with gentle pauses." },
-        { id: "energetic", label: "Energetic / Podcast", prompt: "Read with lively, engaging podcast energy." },
-        { id: "storytelling", label: "Storytelling", prompt: "Read with expressive storytelling pacing and clear dialogue contrast." }
-      ]
+      accents: [{ id: "multilingual", label: "Multilingual (68 bahasa)" }],
+      stylePresets: [{ id: "default", label: "Natural", prompt: "" }]
     },
 
     groq_tts: {
       id: "groq_tts",
       name: "Groq Orpheus (TTS)",
       shortName: "Groq",
+      tierTag: "⚡ Short Audio Only",
+      tierTone: "is-short",
       reuseKeyFrom: "groq",
       endpoint: "https://api.groq.com/openai/v1/audio/speech",
       maxChars: 200,
@@ -61533,27 +62025,25 @@ FORMAT JSON WAJIB:
       supportsStyle: false,
       supportsTags: true,
       tagSyntax: "bracket_direction",
-      rateLimit: "Limit ketat: maks 200 karakter/request (~10 RPM free tier)",
+      rateLimit: "Limit ketat: maks 200 kar/req (~10 RPM)",
       quotaPeriod: "daily",
       charLimit: 20000,
       reqLimit: 100,
       models: [
         {
           id: "canopylabs/orpheus-v1-english",
-          label: "canopylabs/orpheus-v1-english (TTS · maks 200 kar/req)",
+          label: "canopylabs/orpheus-v1-english (Short · 200 kar/req)",
           maxChars: 200,
           quotaPeriod: "daily",
           charLimit: 20000,
           reqLimit: 100,
           rateLimit: "~10 RPM · maks 200 kar/req",
           guide: {
-            title: "Panduan Groq Orpheus v1 English",
-            summary: "Endpoint /audio/speech super cepat di Groq, khusus bahasa Inggris, dengan batas 200 karakter per request.",
+            title: "Panduan Groq Orpheus (Short Audio Only)",
+            summary: "Super cepat untuk kalimat pendek/kosakata, tapi tidak cocok untuk bab panjang.",
             bullets: [
-              "Berbeda dari model <strong>Groq Teks</strong> (<code>qwen/qwen3.8-27b</code>, <code>allam-2-7b</code>) yang memakai <code>/chat/completions</code>.",
-              "Wajib dipecah (chunk) maksimal <strong>200 karakter</strong> per request — di Sesi 2 & 3 jumlah chunk dihitung otomatis.",
-              "Mendukung vocal direction inline singkat seperti <code>[cheerful]</code>, <code>[whisper]</code>, <code>[laugh]</code> (tag yang tidak dikenal bisa dibersihkan oleh <code>lpTtsSanitizeTags</code>).",
-              "Cocok untuk kalimat pendek, kosakata, dialog singkat, atau fallback cepat."
+              "Wajib klik <strong>Accept Terms</strong> sekali di <code>console.groq.com</code> untuk model ini.",
+              "Maksimal <strong>200 karakter/request</strong>. Terpisah dari slot Groq Teks (<code>/chat/completions</code>)."
             ]
           }
         }
@@ -61566,266 +62056,83 @@ FORMAT JSON WAJIB:
         { id: "daniel", label: "Daniel (M)" },
         { id: "troy", label: "Troy (M)" }
       ],
-      accents: [
-        { id: "en-US", label: "English (US/Natural)" }
-      ],
+      accents: [{ id: "en-US", label: "English (US)" }],
       stylePresets: [
         { id: "default", label: "Natural", prompt: "" },
-        { id: "cheerful", label: "Cheerful ([cheerful])", prompt: "[cheerful]" },
-        { id: "calm", label: "Soft / Calm", prompt: "[soft]" }
+        { id: "cheerful", label: "[cheerful]", prompt: "[cheerful]" },
+        { id: "calm", label: "[soft]", prompt: "[soft]" }
       ]
     },
 
-    deepgram_tts: {
-      id: "deepgram_tts",
-      name: "Deepgram (Aura)",
-      shortName: "Deepgram",
+    elevenlabs_tts: {
+      id: "elevenlabs_tts",
+      name: "ElevenLabs Free",
+      shortName: "ElevenLabs",
+      tierTag: "⚡ Short Audio Only · 10rb/bln",
+      tierTone: "is-short",
       reuseKeyFrom: "",
-      endpoint: "https://api.deepgram.com/v1/speak?model={model}",
-      maxChars: 2000,
+      endpoint: "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}",
+      maxChars: 1000,
       format: "audio/mpeg (MP3)",
       supportsStyle: false,
       supportsTags: false,
       tagSyntax: "none",
-      rateLimit: "Kredit awal gratis ($200 trial) · stabil untuk batch",
+      rateLimit: "10.000 kredit/bulan (~10 menit · non-komersial)",
       quotaPeriod: "monthly",
-      charLimit: 250000,
-      reqLimit: 1500,
+      charLimit: 10000,
+      reqLimit: 30,
       models: [
         {
-          id: "aura-2-thalia-en",
-          label: "Aura-2 · Thalia (US, Jernih & Ekspresif)",
-          maxChars: 2000,
+          id: "eleven_flash_v2_5",
+          label: "Flash v2.5 (Lebih Hemat · 0.5–1 kredit/kar)",
+          maxChars: 1000,
           quotaPeriod: "monthly",
-          charLimit: 250000,
-          reqLimit: 1500,
-          rateLimit: "Tinggi (batch aman)",
+          charLimit: 10000,
+          reqLimit: 30,
+          rateLimit: "10rb kredit/bln",
           guide: {
-            title: "Panduan Deepgram Aura-2",
-            summary: "TTS sangat cepat & output langsung MP3 — hemat waktu dan kuota untuk passage panjang.",
+            title: "Panduan ElevenLabs Free (Short Audio Only)",
+            summary: "Kualitas suara sangat ekspresif, tapi kuota bulanan kecil — simpan untuk kalimat/paragraf spesial.",
             bullets: [
-              "Tidak mendukung tag ekspresi seperti <code>[calm]</code> atau <code>&lt;short pause&gt;</code>; sistem otomatis menghapusnya sebelum dikirim agar tidak ikut terbaca.",
-              "Gunakan tanda baca bersih (koma, titik, elipsis) untuk mengatur intonasi & jeda.",
-              "Masukkan API Key dari <strong>console.deepgram.com</strong> (hanya tersimpan lokal di perangkat ini).",
-              "Pilih model sesuai suara: <code>aura-2-thalia-en</code>, <code>aura-2-asteria-en</code>, <code>aura-2-orion-en</code>, atau <code>aura-2-arcas-en</code>."
+              "Kuota gratis: <strong>10.000 kredit/bulan</strong> (~10 menit total di Multilingual v2; lebih hemat di Flash v2.5). Non-komersial.",
+              "Gunakan Voice ID resmi di kolom Nama Suara Custom bila ingin suara lain dari perpustakaan ElevenLabs."
             ]
           }
         },
         {
-          id: "aura-2-asteria-en",
-          label: "Aura-2 · Asteria (US, Profesional)",
-          maxChars: 2000,
+          id: "eleven_multilingual_v2",
+          label: "Multilingual v2 (Kualitas Tertinggi · 1 kredit/kar)",
+          maxChars: 1000,
           quotaPeriod: "monthly",
-          charLimit: 250000,
-          reqLimit: 1500,
-          rateLimit: "Tinggi",
+          charLimit: 10000,
+          reqLimit: 30,
+          rateLimit: "10rb kredit/bln",
           guide: {
-            title: "Panduan Deepgram Aura-2 Asteria",
-            summary: "Suara wanita profesional, jelas untuk artikel berita & materi belajar.",
-            bullets: [
-              "Sama seperti Aura-2 lain: tanpa tag ekspresi, maksimalkan tanda baca.",
-              "Output langsung berupa MP3."
-            ]
-          }
-        },
-        {
-          id: "aura-2-orion-en",
-          label: "Aura-2 · Orion (US, Pria Hangat)",
-          maxChars: 2000,
-          quotaPeriod: "monthly",
-          charLimit: 250000,
-          reqLimit: 1500,
-          rateLimit: "Tinggi",
-          guide: {
-            title: "Panduan Deepgram Aura-2 Orion",
-            summary: "Suara pria hangat untuk storytelling atau narasi santai.",
-            bullets: [
-              "Tanpa tag ekspresi inline — bersihkan Markdown & simbol dulu di Sesi 2."
-            ]
-          }
-        },
-        {
-          id: "aura-2-arcas-en",
-          label: "Aura-2 · Arcas (US, Pria Tegas)",
-          maxChars: 2000,
-          quotaPeriod: "monthly",
-          charLimit: 250000,
-          reqLimit: 1500,
-          rateLimit: "Tinggi",
-          guide: {
-            title: "Panduan Deepgram Aura-2 Arcas",
-            summary: "Suara pria natural dan tegas untuk esai, opini, atau dokumenter.",
-            bullets: [
-              "Maksimal 2.000 karakter per request; teks panjang otomatis dipecah per paragraf."
-            ]
-          }
-        },
-        {
-          id: "aura-asteria-en",
-          label: "Aura-1 · Asteria (Legacy / Lebih Murah)",
-          maxChars: 2000,
-          quotaPeriod: "monthly",
-          charLimit: 300000,
-          reqLimit: 2000,
-          rateLimit: "Tinggi",
-          guide: {
-            title: "Panduan Deepgram Aura-1 (Legacy)",
-            summary: "Generasi pertama Aura; masih stabil dan hemat kredit untuk bacaan sehari-hari.",
-            bullets: [
-              "Gunakan Aura-2 bila butuh intonasi & prosodi lebih modern.",
-              "Tidak mendukung tag ekspresi inline."
-            ]
+            title: "Panduan ElevenLabs Multilingual v2",
+            summary: "Paling ekspresif namun paling boros kredit (~10 menit/bulan).",
+            bullets: ["Jangan dipakai untuk 1 bab panjang sekaligus."]
           }
         }
       ],
       voices: [
-        { id: "aura-2-thalia-en", label: "Thalia — Aura-2 (F)" },
-        { id: "aura-2-asteria-en", label: "Asteria — Aura-2 (F)" },
-        { id: "aura-2-orion-en", label: "Orion — Aura-2 (M)" },
-        { id: "aura-2-arcas-en", label: "Arcas — Aura-2 (M)" },
-        { id: "aura-asteria-en", label: "Asteria — Aura-1 (F)" }
+        { id: "21m00Tcm4TlvDq8ikWAM", label: "Rachel — Calm (F)" },
+        { id: "EXAVITQu4vr4xnSDxMaL", label: "Sarah — Soft (F)" },
+        { id: "pNInz6obpgDQGcFmaJgB", label: "Adam — Deep (M)" },
+        { id: "ErXwobaYiN019PkySvjV", label: "Antoni — Warm (M)" }
       ],
-      accents: [
-        { id: "en-US", label: "American English (US)" },
-        { id: "en-GB", label: "British (pilih voice UK bila tersedia)" }
-      ],
-      stylePresets: [
-        { id: "default", label: "Natural (Default)", prompt: "" }
-      ]
-    },
-
-    speechify_tts: {
-      id: "speechify_tts",
-      name: "Speechify (Simba)",
-      shortName: "Speechify",
-      reuseKeyFrom: "",
-      endpoint: "https://api.sws.speechify.com/v1/audio/speech",
-      maxChars: 1500,
-      format: "audio/mpeg (MP3)",
-      supportsStyle: true,
-      supportsTags: true,
-      tagSyntax: "ssml_basic",
-      rateLimit: "Free tier bulanan (umumnya 50.000 karakter/bulan)",
-      quotaPeriod: "monthly",
-      charLimit: 50000,
-      reqLimit: 300,
-      models: [
-        {
-          id: "simba-3.5",
-          label: "Simba 3.5 (Terbaru · Paling Natural)",
-          maxChars: 1500,
-          quotaPeriod: "monthly",
-          charLimit: 50000,
-          reqLimit: 300,
-          rateLimit: "Standar API Speechify",
-          guide: {
-            title: "Panduan Speechify Simba 3.5",
-            summary: "Model terbaru Speechify untuk kualitas narasi audiobook dan intonasi emosi.",
-            bullets: [
-              "Mendukung SSML dasar (mis. jeda <code>&lt;break time=\"400ms\"/&gt;</code> atau penekanan ringan) bila diaktifkan.",
-              "Kuota gratis dihitung <strong>bulanan</strong> (~50.000 karakter/bulan tergantung paket akun).",
-              "Simpan API Key dari Speechify AI API — tidak masuk file backup .zip."
-            ]
-          }
-        },
-        {
-          id: "simba-3.2",
-          label: "Simba 3.2 (Seimbang · Multilingual)",
-          maxChars: 1500,
-          quotaPeriod: "monthly",
-          charLimit: 50000,
-          reqLimit: 300,
-          rateLimit: "Standar API Speechify",
-          guide: {
-            title: "Panduan Speechify Simba 3.2",
-            summary: "Versi seimbang untuk kecepatan & dukungan aksen lintas bahasa.",
-            bullets: [
-              "Bagus jika passage mencampur istilah asing atau kutipan non-Inggris.",
-              "Periksa sisa kuota karakter bulanan di progress bar."
-            ]
-          }
-        },
-        {
-          id: "simba-3.0",
-          label: "Simba 3.0 (Klasik / Stabil)",
-          maxChars: 1500,
-          quotaPeriod: "monthly",
-          charLimit: 50000,
-          reqLimit: 300,
-          rateLimit: "Standar API Speechify",
-          guide: {
-            title: "Panduan Speechify Simba 3.0",
-            summary: "Versi klasik Simba yang stabil untuk teks bacaan panjang.",
-            bullets: [
-              "Jaga chunk tetap ≤ 1.500 karakter agar respon cepat dan minim timeout."
-            ]
-          }
-        }
-      ],
-      voices: [
-        { id: "henry", label: "Henry — Narrator (M)" },
-        { id: "gwyneth", label: "Gwyneth — Clear (F)" },
-        { id: "oliver", label: "Oliver — British (M)" },
-        { id: "lisa", label: "Lisa — Warm (F)" }
-      ],
-      accents: [
-        { id: "en-US", label: "American English (US)" },
-        { id: "en-GB", label: "British English (UK)" },
-        { id: "multilingual", label: "Multilingual" }
-      ],
-      stylePresets: [
-        { id: "default", label: "Natural", prompt: "" },
-        { id: "narrator", label: "Audiobook Narrator", prompt: "narration" },
-        { id: "calm", label: "Calm", prompt: "calm" }
-      ]
+      accents: [{ id: "en-US", label: "Natural / Multilingual" }],
+      stylePresets: [{ id: "default", label: "Natural", prompt: "" }]
     }
   };
 
   const DEFAULT_TTS_PROVIDERS = [
-    {
-      id: "gemini_tts",
-      enabled: true,
-      reuseKey: true,
-      apiKey: "",
-      model: "gemini-3.8-flash-tts",
-      voice: "Aoede",
-      accent: "en-US",
-      charLimit: 50000,
-      reqLimit: 100
-    },
-    {
-      id: "groq_tts",
-      enabled: false,
-      reuseKey: true,
-      apiKey: "",
-      model: "canopylabs/orpheus-v1-english",
-      voice: "autumn",
-      accent: "en-US",
-      charLimit: 20000,
-      reqLimit: 100
-    },
-    {
-      id: "deepgram_tts",
-      enabled: false,
-      reuseKey: false,
-      apiKey: "",
-      model: "aura-2-thalia-en",
-      voice: "aura-2-thalia-en",
-      accent: "en-US",
-      charLimit: 250000,
-      reqLimit: 1500
-    },
-    {
-      id: "speechify_tts",
-      enabled: false,
-      reuseKey: false,
-      apiKey: "",
-      model: "simba-3.5",
-      voice: "henry",
-      accent: "en-US",
-      charLimit: 50000,
-      reqLimit: 300
-    }
+    { id: "eist_tts", enabled: false, reuseKey: false, apiKey: "", model: "eist-tts", voice: "alloy", accent: "en-US", charLimit: 540000, reqLimit: 300 },
+    { id: "speechify_tts", enabled: false, reuseKey: false, apiKey: "", model: "simba-3.5", voice: "henry", accent: "en-US", charLimit: 500000, reqLimit: 1000 },
+    { id: "gemini_tts", enabled: true, reuseKey: true, apiKey: "", model: "gemini-3.8-flash-tts", voice: "Aoede", accent: "neutral", charLimit: 50000, reqLimit: 100 },
+    { id: "deepgram_tts", enabled: false, reuseKey: false, apiKey: "", model: "aura-2-thalia-en", voice: "aura-2-thalia-en", accent: "en-US", charLimit: 250000, reqLimit: 1500 },
+    { id: "fish_tts", enabled: false, reuseKey: false, apiKey: "", model: "s3-pro-free", voice: "", accent: "multilingual", charLimit: 30000, reqLimit: 60 },
+    { id: "groq_tts", enabled: false, reuseKey: true, apiKey: "", model: "canopylabs/orpheus-v1-english", voice: "autumn", accent: "en-US", charLimit: 20000, reqLimit: 100 },
+    { id: "elevenlabs_tts", enabled: false, reuseKey: false, apiKey: "", model: "eleven_flash_v2_5", voice: "21m00Tcm4TlvDq8ikWAM", accent: "en-US", charLimit: 10000, reqLimit: 30 }
   ];
 
   function mergeTtsDefaults(parsed) {
@@ -61836,7 +62143,10 @@ FORMAT JSON WAJIB:
       parsed.providers.forEach(p => {
         if (!p || !p.id || !TTS_ADAPTERS[p.id] || seen.has(p.id)) return;
         seen.add(p.id);
-        out.push(Object.assign({}, baseMap.get(p.id), p));
+        const merged = Object.assign({}, baseMap.get(p.id), p);
+        if (merged.id === "speechify_tts" && Number(merged.charLimit) === 50000) merged.charLimit = 500000;
+        if (merged.id === "speechify_tts" && Number(merged.reqLimit) === 300) merged.reqLimit = 1000;
+        out.push(merged);
       });
     }
     DEFAULT_TTS_PROVIDERS.forEach(d => {
@@ -62054,6 +62364,7 @@ FORMAT JSON WAJIB:
             <input type="checkbox" data-act="toggle" ${p.enabled ? "checked" : ""} />
             <span class="lp-tts-prio-badge">#${idx + 1}</span>
             <span>${esc(adapter.name)}</span>
+            ${adapter.tierTag ? `<span class="lp-tts-pill ${esc(adapter.tierTone || "")}">${esc(adapter.tierTag)}</span>` : ""}
             <span class="lp-tts-pill ${resolvedKey ? "is-ok" : "is-warn"}">${esc(keySourceLabel)}</span>${ttsQuotaBadge}
           </label>
           <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
@@ -62244,6 +62555,7 @@ FORMAT JSON WAJIB:
       <div class="lp-ai-note">
         Konfigurasi dan hitungan kuota karakter/request tersimpan aman di <strong>LexiPageAiDB</strong> (IndexedDB lokal) — API Key <strong>tidak ikut</strong> masuk ke <code>StateDB</code> atau backup <code>.json/.zip</code>. Klik <strong>? Guide</strong> di tiap slot untuk aturan tag ekspresi dan batas per model.
       </div>
+      <div class="lp-web-tts-box"><strong>🌐 Alternatif TTS Web <em>Natural</em> Gratis (Copy-Paste Manual → Unduh MP3/WAV → Import)</strong><ul><li><a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer">Google AI Studio (Generate Speech Web)</a> — langsung versi web (bukan API key): suara AI sangat natural, leluasa atur <em>Voice Design</em>, 2.000+ karakter, <em>Style</em>, &amp; <em>Expression</em>. Cocok untuk audiobook panjang lintas sesi (batas gratis web tetap bisa berubah sewaktu-waktu sesuai kebijakan Google).</li><li><a href="https://speechma.com/" target="_blank" rel="noopener noreferrer">Speechma</a> — suara natural tanpa akun, 1.900+ suara di 75+ bahasa, bisa kloning suara dari sampel singkat, batas 2.000 karakter/konversi, unduh MP3/WAV, dan boleh komersial.</li><li><a href="https://wevolabs.com/" target="_blank" rel="noopener noreferrer">WevoLabs</a> — suara AI natural gratis tanpa login &amp; tanpa batas, 309 suara di 75 bahasa (tanpa kloning suara).</li></ul></div>
     `;
     mount.appendChild(card);
     renderTtsPanel();
@@ -62478,8 +62790,10 @@ FORMAT JSON WAJIB:
     t = t.replace(/\bwww\.[^\s<>()]+/gi, " ");
     // Remove remaining HTML tags
     t = t.replace(/<\/?[a-zA-Z][^>]*>/g, " ");
-    // Remove common LexiPage inline reader UI button noise
-    t = t.replace(/[🔊🌐⟳↓📖✨]/g, " ");
+    // Remove common LexiPage inline reader UI button & Para Tools noise
+    t = t.replace(/[🔊🌐⟳↓📖✨✦◆✓📝]/g, " ");
+    t = t.replace(/\bRead\s+UK\s+US\s*(?:Audio\s*)?(?:ID\s*)?(?:Simplify\s*)?(?:Test)?\b/gi, " ");
+    t = t.replace(/\b(?:UK\s+US\s+Audio\s+ID\s+Simplify(?:\s+Test)?|Audio\s+ID\s+Simplify(?:\s+Test)?)\b/gi, " ");
     // Remove horizontal rules
     t = t.replace(/^\s*(?:[-*_]\s*){3,}$/gm, "");
     // Remove Markdown heading hashes, blockquote markers, list bullets
@@ -62683,8 +62997,13 @@ FORMAT JSON WAJIB:
       if (seen.has(el)) return;
       seen.add(el);
       // Skip hidden or tiny UI-only elements
-      if (el.closest(".modal, .lp-ai-modal-backdrop, .lp-tts-prep-backdrop")) return;
-      const raw = (el.innerText || el.textContent || "").trim();
+      if (el.closest(".modal, .lp-ai-modal-backdrop, .lp-tts-prep-backdrop, .lp-tts-gen-backdrop, .para-tools-row")) return;
+      // Clone node and strip inline Para Tools / action buttons before extracting text
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(
+        ".para-tools-row, .para-tools, .accent-pill-grp, .accent-pill-btn, button, .btn, .badge, .simpl-badge, .para-meta, [data-para-tool], .lp-ai-inline, .p-tools"
+      ).forEach(n => n.remove());
+      const raw = (clone.textContent || "").trim();
       const cleaned = stripMarkdownForTts(raw, { keepPauseTags: false, preserveNewlines: false });
       if (cleaned && cleaned.length >= 3) {
         out.push(cleaned);
@@ -62846,6 +63165,7 @@ FORMAT JSON WAJIB:
               <button type="button" class="btn btn-xs btn-primary" id="lpTtsPrepAutoAi">✨ Rapikan Otomatis (via AI Teks LexiPage)</button>
             </div>
             <div class="lp-tts-prep-status" id="lpTtsPrepStatus"></div>
+            <div class="lp-web-tts-box"><strong>🌐 Alternatif TTS Web <em>Natural</em> Gratis (Copy-Paste Manual → Unduh MP3/WAV → Import)</strong><ul><li><a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer">Google AI Studio (Generate Speech Web)</a> — langsung versi web (bukan API key): suara AI sangat natural, leluasa atur <em>Voice Design</em>, 2.000+ karakter, <em>Style</em>, &amp; <em>Expression</em>. Cocok untuk audiobook panjang lintas sesi (batas gratis web tetap bisa berubah sewaktu-waktu sesuai kebijakan Google).</li><li><a href="https://speechma.com/" target="_blank" rel="noopener noreferrer">Speechma</a> — suara natural tanpa akun, 1.900+ suara di 75+ bahasa, bisa kloning suara dari sampel singkat, batas 2.000 karakter/konversi, unduh MP3/WAV, dan boleh komersial.</li><li><a href="https://wevolabs.com/" target="_blank" rel="noopener noreferrer">WevoLabs</a> — suara AI natural gratis tanpa login &amp; tanpa batas, 309 suara di 75 bahasa (tanpa kloning suara).</li></ul></div>
           </div>
         </div>
 
@@ -62890,7 +63210,7 @@ FORMAT JSON WAJIB:
         if (!adapter) return;
         const opt = document.createElement("option");
         opt.value = p.id;
-        opt.textContent = `${adapter.name}${p.enabled ? " (Aktif)" : ""}`;
+        opt.textContent = `${adapter.name}${adapter.tierTag ? " · " + adapter.tierTag : ""}${p.enabled ? " ✓" : ""}`;
         provSel.appendChild(opt);
       });
       if (prevPid && Array.from(provSel.options).some(o => o.value === prevPid)) {
@@ -63573,6 +63893,74 @@ FORMAT JSON WAJIB:
         return { ok: true, kind: "mp3", mime: "audio/mpeg", bytes: arr };
       }
 
+      if (providerId === "eist_tts") {
+        const resp = await fetch("https://eist.app/v1/audio/speech", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + apiKey
+          },
+          body: JSON.stringify({
+            model: modelId || "eist-tts",
+            input: cleanChunk,
+            voice: voice || "alloy",
+            response_format: "mp3"
+          }),
+          signal
+        });
+        if (!resp.ok) {
+          const errTxt = (await resp.text().catch(() => "")).slice(0, 160);
+          return { ok: false, is429: resp.status === 429, status: resp.status, error: resp.status === 429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt}` };
+        }
+        const arr = new Uint8Array(await resp.arrayBuffer());
+        return { ok: true, kind: "mp3", mime: "audio/mpeg", bytes: arr };
+      }
+
+      if (providerId === "fish_tts") {
+        const body = { text: cleanChunk, format: "mp3" };
+        if (voice && voice.trim()) body.reference_id = voice.trim();
+        const resp = await fetch("https://api.fish.audio/v1/tts", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + apiKey,
+            "model": modelId || "s3-pro-free"
+          },
+          body: JSON.stringify(body),
+          signal
+        });
+        if (!resp.ok) {
+          const errTxt = (await resp.text().catch(() => "")).slice(0, 160);
+          return { ok: false, is429: resp.status === 429, status: resp.status, error: resp.status === 429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt}` };
+        }
+        const arr = new Uint8Array(await resp.arrayBuffer());
+        return { ok: true, kind: "mp3", mime: "audio/mpeg", bytes: arr };
+      }
+
+      if (providerId === "elevenlabs_tts") {
+        const vid = (voice && voice.trim()) ? voice.trim() : "21m00Tcm4TlvDq8ikWAM";
+        const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(vid)}`;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "xi-api-key": apiKey,
+            "Accept": "audio/mpeg"
+          },
+          body: JSON.stringify({
+            text: cleanChunk,
+            model_id: modelId || "eleven_flash_v2_5"
+          }),
+          signal
+        });
+        if (!resp.ok) {
+          const errTxt = (await resp.text().catch(() => "")).slice(0, 160);
+          return { ok: false, is429: resp.status === 429, status: resp.status, error: resp.status === 429 ? "HTTP 429 (Limit)" : `HTTP ${resp.status}: ${errTxt}` };
+        }
+        const arr = new Uint8Array(await resp.arrayBuffer());
+        return { ok: true, kind: "mp3", mime: "audio/mpeg", bytes: arr };
+      }
+
       return { ok: false, error: `Provider tidak dikenal: ${providerId}` };
     } catch (e) {
       if (e && e.name === "AbortError") return { ok: false, aborted: true, error: "Dibatalkan oleh pengguna" };
@@ -63758,6 +64146,7 @@ FORMAT JSON WAJIB:
               <li><strong>Langkah 5 — Generate, Kompres &amp; Pasang:</strong> Setelah selesai, kamu bisa langsung klik <strong>🗜️ Kompres MP3</strong> (mengecilkan WAV 4 MB jadi ratusan KB) dan <strong>➕ Pasang ke Passage Aktif</strong> tanpa perlu download manual.</li>
               <li><strong>⚠️ Info Penting Groq Orpheus:</strong> jika muncul error <code>requires terms acceptance</code>, buka <code>console.groq.com</code> → pilih model <code>canopylabs/orpheus-v1-english</code> → klik <strong>Accept Terms</strong> sekali saja.</li>
             </ul>
+            <div class="lp-web-tts-box"><strong>🌐 Alternatif TTS Web <em>Natural</em> Gratis (Copy-Paste Manual → Unduh MP3/WAV → Import)</strong><ul><li><a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer">Google AI Studio (Generate Speech Web)</a> — langsung versi web (bukan API key): jauh lebih leluasa mengatur <em>Voice Design</em>, 2.000+ karakter suara, <em>Style</em>, dan <em>Expression</em>. Cocok untuk audiobook panjang lintas sesi (perlu diingat, kuota gratis web tetap bisa berubah sewaktu-waktu sesuai kebijakan Google).</li><li><a href="https://speechma.com/" target="_blank" rel="noopener noreferrer">Speechma</a> — tanpa akun, 1.900+ suara di 75+ bahasa, bisa kloning suara dari sampel singkat, batas 2.000 karakter/konversi, unduh MP3/WAV, dan penggunaan komersial diizinkan.</li><li><a href="https://wevolabs.com/" target="_blank" rel="noopener noreferrer">WevoLabs</a> — gratis tanpa login dan tanpa batas, 309 suara di 75 bahasa (tanpa kloning suara).</li></ul></div>
           </div>
           <!-- 1. Sumber Teks -->
           <div class="lp-tts-gen-step">
@@ -63840,8 +64229,7 @@ FORMAT JSON WAJIB:
               <div class="lp-tts-gen-field">
                 <label>Jeda Antar Chunk/Paragraf (WAV): <strong id="lpTtsGenPauseVal">350 ms</strong></label>
                 <input type="range" id="lpTtsGenPause" min="0" max="1000" step="50" value="350" />
-              </div>
-            </div>
+                </div>            <div class="lp-web-tts-box"><strong>🌐 Alternatif TTS Web <em>Natural</em> Gratis (Copy-Paste Manual → Unduh MP3/WAV → Import)</strong><ul><li><a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer">Google AI Studio (Generate Speech Web)</a> — langsung versi web (bukan API key): suara AI sangat natural, leluasa atur <em>Voice Design</em>, 2.000+ karakter, <em>Style</em>, &amp; <em>Expression</em>. Cocok untuk audiobook panjang lintas sesi (batas gratis web tetap bisa berubah sewaktu-waktu sesuai kebijakan Google).</li><li><a href="https://speechma.com/" target="_blank" rel="noopener noreferrer">Speechma</a> — suara natural tanpa akun, 1.900+ suara di 75+ bahasa, bisa kloning suara dari sampel singkat, batas 2.000 karakter/konversi, unduh MP3/WAV, dan boleh komersial.</li><li><a href="https://wevolabs.com/" target="_blank" rel="noopener noreferrer">WevoLabs</a> — suara AI natural gratis tanpa login &amp; tanpa batas, 309 suara di 75 bahasa (tanpa kloning suara).</li></ul></div>
           </div>
 
           <!-- Progress & ETA -->
@@ -63947,7 +64335,7 @@ FORMAT JSON WAJIB:
         if (!adapter) return;
         const o = document.createElement("option");
         o.value = p.id;
-        o.textContent = `${adapter.name}${p.enabled ? " (Aktif)" : ""}`;
+        o.textContent = `${adapter.name}${adapter.tierTag ? " · " + adapter.tierTag : ""}${p.enabled ? " ✓" : ""}`;
         provSel.appendChild(o);
       });
       if (prev && Array.from(provSel.options).some(o => o.value === prev)) provSel.value = prev;
