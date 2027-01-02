@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="LexiPage" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png" />
-  <title>LexiPage — Interactive English Reader v4.11</title>
+  <title>LexiPage — Interactive English Reader v4.12</title>
   <style>
     :root {
       --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15627,7 +15627,7 @@
   <div class="page-measurer" id="pageMeasurer" aria-hidden="true"></div>
 
   <footer class="app-footer">
-    <span><strong>LexiPage</strong> v4.11 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
+    <span><strong>LexiPage</strong> v4.12 · Interactive English Reader · Made by <a href="https://www.instagram.com/FAHRISAL17/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><strong>@fahrisal17</strong></a></span>
     <button class="footer-link" id="btnFooterGuide" type="button">Guide</button>
     <button class="footer-link" id="btnFooterChangelog" type="button">Changelog</button>
   </footer>
@@ -17528,6 +17528,15 @@
 
         <div id="htabChangelog" class="prose" style="display:none;">
           <details class="changelog-ver is-latest" open>
+            <summary class="ver-head">v4.12 — Default Baca Cepat AI TTS (Para Tools &amp; Context), Badge Worker/API, Guide Éist &amp; Fix Kontras Mode Terang (2027-01-02)</summary>
+            <ul>
+              <li><strong>Default Baca Cepat AI TTS (Para Tools &amp; Context Sentences):</strong> menambahkan panel pengaturan engine default di <em>Settings → AI TTS &amp; Voices</em> (TTS Offline Browser, AI TTS Auto-Fallback, atau provider spesifik) lengkap dengan opsi fallback otomatis ke TTS offline saat offline/gagal, cache audio lokal di <code>LexiPageAiDB</code>, notifikasi simpan/putar, tombol <code>✨ AI</code> di Para Tools, dan penghitung + tombol <code>🗑 Bersihkan Cache</code>.</li>
+              <li><strong>Badge Biru &amp; Hijau per Provider TTS:</strong> menambahkan label kecil <span style="color:#3b82f6;font-weight:700;">🌐 Perlu Worker</span> (biru) untuk provider yang memerlukan Cloudflare Worker seperti <strong>Éist</strong>, dan <span style="color:#16a34a;font-weight:700;">✓ Cukup API</span> (hijau) untuk provider yang langsung terhubung hanya dengan API Key.</li>
+              <li><strong>Panduan Setup Cloudflare Worker di Dalam <code>? Guide</code> Éist:</strong> langkah setup ringkas lengkap dengan blok kode Worker siap pakai dan tombol <code>📋 Salin Kode Worker</code>.</li>
+              <li><strong>Perbaikan Kontras Mode Terang (Light/Sepia/Paper/Cream/Mint/Lavender):</strong> merapikan warna teks, kartu provider, badge status, hasil <em>Test Koneksi</em>, modal <em>Siap TTS</em>, dan <em>AI TTS Generator</em> agar tetap tajam dan nyaman dibaca di semua tema terang.</li>
+            </ul>
+          </details>
+          <details class="changelog-ver">
             <summary class="ver-head">v4.11 — Tombol Test Koneksi AI TTS &amp; Fix Model ID Éist (2027-01-02)</summary>
             <ul>
               <li><strong>Tombol Test Koneksi di Settings (AI TTS &amp; Voices):</strong> setiap provider TTS kini dilengkapi tombol <strong>🧪 Test Koneksi</strong> dengan status langsung (<code>Terhubung</code> / <code>Gagal</code>), waktu respons (ms), ukuran audio, tombol <strong>▶ Putar Tes</strong>, serta petunjuk diagnosa otomatis (CORS, API Key, Model/Endpoint, atau Rate Limit).</li>
@@ -18257,7 +18266,7 @@
 
         <div id="htabAbout" class="prose" style="display:none;text-align:center;padding:18px 8px;">
           <div class="brand-dot" style="width:52px;height:52px;font-size:1.15rem;margin:0 auto 12px;">LP</div>
-          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.11</h3>
+          <h3 style="font-size:1.3rem;margin-bottom:4px;">LexiPage v4.12</h3>
           <p style="color:var(--text-muted);margin-bottom:14px;">Clean Reading Sanctuary, Offline Dictionary, Flashcard Studio, AI Batch Companion &amp; Interactive SRS Reader</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;text-align:left;max-width:740px;margin:0 auto 14px;font-size:0.82rem;line-height:1.5;">
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-subtle);">
@@ -28345,7 +28354,7 @@
               <div class="lp-about-hero-left">
                 <div class="brand-dot" style="width:46px;height:46px;font-size:1.05rem;flex:0 0 auto;">LP</div>
                 <div>
-                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.11")}</h3>
+                  <h3 style="font-size:1.25rem;margin:0 0 2px;">LexiPage ${escapeHtml(window.__lpLatestVersion || "v4.12")}</h3>
                   <p style="color:var(--text-muted);font-size:0.82rem;margin:0;">${isEn
                     ? "Made by <strong>Muhammad Fahrisal (@fahrisal17)</strong>"
                     : "Dibuat oleh <strong>Muhammad Fahrisal (@fahrisal17)</strong>"}</p>
@@ -32912,7 +32921,183 @@
             ${h.note ? `<p style="margin:0;color:#475569;"><strong>Note:</strong> ${escapeHtml(h.note)}</p>` : ""}
           </div>`
         ).join("");
-        const docHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(headerTitle)} - Annotations</title></head><body style="font-family:Arial,sans-serif;max-width:720px;margin:24px auto;">
+        const docHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(headerTitle)} - Annotations</title>
+<style id="lpLightContrastFixStyle">
+  /* Badge biru (Perlu Worker) & hijau (Cukup API) */
+  .lp-tts-pill.is-proxy {
+    background: rgba(59, 130, 246, 0.18);
+    border: 1px solid rgba(59, 130, 246, 0.48);
+    color: #93c5fd;
+    font-weight: 700;
+  }
+  .lp-tts-pill.is-direct {
+    background: rgba(34, 197, 94, 0.18);
+    border: 1px solid rgba(34, 197, 94, 0.48);
+    color: #86efac;
+    font-weight: 700;
+  }
+  .lp-tts-test-status {
+    margin-top: 6px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    border: 1px solid transparent;
+  }
+  .lp-tts-test-status.is-ok { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.45); color: #86efac; }
+  .lp-tts-test-status.is-err { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.45); color: #fca5a5; }
+  .lp-tts-test-status.is-loading { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.45); color: #93c5fd; }
+  .lp-tts-test-hint { margin-top: 3px; opacity: .94; color: var(--text, #e2e8f0); font-size: 11px; }
+
+  .lp-tts-quickread-bar {
+    margin: 8px 0 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(59, 130, 246, 0.34);
+    background: rgba(59, 130, 246, 0.08);
+  }
+  .lp-tts-worker-guide {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: rgba(59, 130, 246, 0.08);
+    font-size: 11px;
+  }
+  .lp-tts-worker-pre {
+    margin: 4px 0 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: rgba(2, 6, 23, 0.72);
+    color: #e2e8f0;
+    font-size: 10.5px;
+    line-height: 1.4;
+    overflow-x: auto;
+    max-height: 170px;
+  }
+  .para-tool-btn.para-tool-ai {
+    border-color: rgba(139, 92, 246, 0.45);
+    color: #c4b5fd;
+  }
+  .lp-qr-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%) translateY(16px);
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(59, 130, 246, 0.55);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 99999;
+  }
+  .lp-qr-toast.is-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Contrast fixes for ALL light themes */
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-prov {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(15, 23, 42, 0.16);
+    color: #0f172a;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-prov.is-enabled {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(5, 150, 105, 0.45);
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-card {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(5, 150, 105, 0.35);
+    color: #0f172a;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-field input,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-field select,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-field input,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-field select,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal input,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal select,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal textarea {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.24);
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-proxy {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(37, 99, 235, 0.45);
+    color: #1d4ed8;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-direct {
+    background: rgba(22, 163, 74, 0.14);
+    border-color: rgba(21, 128, 61, 0.45);
+    color: #15803d;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-ok {
+    background: rgba(16, 185, 129, 0.15);
+    color: #047857;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-pill.is-warn {
+    background: rgba(217, 119, 6, 0.16);
+    color: #b45309;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-status.is-ok {
+    background: rgba(22, 163, 74, 0.12);
+    border-color: rgba(21, 128, 61, 0.45);
+    color: #166534;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-status.is-err {
+    background: rgba(220, 38, 38, 0.1);
+    border-color: rgba(185, 28, 28, 0.4);
+    color: #991b1b;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-status.is-loading {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: rgba(29, 78, 216, 0.35);
+    color: #1e40af;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-test-hint {
+    color: #1e293b;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-gen-modal,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-prep-modal {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.18);
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-quickread-bar,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-worker-guide {
+    background: rgba(59, 130, 246, 0.08);
+    border-color: rgba(37, 99, 235, 0.32);
+    color: #0f172a;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-worker-pre {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .para-tool-btn.para-tool-ai {
+    color: #6d28d9;
+    border-color: rgba(109, 40, 217, 0.4);
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-spec-chip,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-tts-qbar {
+    color: #0f172a;
+  }
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-prov,
+  :is([data-theme="light"], [data-theme="sepia"], [data-theme="paper"], [data-theme="cream"], [data-theme="mint"], [data-theme="lavender"]) .lp-ai-card {
+    background: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.16);
+  }
+</style>
+
+</head><body style="font-family:Arial,sans-serif;max-width:720px;margin:24px auto;">
           <h1>${escapeHtml(headerTitle)}</h1>
           <h2>Highlights, Notes &amp; Bookmarks (${items.length})</h2>${rows || "<p>No annotations yet.</p>"}
         
@@ -36352,7 +36537,7 @@
               enhanceReaderAfterRender();
               setTimeout(() => jumpToTextInReader(h.sent.slice(0, 45)), 80);
             });
-            card.querySelector("[data-ctx-say]").addEventListener("click", () => { if (typeof speakText === "function") speakText(isClozeMask ? h.sent.replace(re, "blank") : h.sent); });
+            card.querySelector("[data-ctx-say]").addEventListener("click", ev => { const t = isClozeMask ? h.sent.replace(re, "blank") : h.sent; if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(t, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(t); });
             card.querySelector("[data-ctx-tr]")?.addEventListener("click", async () => {
               let trEl = card.querySelector(".ctx-tr-inline");
               if (trEl) { trEl.remove(); return; }
@@ -37242,7 +37427,7 @@
             saveState();
             renderInspectorContexts(k, entry, fallbackSentence);
           });
-          card.querySelector("[data-say]").addEventListener("click", () => { if (typeof speakText === "function") speakText(sent); });
+          card.querySelector("[data-say]").addEventListener("click", ev => { if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(sent, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(sent); });
           card.querySelector("[data-tr]").addEventListener("click", async ev => {
             const btn = ev.currentTarget;
             let trEl = card.querySelector(".ctx-tr-inline");
@@ -37272,7 +37457,7 @@
             renderReader();
             setTimeout(() => jumpToTextInReader(h.sent.slice(0, 48)), 80);
           });
-          card.querySelector("[data-say]").addEventListener("click", () => { if (typeof speakText === "function") speakText(h.sent); });
+          card.querySelector("[data-say]").addEventListener("click", ev => { if (typeof window.lpTtsQuickSpeak === "function") window.lpTtsQuickSpeak(h.sent, { btn: ev.currentTarget }); else if (typeof speakText === "function") speakText(h.sent); });
           card.querySelector("[data-tr]").addEventListener("click", async () => {
             let trEl = card.querySelector(".ctx-tr-inline");
             if (trEl) { trEl.remove(); return; }
@@ -37746,6 +37931,10 @@
           bRead.title = "Read this paragraph aloud (click again to stop)";
           bRead.addEventListener("click", ev => {
             ev.stopPropagation();
+            if (typeof window.lpTtsQuickSpeak === "function") {
+              window.lpTtsQuickSpeak(raw, { btn: bRead });
+              return;
+            }
             if (activeParaReadBtn === bRead) {
               stopAllParaSpeech();
               return;
@@ -37767,6 +37956,19 @@
               }
             } catch (_) {
               stopAllParaSpeech();
+            }
+          });
+
+          // 1b. Quick AI TTS Generator button for this paragraph
+          const bAiTts = document.createElement("button");
+          bAiTts.type = "button";
+          bAiTts.className = "para-tool-btn para-tool-ai";
+          bAiTts.textContent = "✨ AI";
+          bAiTts.title = "Buka AI TTS Generator untuk paragraf ini (pilih provider / suara / Auto-Fallback)";
+          bAiTts.addEventListener("click", ev => {
+            ev.stopPropagation();
+            if (typeof window.lpTtsOpenGeneratorModal === "function") {
+              window.lpTtsOpenGeneratorModal({ text: raw, source: "para" });
             }
           });
 
@@ -37929,6 +38131,7 @@
           });
 
           row.appendChild(bRead);
+          row.appendChild(bAiTts);
           row.appendChild(bAudio);
           row.appendChild(bTrans);
           row.appendChild(bSimp);
@@ -62176,6 +62379,7 @@ FORMAT JSON WAJIB:
   const TTS_ADAPTERS = {
     eist_tts: {
       id: "eist_tts",
+      needsProxy: true,
       name: "Éist (eist.app)",
       shortName: "Éist",
       tierTag: "📚 Teks Panjang",
@@ -62204,7 +62408,8 @@ FORMAT JSON WAJIB:
             title: "Panduan Éist TTS (Prioritas #1 Teks Panjang)",
             summary: "Kuota gratis paling besar tanpa kartu kredit — sangat cocok untuk bab buku & artikel panjang.",
             bullets: [
-              "Daftar akun gratis di <strong>eist.app</strong> untuk mendapatkan API Key (format OpenAI-compatible).",
+              "Daftar akun gratis di <strong>eist.app</strong> untuk mendapatkan API Key (format OpenAI-compatible, model <code>eist-1</code>).",
+              "<strong>Wajib Cloudflare Worker</strong> untuk dipakai langsung dari browser karena server Éist memblokir CORS.",
               "Tidak mendukung tag ekspresi inline; teks otomatis dibersihkan dulu sebelum dikirim.",
               "Jika dipakai untuk aplikasi publik, Éist meminta atribusi/credit line sederhana."
             ]
@@ -62919,6 +63124,7 @@ FORMAT JSON WAJIB:
             <input type="checkbox" data-act="toggle" ${p.enabled ? "checked" : ""} />
             <span class="lp-tts-prio-badge">#${idx + 1}</span>
             <span>${esc(adapter.name)}</span>
+            ${adapter.needsProxy ? `<span class="lp-tts-pill is-proxy" title="Memerlukan Cloudflare Worker sebagai perantara CORS browser">🌐 Perlu Worker</span>` : `<span class="lp-tts-pill is-direct" title="Langsung terhubung hanya dengan API Key">✓ Cukup API</span>`}
             ${adapter.tierTag ? `<span class="lp-tts-pill ${esc(adapter.tierTone || "")}">${esc(adapter.tierTag)}</span>` : ""}
             <span class="lp-tts-pill ${resolvedKey ? "is-ok" : "is-warn"}">${esc(keySourceLabel)}</span>${ttsQuotaBadge}
           </label>
@@ -62953,6 +63159,43 @@ FORMAT JSON WAJIB:
           <ul>
             ${(guide.bullets || []).map(b => `<li>${b}</li>`).join("")}
           </ul>
+          ${adapter.needsProxy ? `
+          <div class="lp-tts-worker-guide">
+            <div style="font-weight:700;margin-bottom:4px;">🛠️ Cara Setup Cloudflare Worker (Gratis, 2 menit):</div>
+            <ol style="margin:0 0 6px 16px;padding:0;line-height:1.45;">
+              <li>Buka <strong>dash.cloudflare.com</strong> → <strong>Workers &amp; Pages</strong> → <strong>+ Create application</strong>.</li>
+              <li>Pilih <strong>Workers / Start with Hello World!</strong> → beri nama (mis. <code>eist-proxy</code>) → <strong>Deploy</strong>.</li>
+              <li>Klik <strong>Edit code</strong> → hapus kode lama → paste kode di bawah → <strong>Deploy</strong>.</li>
+              <li>Salin URL Worker (<code>https://eist-proxy.xxx.workers.dev</code>), tempel ke kolom <strong>Endpoint URL</strong> di bawah, lalu klik <strong>🧪 Test Koneksi</strong>.</li>
+            </ol>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+              <button type="button" class="btn btn-xs" data-act="copyWorkerCode">📋 Salin Kode Worker</button>
+              <span data-worker-copied style="font-size:10.5px;opacity:.8;"></span>
+            </div>
+            <pre class="lp-tts-worker-pre">export default {
+  async fetch(request) {
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    };
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: cors });
+    const upstream = await fetch("https://speech.eist.app/v1/audio/speech", {
+      method: "POST",
+      headers: {
+        "Content-Type": request.headers.get("Content-Type") || "application/json",
+        "Authorization": request.headers.get("Authorization") || "",
+      },
+      body: await request.arrayBuffer(),
+    });
+    const headers = new Headers(cors);
+    const ct = upstream.headers.get("content-type");
+    if (ct) headers.set("Content-Type", ct);
+    return new Response(upstream.body, { status: upstream.status, headers });
+  },
+};</pre>
+          </div>` : ""}
           <div style="margin-top:6px;opacity:.82;font-size:10.5px;">
             Format: <code>${esc(adapter.format)}</code> · Style Prompt: <strong>${adapter.supportsStyle ? "Ya" : "Tidak"}</strong> · Tag Ekspresi: <strong>${adapter.supportsTags ? esc(adapter.tagSyntax) : "Tidak (otomatis dibersihkan)"}</strong> · Rate Limit: ${esc(q.maxChars ? (mMeta.rateLimit || adapter.rateLimit) : adapter.rateLimit)}
           </div>
@@ -63027,10 +63270,8 @@ FORMAT JSON WAJIB:
           </div>
           ${ttsTestStatus[p.id] ? (() => {
             const st = ttsTestStatus[p.id];
-            const bg = st.state === "ok" ? "rgba(34,197,94,.14)" : st.state === "err" ? "rgba(239,68,68,.14)" : "rgba(59,130,246,.14)";
-            const bd = st.state === "ok" ? "rgba(34,197,94,.45)" : st.state === "err" ? "rgba(239,68,68,.45)" : "rgba(59,130,246,.45)";
-            const cl = st.state === "ok" ? "#86efac" : st.state === "err" ? "#fca5a5" : "#93c5fd";
-            return `<div style="margin-top:6px;padding:7px 9px;border-radius:7px;font-size:11.5px;line-height:1.45;background:${bg};border:1px solid ${bd};color:${cl};">${esc(st.msg)}${st.hint ? `<div style="margin-top:3px;opacity:.92;color:var(--ink,#e2e8f0);font-size:11px;">💡 ${esc(st.hint)}</div>` : ""}</div>`;
+            const cls = st.state === "ok" ? "is-ok" : st.state === "err" ? "is-err" : "is-loading";
+            return `<div class="lp-tts-test-status ${cls}">${esc(st.msg)}${st.hint ? `<div class="lp-tts-test-hint">💡 ${esc(st.hint)}</div>` : ""}</div>`;
           })() : ""}
         </div>
       `;
@@ -63100,6 +63341,25 @@ FORMAT JSON WAJIB:
           renderTtsPanel();
         });
       });
+      const copyWorkerBtn = div.querySelector('[data-act="copyWorkerCode"]');
+      if (copyWorkerBtn) {
+        copyWorkerBtn.addEventListener("click", async () => {
+          const pre = div.querySelector(".lp-tts-worker-pre");
+          const msgEl = div.querySelector("[data-worker-copied]");
+          const code = pre ? pre.textContent : "";
+          try {
+            await navigator.clipboard.writeText(code);
+            if (msgEl) msgEl.textContent = "✓ Kode tersalin!";
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); if (msgEl) msgEl.textContent = "✓ Kode tersalin!"; } catch (__) {}
+            ta.remove();
+          }
+        });
+      }
       const resetEpBtn = div.querySelector('[data-act="resetEndpoint"]');
       if (resetEpBtn) {
         resetEpBtn.addEventListener("click", () => {
@@ -63199,6 +63459,35 @@ FORMAT JSON WAJIB:
       <div class="lp-tts-card-head">
         <div class="lp-tts-title">🎙️ AI TTS & Voices — Multi-Provider & Tracker Kuota</div>
         <span style="font-size:11px;opacity:.78;">Urutan prioritas atas → bawah</span>
+      </div>
+      <div class="lp-tts-quickread-bar" id="lpTtsQuickReadBar">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong style="font-size:12px;">⚡ Default Baca Cepat (Para Tools &amp; Context Sentences)</strong>
+          <span id="lpTtsCacheCount" style="font-size:11px;opacity:.8;">Cache lokal: memuat...</span>
+        </div>
+        <div class="lp-tts-row2" style="align-items:end;">
+          <div class="lp-tts-field" style="margin:0;">
+            <label for="lpTtsQuickMode">Engine default saat klik 🔊 Read</label>
+            <select id="lpTtsQuickMode">
+              <option value="offline">TTS Offline (Browser / Perangkat)</option>
+              <option value="auto">AI TTS — Auto-Fallback (urutan prioritas)</option>
+              <option value="eist_tts">AI TTS — Éist (eist.app)</option>
+              <option value="speechify_tts">AI TTS — Speechify (Simba)</option>
+              <option value="gemini_tts">AI TTS — Gemini TTS</option>
+              <option value="deepgram_tts">AI TTS — Deepgram (Aura)</option>
+              <option value="fish_tts">AI TTS — Fish Audio</option>
+              <option value="groq_tts">AI TTS — Groq (Orpheus)</option>
+              <option value="elevenlabs_tts">AI TTS — ElevenLabs</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs" id="lpTtsClearCacheBtn">🗑 Bersihkan Cache Audio</button>
+          </div>
+        </div>
+        <label class="lp-tts-check-row" style="margin-top:6px;">
+          <input type="checkbox" id="lpTtsQuickFallback" />
+          <span>Otomatis beralih ke <strong>TTS Offline</strong> bila AI TTS gagal / sedang offline</span>
+        </label>
       </div>
       <div class="lp-tts-prov-list" id="lpTtsProvList"></div>
       <div class="lp-ai-note">
@@ -65645,6 +65934,324 @@ FORMAT JSON WAJIB:
   }, true);
 
   syncHint(true);
+})();
+</script>
+
+
+<script id="lpTtsQuickReadScript">
+(function () {
+  const QR_KEY = "lexipage_tts_quickread_v1";
+  const CACHE_DB_NAME = "LexiPageAiDB";
+  const CACHE_STORE = "tts_audio_cache";
+  let _cacheDbPromise = null;
+  let _activeAudio = null;
+  let _activeBtn = null;
+
+  function loadQrCfg() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(QR_KEY) || "{}");
+      return {
+        mode: raw.mode || "offline",
+        fallbackOffline: raw.fallbackOffline !== false
+      };
+    } catch (_) {
+      return { mode: "offline", fallbackOffline: true };
+    }
+  }
+
+  function saveQrCfg(c) {
+    try { localStorage.setItem(QR_KEY, JSON.stringify(c)); } catch (_) {}
+  }
+
+  function openCacheDb() {
+    if (_cacheDbPromise) return _cacheDbPromise;
+    _cacheDbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(CACHE_DB_NAME);
+        req.onsuccess = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(CACHE_STORE)) {
+            const ver = db.version + 1;
+            db.close();
+            const up = indexedDB.open(CACHE_DB_NAME, ver);
+            up.onupgradeneeded = () => {
+              if (!up.result.objectStoreNames.contains(CACHE_STORE)) {
+                up.result.createObjectStore(CACHE_STORE);
+              }
+            };
+            up.onsuccess = () => resolve(up.result);
+            up.onerror = () => resolve(null);
+          } else {
+            resolve(db);
+          }
+        };
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+    return _cacheDbPromise;
+  }
+
+  async function cacheGet(key) {
+    const db = await openCacheDb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(CACHE_STORE, "readonly");
+        const r = tx.objectStore(CACHE_STORE).get(key);
+        r.onsuccess = () => resolve(r.result || null);
+        r.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  async function cachePut(key, val) {
+    const db = await openCacheDb();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(CACHE_STORE, "readwrite");
+        tx.objectStore(CACHE_STORE).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  async function cacheCount() {
+    const db = await openCacheDb();
+    if (!db) return 0;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(CACHE_STORE, "readonly");
+        const r = tx.objectStore(CACHE_STORE).count();
+        r.onsuccess = () => resolve(Number(r.result) || 0);
+        r.onerror = () => resolve(0);
+      } catch (_) { resolve(0); }
+    });
+  }
+
+  async function cacheClear() {
+    const db = await openCacheDb();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(CACHE_STORE, "readwrite");
+        tx.objectStore(CACHE_STORE).clear();
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  function hashKey(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "tts_" + (h >>> 0).toString(36) + "_" + str.length;
+  }
+
+  function notify(msg) {
+    if (typeof window.showToast === "function") { window.showToast(msg); return; }
+    if (typeof toast === "function") { try { toast(msg); return; } catch (_) {} }
+    let el = document.getElementById("lpQrToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "lpQrToast";
+      el.className = "lp-qr-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("is-show"), 2600);
+  }
+
+  function stopQuickAudio() {
+    if (_activeAudio) {
+      try { _activeAudio.pause(); } catch (_) {}
+      _activeAudio = null;
+    }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+    if (_activeBtn) {
+      if (_activeBtn.dataset.origLabel) _activeBtn.textContent = _activeBtn.dataset.origLabel;
+      _activeBtn.classList.remove("is-reading");
+      _activeBtn = null;
+    }
+  }
+
+  function playOffline(text, btn) {
+    if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = (window.state && window.state.settings && window.state.settings.voiceLang) || "en-US";
+      u.rate = (window.state && window.state.settings && window.state.settings.speechRate) || 1.0;
+      u.onend = () => { if (_activeBtn === btn) stopQuickAudio(); };
+      u.onerror = () => { if (_activeBtn === btn) stopQuickAudio(); };
+      window.speechSynthesis.speak(u);
+    } else if (typeof window.speakText === "function") {
+      window.speakText(text);
+    }
+  }
+
+  async function refreshCacheBadge() {
+    const el = document.getElementById("lpTtsCacheCount");
+    if (!el) return;
+    const n = await cacheCount();
+    el.textContent = `Cache audio tersimpan: ${n} klip (LexiPageAiDB)`;
+  }
+
+  function bindQuickReadUI() {
+    const sel = document.getElementById("lpTtsQuickMode");
+    const fb = document.getElementById("lpTtsQuickFallback");
+    const clr = document.getElementById("lpTtsClearCacheBtn");
+    if (!sel || sel.dataset.bound === "1") {
+      refreshCacheBadge();
+      return;
+    }
+    sel.dataset.bound = "1";
+    const cfg = loadQrCfg();
+    sel.value = cfg.mode;
+    if (fb) fb.checked = cfg.fallbackOffline;
+    sel.addEventListener("change", () => {
+      const c = loadQrCfg();
+      c.mode = sel.value;
+      saveQrCfg(c);
+      notify(`Default Baca Cepat: ${sel.options[sel.selectedIndex].text}`);
+    });
+    if (fb) {
+      fb.addEventListener("change", () => {
+        const c = loadQrCfg();
+        c.fallbackOffline = fb.checked;
+        saveQrCfg(c);
+      });
+    }
+    if (clr) {
+      clr.addEventListener("click", async () => {
+        await cacheClear();
+        refreshCacheBadge();
+        notify("🗑 Cache audio AI TTS lokal dibersihkan.");
+      });
+    }
+    refreshCacheBadge();
+  }
+
+  window.lpTtsQuickStop = stopQuickAudio;
+  window.lpTtsQuickSpeak = async function (rawText, opts) {
+    opts = opts || {};
+    const btn = opts.btn || null;
+    const text = String(rawText || "").trim();
+    if (!text) return;
+
+    if (btn && _activeBtn === btn) {
+      stopQuickAudio();
+      return;
+    }
+    stopQuickAudio();
+
+    if (btn) {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+      _activeBtn = btn;
+      btn.classList.add("is-reading");
+      btn.textContent = "■ Stop";
+    }
+
+    const qr = loadQrCfg();
+    if (qr.mode === "offline" || typeof window.lpTtsSynthChunk !== "function") {
+      playOffline(text, btn);
+      return;
+    }
+
+    const ttsCfg = typeof window.lpTtsGetConfig === "function" ? window.lpTtsGetConfig() : { providers: [] };
+    const candidates = qr.mode === "auto"
+      ? (ttsCfg.providers || []).filter(p => p.enabled && window.lpTtsResolveApiKey && window.lpTtsResolveApiKey(p.id))
+      : (ttsCfg.providers || []).filter(p => p.id === qr.mode);
+
+    const cacheId = hashKey(`${qr.mode}|${opts.accent || ""}|${text}`);
+    const cached = await cacheGet(cacheId);
+    if (cached && cached.blob) {
+      try {
+        const url = URL.createObjectURL(cached.blob);
+        const a = new Audio(url);
+        _activeAudio = a;
+        a.onended = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
+        a.onerror = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
+        await a.play();
+        notify("▶ Memutar audio AI tersimpan (cache lokal)");
+        return;
+      } catch (_) {}
+    }
+
+    if (!candidates.length || !navigator.onLine) {
+      if (qr.fallbackOffline) {
+        notify(!navigator.onLine ? "Offline — beralih ke TTS Browser" : "Tidak ada provider AI aktif — beralih ke TTS Browser");
+        playOffline(text, btn);
+      } else {
+        stopQuickAudio();
+        notify("Tidak ada provider AI aktif. Atur di Settings → AI TTS & Voices.");
+      }
+      return;
+    }
+
+    if (btn) btn.textContent = "⏳ AI...";
+    let lastErr = "";
+    for (const p of candidates) {
+      try {
+        const voice = p.voice || "";
+        const res = await window.lpTtsSynthChunk(p.id, p.model, text, { voice, accent: opts.accent || p.accent || "", stylePrompt: "" });
+        if (res && res.ok) {
+          let blob = null;
+          if (res.kind === "pcm" && typeof window.lpTtsBuildWav === "function") {
+            const wav = window.lpTtsBuildWav([res.bytes], res.sampleRate || 24000, res.numChannels || 1, res.bitsPerSample || 16, 0);
+            blob = new Blob([wav], { type: "audio/wav" });
+          } else if (res.bytes) {
+            blob = new Blob([res.bytes], { type: res.mime || "audio/mpeg" });
+          }
+          if (blob) {
+            await cachePut(cacheId, { blob, provider: p.id, model: p.model, savedAt: Date.now() });
+            refreshCacheBadge();
+            if (typeof window.lpTtsRecordUsage === "function") {
+              window.lpTtsRecordUsage(p.id, p.model, text.length, false);
+            }
+            const url = URL.createObjectURL(blob);
+            const a = new Audio(url);
+            _activeAudio = a;
+            if (btn) btn.textContent = "■ Stop";
+            a.onended = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
+            a.onerror = () => { URL.revokeObjectURL(url); if (_activeBtn === btn) stopQuickAudio(); };
+            await a.play();
+            notify(`💾 Audio AI (${p.id.replace("_tts","")}) tersimpan ke cache lokal`);
+            return;
+          }
+        }
+        lastErr = (res && res.error) || "gagal";
+      } catch (e) {
+        lastErr = String((e && e.message) || e);
+      }
+    }
+
+    if (qr.fallbackOffline) {
+      notify(`AI gagal (${lastErr.slice(0, 42)}) — beralih ke TTS Browser`);
+      if (btn) btn.textContent = "■ Stop";
+      playOffline(text, btn);
+    } else {
+      stopQuickAudio();
+      notify(`AI TTS gagal: ${lastErr.slice(0, 60)}`);
+    }
+  };
+
+  const origRefresh = window.lpTtsRefreshPanel;
+  window.lpTtsRefreshPanel = function () {
+    if (typeof origRefresh === "function") origRefresh();
+    bindQuickReadUI();
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(bindQuickReadUI, 80), { once: true });
+  } else {
+    setTimeout(bindQuickReadUI, 80);
+  }
 })();
 </script>
 
