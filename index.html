@@ -14476,11 +14476,24 @@
 
 
 <style id="lpPhoneLandscapeTabletStyle">
-  /* iPhone / phone horizontal (landscape): EXACT default desktop/tablet UI, scaled compactly */
+  /* iPhone / phone horizontal (landscape): EXACT default desktop/tablet UI, scaled compactly.
+     Does NOT match iPad/tablet (height > 540px), so tablet stays 100% normal. */
   @media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) {
-    html, body {
-      font-size: 12px !important;
+    /* Stop iOS Safari text-size auto-inflation & keep --ui-scale slider fully functional! */
+    html {
+      font-size: calc(10px * var(--ui-scale, 1)) !important;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+    body {
+      font-size: 1rem !important;
       padding-bottom: 0 !important;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+    *, *::before, *::after {
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
     }
 
     /* Hide ALL phone-only UI chrome (bottom bar, hamburger, drawer, mobile sheet close) */
@@ -14510,20 +14523,20 @@
       justify-content: space-between !important;
       padding: 4px max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left)) !important;
       gap: 4px 6px !important;
-      min-height: 34px !important;
+      min-height: 32px !important;
       position: sticky !important;
       top: 0 !important;
       z-index: 50 !important;
     }
     .topbar .brand {
-      font-size: 12.5px !important;
+      font-size: 1.2rem !important;
       gap: 5px !important;
       flex-shrink: 0 !important;
     }
     .topbar .brand-dot {
-      width: 22px !important;
-      height: 22px !important;
-      font-size: 9px !important;
+      width: 20px !important;
+      height: 20px !important;
+      font-size: 0.85rem !important;
     }
     .topbar .brand-sub,
     .topbar .author-top-pill {
@@ -14539,10 +14552,19 @@
     .topbar .theme-btn,
     .top-nav .btn {
       padding: 2.5px 6px !important;
-      font-size: 9.8px !important;
+      font-size: 0.95rem !important;
       line-height: 1.2 !important;
       min-height: 0 !important;
       border-radius: 6px !important;
+    }
+    #btnSettings.has-backup-alert {
+      padding-right: 12px !important;
+    }
+    #btnSettings.has-backup-alert::after {
+      top: 2px !important;
+      right: 3px !important;
+      width: 6px !important;
+      height: 6px !important;
     }
     .topbar .theme-switch {
       padding: 1px !important;
@@ -14556,54 +14578,112 @@
       gap: 8px !important;
       padding: 8px max(8px, env(safe-area-inset-right)) 16px max(8px, env(safe-area-inset-left)) !important;
       align-items: start !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      overflow-x: clip !important;
     }
 
-    /* Docked right Inspector — undo fixed bottom-sheet drawer from @media (max-width: 920px) */
+    /* Docked right Inspector — undo fixed bottom-sheet drawer AND prevent left clipping / horizontal scroll */
     .inspector,
     aside.inspector,
     .inspector.mobile-open {
       position: sticky !important;
-      top: 44px !important;
+      top: 42px !important;
       left: auto !important;
       right: auto !important;
       bottom: auto !important;
-      width: auto !important;
-      max-width: none !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
       height: auto !important;
-      max-height: calc(100vh - 52px) !important;
-      max-height: calc(100dvh - 52px) !important;
+      max-height: calc(100vh - 50px) !important;
+      max-height: calc(100dvh - 50px) !important;
       transform: none !important;
       transition: none !important;
       z-index: 10 !important;
       border-radius: 12px !important;
       box-shadow: var(--shadow) !important;
-      padding: 10px !important;
+      padding: 8px !important;
+      overflow-x: hidden !important;
       overflow-y: auto !important;
-      font-size: 11px !important;
+      box-sizing: border-box !important;
+      font-size: 0.98rem !important;
       display: flex !important;
       flex-direction: column !important;
+    }
+    .inspector > *,
+    .inspector .insp-tools-pane,
+    .inspector .insp-quick-bar,
+    .inspector .insp-tools-section {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .inspector .insp-main-tabs,
+    #inspMainTabs {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 3px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .inspector .insp-main-tab {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      padding: 4px 3px !important;
+      font-size: 0.88rem !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      text-align: center !important;
+    }
+    .inspector .btn,
+    .inspector button:not(.insp-main-tab) {
+      max-width: 100% !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+      font-size: 0.92rem !important;
+      padding: 3px 6px !important;
+      line-height: 1.25 !important;
+    }
+    .inspector .input,
+    .inspector .select,
+    .inspector .textarea {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .inspector .insp-tools-grid-auto {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 4px !important;
     }
 
     .reader-card, .inspector-card, .sidebar-card, .panel {
       padding: 10px 12px !important;
       border-radius: 12px !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
     }
+    /* Keep ONLY padding compact on .reader-body — DO NOT override font-size or line-height
+       so the user's "Aa Font & Spacing" sliders work 100% natively! */
     .reader-body {
       padding: 10px 12px 18px !important;
-      font-size: 13px !important;
-      line-height: 1.62 !important;
     }
     .reader-header, .reader-toolbar, .legend, .page-nav-bar {
       padding-left: 10px !important;
       padding-right: 10px !important;
     }
     .reader-title {
-      font-size: 15px !important;
+      font-size: 1.35rem !important;
     }
     .para-tools-row { gap: 4px !important; }
     .para-tools-row .btn, .para-tools-row .accent-pill-btn {
       padding: 2px 5px !important;
-      font-size: 9.5px !important;
+      font-size: 0.88rem !important;
     }
 
     /* Restore default desktop multi-column grids inside modals & tabs */
@@ -14618,7 +14698,7 @@
     .graph-shell {
       grid-template-columns: minmax(0, 1fr) 190px !important;
       gap: 8px !important;
-      min-height: 280px !important;
+      min-height: 260px !important;
     }
     .reader-card.translate-split .reader-split-wrap {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -14627,7 +14707,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
     .lpfs-shell {
-      grid-template-columns: 220px minmax(0, 1fr) !important;
+      grid-template-columns: 210px minmax(0, 1fr) !important;
     }
     .lp-qz-body {
       flex-direction: row !important;
@@ -14651,19 +14731,20 @@
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
-    /* Compact controls, inputs & modals (laptop/tablet scale) */
+    /* Compact controls, inputs & ALL modals/submenus (fixes oversized text in Guide, Changelog,
+       Tutorial, Travel Pack, Multi-Audio Manager, Settings, AI Endpoint, Siap TTS, Context Sentences) */
     .btn {
       padding: 3px 7px !important;
-      font-size: 10.5px !important;
+      font-size: 0.95rem !important;
       min-height: 0 !important;
     }
     .btn-xs {
       padding: 2px 5px !important;
-      font-size: 9.5px !important;
+      font-size: 0.85rem !important;
       min-height: 0 !important;
     }
     .input, .textarea, .select {
-      font-size: 11px !important;
+      font-size: 0.98rem !important;
       padding: 4px 7px !important;
     }
     .modal-backdrop, .lp-tts-gen-backdrop, .lp-tts-prep-backdrop, .lp-ai-modal-backdrop {
@@ -14676,18 +14757,60 @@
       max-height: 94dvh !important;
       border-radius: 10px !important;
       margin: auto !important;
+      font-size: 1rem !important;
     }
     .modal-head, .lp-tts-gen-head, .lp-tts-prep-head {
       padding: 6px 10px !important;
-      font-size: 12px !important;
+      font-size: 1.05rem !important;
     }
     .modal-body, .lp-tts-gen-body, .lp-tts-prep-body {
       padding: 8px 10px !important;
       gap: 6px !important;
-      font-size: 11px !important;
+      font-size: 0.98rem !important;
+      line-height: 1.42 !important;
+    }
+    .modal-body p,
+    .modal-body li,
+    .modal-body td,
+    .modal-body th,
+    .modal-body label,
+    .modal-body summary,
+    .lp-tts-gen-body p,
+    .lp-tts-gen-body li,
+    .lp-tts-prep-body p,
+    .lp-tts-prep-body li,
+    .lp-web-tts-box,
+    .lp-web-tts-box li,
+    .lp-web-tts-box strong {
+      font-size: 0.96rem !important;
+      line-height: 1.42 !important;
+    }
+    .lp-web-tts-box {
+      padding: 6px 8px !important;
+      margin-top: 5px !important;
+    }
+    .modal-body h1, .modal-body h2, .modal-body h3, .modal-body h4,
+    .modal-body .ver-head,
+    .modal-body .tut-title {
+      font-size: 1.06rem !important;
+      line-height: 1.32 !important;
     }
     .modal-foot, .lp-tts-gen-foot, .lp-tts-prep-foot {
       padding: 5px 10px !important;
+    }
+
+    /* Compact Font & Spacing popover so all sliders fit comfortably on short landscape screens */
+    #typoPopover.typo-popover {
+      top: 44px !important;
+      right: max(8px, env(safe-area-inset-right)) !important;
+      width: 242px !important;
+      max-height: calc(100vh - 52px) !important;
+      max-height: calc(100dvh - 52px) !important;
+      padding: 8px 10px !important;
+      font-size: 0.95rem !important;
+    }
+    #typoPopover.typo-popover.open {
+      gap: 6px !important;
     }
 
     /* Keep floating Stopwatch small, tucked bottom-right, and behind modals */
